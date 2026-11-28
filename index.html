@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人人 人資管理系統 更新說明</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #ffffff; --ink: #1c2434; --muted: #5b6577; --line: #dde3ee;
+    --brand: #2f4fd0; --brand-soft: #e8edff; --ok: #166534; --ok-soft: #dcfce7;
+    --shadow: 0 1px 2px rgba(20, 30, 60, .06), 0 8px 24px rgba(20, 30, 60, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #10141d; --card: #181e2a; --ink: #e8ecf5; --muted: #a2acc0; --line: #2a3344;
+      --brand: #8ea2ff; --brand-soft: #222c52; --ok: #86efac; --ok-soft: #12351f; --shadow: none; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.75; font-size: 16px;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", system-ui, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  header.top { padding: 28px 28px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+  header.top .kicker { color: var(--brand); font-weight: 700; font-size: 14px; letter-spacing: .08em; }
+  h1 { font-size: 30px; line-height: 1.3; margin: 6px 0 10px; text-wrap: balance; }
+  header.top p { margin: 0; color: var(--muted); }
+  h2 { font-size: 14px; color: var(--muted); font-weight: 700; margin: 28px 4px 10px; letter-spacing: .06em; }
+  .list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .item { display: block; padding: 22px 26px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+    color: inherit; text-decoration: none; transition: border-color .15s; }
+  .item:hover, .item:focus-visible { border-color: var(--brand); outline: none; }
+  .item .date { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .item h3 { font-size: 20px; line-height: 1.4; margin: 4px 0 6px; text-wrap: balance; }
+  .item p { margin: 0; color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+  .tag { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--brand-soft); color: var(--brand); white-space: nowrap; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .go { margin-left: auto; color: var(--brand); font-weight: 700; white-space: nowrap; }
+  footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 13px; }
+  @media (max-width: 520px) {
+    header.top, .item { padding: 20px 18px; }
+    h1 { font-size: 25px; }
+    .go { margin-left: 0; flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">人人 人資管理系統</div>
+    <h1>更新說明</h1>
+    <p>每次改版的功能介紹與操作教學都放在這裡，最新的在最上面。</p>
+  </header>
+
+  <h2>所有更新</h2>
+  <ul class="list">
+    <li>
+      <a class="item" href="APP1.1.0更新說明-20261128.html">
+        <div class="date">2026/11/28</div>
+        <h3>APP 1.1.0：主管專區、打卡提醒，報到資料集中補齊</h3>
+        <p>主管可以在手機上看同仁的出勤與假別、幫新同仁辦報到；打卡時會提醒可打卡時間並詢問提前或延後的原因；報到後要補的資料集中到網頁版「補充報到資料」。</p>
+        <div class="meta">
+          <span class="tag">APP 1.1.0</span>
+          <span class="tag">網頁版</span>
+          <span class="tag ok">含操作教學</span>
+          <span class="go">閱讀說明 →</span>
+        </div>
+      </a>
+    </li>
+  </ul>
+
+  <footer>人人 人資管理系統　更新說明</footer>
+</div>
+</body>
+</html>
