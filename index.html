@@ -24,6 +24,9 @@
   header.top p { margin: 0; color: var(--muted); }
   h2 { font-size: 14px; color: var(--muted); font-weight: 700; margin: 28px 4px 10px; letter-spacing: .06em; }
   .list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .list.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .list.two .item { height: 100%; display: flex; flex-direction: column; }
+  .list.two .meta { margin-top: auto; padding-top: 14px; }
   .item { display: block; padding: 22px 26px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
     color: inherit; text-decoration: none; transition: border-color .15s; }
   .item:hover, .item:focus-visible { border-color: var(--brand); outline: none; }
@@ -47,8 +50,34 @@
   <header class="top">
     <div class="kicker">人人 人資管理系統</div>
     <h1>更新說明</h1>
-    <p>每次改版的功能介紹與操作教學都放在這裡，最新的在最上面。</p>
+    <p>產品介紹，以及每次改版的功能說明與操作教學都放在這裡；更新說明最新的在最上面。</p>
   </header>
+
+  <h2>產品介紹</h2>
+  <ul class="list two">
+    <li>
+      <a class="item" href="產品介紹-網頁版.html">
+        <h3>網頁版：從報到到發薪，資料只輸入一次</h3>
+        <p>人事、出勤、薪酬三大功能怎麼串接，以及人資與主管每天會用到的畫面。</p>
+        <div class="meta">
+          <span class="tag">網頁版</span>
+          <span class="tag ok">約 3 分鐘</span>
+          <span class="go">看介紹 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="item" href="產品介紹-APP.html">
+        <h3>手機 APP：打卡、請假、看薪資單，一支手機就夠</h3>
+        <p>同仁與主管在手機上能做的事：打卡、表單申請與簽核、薪資單、主管專區。</p>
+        <div class="meta">
+          <span class="tag">APP</span>
+          <span class="tag ok">約 3 分鐘</span>
+          <span class="go">看介紹 →</span>
+        </div>
+      </a>
+    </li>
+  </ul>
 
   <h2>所有更新</h2>
   <ul class="list">

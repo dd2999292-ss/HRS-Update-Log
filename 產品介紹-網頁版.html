@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人人 人資管理系統｜網頁版產品介紹</title>
+<meta name="description" content="人事、出勤、薪資在同一套系統裡串接：從報到到發薪，資料只輸入一次。">
+<meta property="og:title" content="人人 人資管理系統｜網頁版產品介紹">
+<meta property="og:description" content="人事、出勤、薪資在同一套系統裡串接：從報到到發薪，資料只輸入一次。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f3f5fb; --surface: #ffffff; --surface-2: #f6f8fd; --ink: #141a2b; --body: #3d4660; --muted: #667089; --line: #dfe4f0;
+  --brand: #3554e6; --brand-ink: #ffffff; --brand-soft: #e7ecff;
+  --hr: #2f6fe4; --hr-soft: #e4eeff; --att: #a86a00; --att-soft: #fff3cf; --pay: #17803f; --pay-soft: #ddf5e4;
+  --bad: #b3261e; --bad-soft: #fde8e6; --ok: #17803f; --ok-soft: #ddf5e4; --warn: #a86a00; --warn-soft: #fff3cf;
+  --mesh1: rgba(255, 196, 140, .50); --mesh2: rgba(160, 170, 255, .55); --mesh3: rgba(150, 230, 190, .45);
+  --glass: rgba(255, 255, 255, .62); --device: #1b2030;
+  --shadow: 0 1px 2px rgba(20, 30, 60, .06), 0 14px 36px -14px rgba(30, 45, 100, .22);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d111a; --surface: #161c29; --surface-2: #1c2434; --ink: #eef1f8; --body: #c3cadb; --muted: #97a1b8; --line: #2a3346;
+    --brand: #8da2ff; --brand-ink: #0d111a; --brand-soft: #1f2a55;
+    --hr: #8db6ff; --hr-soft: #17294a; --att: #f4c654; --att-soft: #3a2e0e; --pay: #6fdc97; --pay-soft: #11331f;
+    --bad: #ff9a92; --bad-soft: #3d1a17; --ok: #6fdc97; --ok-soft: #11331f; --warn: #f4c654; --warn-soft: #3a2e0e;
+    --mesh1: rgba(91, 140, 255, .30); --mesh2: rgba(167, 112, 255, .28); --mesh3: rgba(45, 212, 191, .20);
+    --glass: rgba(255, 255, 255, .07); --device: #3a4358;
+    --shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 16px 40px -16px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--body); font-size: 17px; line-height: 1.8;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { color: var(--ink); margin: 0; text-wrap: balance; letter-spacing: .01em; }
+p { margin: 0; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 22px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- 導覽列 ---------- */
+.nav { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 900; color: var(--ink); font-size: 17px; text-decoration: none; white-space: nowrap; }
+.brand i { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #5b7bff, #7c4dff); display: grid; place-items: center;
+  color: #fff; font-style: normal; font-size: 15px; font-weight: 900; }
+.seg { display: flex; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+.seg a { padding: 5px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 700; text-decoration: none; color: var(--muted); white-space: nowrap; }
+.seg a[aria-current="page"] { background: var(--brand); color: var(--brand-ink); }
+.seg a:not([aria-current]):hover { color: var(--ink); }
+
+/* ---------- 主視覺 ---------- */
+.hero { position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(42% 46% at 12% 18%, var(--mesh2), transparent 70%), radial-gradient(38% 42% at 88% 12%, var(--mesh1), transparent 70%),
+    radial-gradient(46% 50% at 60% 92%, var(--mesh3), transparent 70%); }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 44px; align-items: center; padding-block: 64px 72px; }
+.hero.app .wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
+.kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--brand); letter-spacing: .08em; }
+.kicker::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+h1 { font-size: clamp(34px, 5.2vw, 56px); line-height: 1.18; font-weight: 900; margin: 14px 0 18px; }
+h1 em { font-style: normal; color: var(--brand); }
+.lead { font-size: clamp(17px, 1.6vw, 19px); max-width: 30em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: transform .15s, border-color .15s; }
+.btn:hover { transform: translateY(-1px); border-color: var(--brand); }
+.btn.primary { background: var(--brand); color: var(--brand-ink); border-color: transparent; }
+.time { font-size: 14px; color: var(--muted); }
+
+/* ---------- 區塊 ---------- */
+section { padding-block: 72px; }
+section.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.head { max-width: 40em; margin-bottom: 36px; }
+.head h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.3; font-weight: 900; margin-top: 10px; }
+.head p { margin-top: 12px; }
+
+/* 痛點：以前 → 現在 */
+.pains { display: grid; gap: 14px; counter-reset: pain; }
+.pain { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.15fr); gap: 0; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+section.alt .pain { background: var(--bg); box-shadow: none; }
+.pain::before { counter-increment: pain; content: "0" counter(pain); display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--muted);
+  font-variant-numeric: tabular-nums; border-right: 1px solid var(--line); }
+.pain > div { padding: 20px 24px; min-width: 0; }
+.pain .was { border-right: 1px dashed var(--line); }
+.pain b.tag { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; padding: 1px 10px; border-radius: 999px; margin-bottom: 6px; }
+.pain .was b.tag { background: var(--bad-soft); color: var(--bad); }
+.pain .now b.tag { background: var(--ok-soft); color: var(--ok); }
+.pain .was p { color: var(--muted); }
+.pain .now p { color: var(--ink); font-weight: 500; }
+
+/* 功能模組：文字＋畫面示意 */
+.mod { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; padding-block: 34px; }
+.mod + .mod { border-top: 1px solid var(--line); }
+.mod.flip > .txt { order: 2; }
+.mod .chip { display: inline-block; padding: 2px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 700; background: var(--m-soft); color: var(--m); }
+.mod h3 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 900; line-height: 1.35; margin: 12px 0 14px; }
+.mod ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.mod li { position: relative; padding-left: 26px; }
+.mod li::before { content: ""; position: absolute; left: 4px; top: .72em; width: 9px; height: 9px; border-radius: 3px; background: var(--m); }
+.mod li b { color: var(--ink); }
+.m-hr { --m: var(--hr); --m-soft: var(--hr-soft); } .m-att { --m: var(--att); --m-soft: var(--att-soft); } .m-pay { --m: var(--pay); --m-soft: var(--pay-soft); }
+.m-brand { --m: var(--brand); --m-soft: var(--brand-soft); }
+
+/* ---------- 畫面示意：瀏覽器視窗 ---------- */
+.win { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; font-size: 13px; line-height: 1.5; color: var(--body); }
+.win-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.win-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.win-bar.plain span { margin-left: 0; font-weight: 700; color: var(--ink); }
+.win-bar span { margin-left: 8px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-top { display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.app-top strong { color: var(--ink); font-size: 14px; white-space: nowrap; }
+.app-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.app-tabs span { padding: 3px 11px; border-radius: 999px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.app-tabs span.on { background: var(--m, var(--brand)); color: var(--surface); font-weight: 700; }
+.app-body { padding: 16px; display: grid; gap: 12px; }
+.grp { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .06em; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
+.tile { position: relative; display: grid; justify-items: center; gap: 3px; padding: 10px 4px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); text-align: center; font-size: 12px; color: var(--ink); }
+.tile u { text-decoration: none; font-size: 20px; line-height: 1.2; }
+.tile .dot { position: absolute; top: 5px; right: 7px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #e5484d; color: #fff; font-size: 10.5px; font-weight: 700; line-height: 17px; }
+.steps { display: flex; align-items: center; gap: 0; }
+.steps span { display: grid; justify-items: center; gap: 4px; font-size: 11.5px; color: var(--muted); flex: 1; position: relative; white-space: nowrap; }
+.steps span::before { content: attr(data-n); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px;
+  border: 2px solid var(--line); background: var(--surface); color: var(--muted); position: relative; z-index: 1; }
+.steps span + span::after { content: ""; position: absolute; top: 12px; right: 50%; width: 100%; height: 2px; background: var(--line); }
+.steps span.done::before { content: "✓"; background: var(--m); border-color: var(--m); color: var(--surface); }
+.steps span.done + span::after { background: var(--m); }
+.steps span.cur::before { border-color: var(--m); color: var(--m); }
+.steps span.cur { color: var(--ink); font-weight: 700; }
+table.t { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.t th { text-align: left; font-weight: 700; color: var(--muted); font-size: 11.5px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.t td { padding: 7px 8px; border-bottom: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+table.t tr:last-child td { border-bottom: 0; }
+table.t td.r, table.t th.r { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.pill { display: inline-block; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); } .pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); } .pill.info { background: var(--brand-soft); color: var(--brand); }
+.sh { display: inline-block; min-width: 30px; text-align: center; padding: 1px 6px; border-radius: 6px; font-size: 11.5px; font-weight: 700; background: var(--hr-soft); color: var(--hr); }
+.sh.b { background: var(--pay-soft); color: var(--pay); } .sh.off { background: var(--surface-2); color: var(--muted); } .sh.x { outline: 2px solid var(--bad); outline-offset: 1px; }
+.note { display: flex; gap: 8px; align-items: flex-start; padding: 9px 12px; border-radius: 10px; background: var(--m-soft, var(--brand-soft)); color: var(--ink); font-size: 12.5px; }
+.cap { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
+
+/* ---------- 畫面示意：手機 ---------- */
+.phone { width: min(100%, 262px); margin-inline: auto; border: 8px solid var(--device); border-radius: 40px; background: var(--bg); overflow: hidden; position: relative;
+  box-shadow: var(--shadow); font-size: 12px; line-height: 1.5; color: var(--body); }
+.phone::before { content: ""; position: absolute; top: 8px; left: 50%; width: 74px; height: 20px; margin-left: -37px; border-radius: 12px; background: var(--device); z-index: 3; }
+.scr { position: relative; padding: 40px 12px 16px; min-height: 500px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start;
+  background: radial-gradient(60% 34% at 10% 6%, var(--mesh2), transparent 70%), radial-gradient(60% 30% at 95% 30%, var(--mesh1), transparent 70%),
+    radial-gradient(70% 34% at 40% 100%, var(--mesh3), transparent 70%), var(--bg); }
+.g { background: var(--glass); border: 1px solid color-mix(in srgb, var(--surface) 70%, transparent); border-radius: 16px; padding: 12px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.scr h4 { margin: 0; font-size: 14px; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+.clock { text-align: center; }
+.clock b { display: block; font-size: 38px; line-height: 1.15; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.clock small { color: var(--muted); font-size: 11.5px; }
+.punch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.punch span { display: grid; place-items: center; aspect-ratio: 1.5; border-radius: 16px; font-weight: 700; font-size: 14px; color: #fff; background: linear-gradient(135deg, #5b7bff, #7c4dff); }
+.punch span + span { background: var(--glass); color: var(--ink); border: 1px solid var(--line); }
+.ways { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.ptiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ptiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ptile { display: flex; align-items: center; gap: 5px; padding: 9px 7px; min-width: 0; white-space: nowrap; border-radius: 13px; background: var(--glass); border: 1px solid color-mix(in srgb, var(--surface) 70%, transparent); color: var(--ink); font-weight: 500; font-size: 11.5px; position: relative; }
+.ptiles.three .ptile { flex-direction: column; gap: 2px; padding: 8px 0; font-size: 10.5px; text-align: center; }
+.ptile u { text-decoration: none; font-size: 17px; }
+.ptile .dot { position: absolute; top: -5px; right: -3px; min-width: 17px; height: 17px; border-radius: 9px; background: #e5484d; color: #fff; font-size: 10.5px; font-weight: 700; text-align: center; line-height: 17px; }
+.dash { border-top: 1.5px dashed var(--line); padding-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.ptabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+.ptabs span.on { background: var(--surface); color: var(--ink); border-radius: 999px; }
+.kv { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; min-width: 0; }
+.kv span:first-child { white-space: nowrap; color: var(--muted); }
+.kv span:last-child { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+.hint { border: 1.5px dashed var(--brand); border-radius: 10px; padding: 7px 9px; font-size: 11.5px; display: grid; gap: 2px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.acts span { text-align: center; padding: 8px; border-radius: 12px; font-weight: 700; font-size: 13px; }
+.acts .y { background: var(--brand); color: var(--brand-ink); } .acts .n { border: 1px solid var(--line); color: var(--bad); background: var(--glass); }
+.big { font-size: 26px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.bar { height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 4px; background: var(--brand); }
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.shot h3 { font-size: 19px; font-weight: 900; margin: 18px 0 6px; text-align: center; }
+.shot p { font-size: 15.5px; text-align: center; max-width: 19em; margin-inline: auto; }
+
+/* 便利功能 */
+.feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+.feat { padding: 20px 22px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+section.alt .feat { background: var(--bg); }
+.feat u { text-decoration: none; font-size: 24px; display: block; line-height: 1.2; }
+.feat h3 { font-size: 17.5px; font-weight: 700; margin: 8px 0 4px; }
+.feat p { font-size: 15px; }
+
+/* 一條資料流 */
+.flow { display: flex; flex-wrap: wrap; gap: 8px 0; margin: 0; padding: 0; list-style: none; counter-reset: f; }
+.flow li { counter-increment: f; display: flex; align-items: center; font-weight: 700; color: var(--ink); font-size: 15.5px; }
+.flow li span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); white-space: nowrap; }
+.flow li span::before { content: counter(f); width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); font-size: 12.5px; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.flow li + li::before { content: "→"; color: var(--muted); padding-inline: 8px; }
+
+/* 結尾 */
+.end { text-align: center; }
+.end .box { padding: 44px 28px; border-radius: 24px; background: linear-gradient(135deg, #4a66f5, #7c4dff); color: #fff; }
+.end h2 { color: #fff; font-size: clamp(24px, 3.2vw, 34px); font-weight: 900; }
+.end p { margin: 12px auto 0; max-width: 32em; color: rgba(255, 255, 255, .88); }
+.end .cta { justify-content: center; }
+.end .btn { background: #fff; color: #2a3cc0; border-color: transparent; }
+footer { padding: 28px 0 44px; text-align: center; font-size: 13.5px; color: var(--muted); }
+footer a { color: var(--muted); }
+
+@media (max-width: 860px) {
+  .hero .wrap, .hero.app .wrap, .mod { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .hero .wrap { padding-block: 44px 52px; }
+  .mod.flip > .txt { order: 0; }
+  .phones { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  section { padding-block: 52px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .pain { grid-template-columns: 44px minmax(0, 1fr); }
+  .pain::before { grid-row: span 2; font-size: 18px; }
+  .pain .was { border-right: 0; border-bottom: 1px dashed var(--line); }
+  .pain > div { padding: 16px 18px; }
+  .flow li + li::before { padding-inline: 4px; }
+  .flow li span { padding: 6px 12px; font-size: 14.5px; }
+  .nav .wrap { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="產品介紹-網頁版.html"><i>人</i>人人 人資管理系統</a>
+  <div class="seg" aria-label="產品介紹">
+    <a href="產品介紹-網頁版.html" aria-current="page">網頁版</a>
+    <a href="產品介紹-APP.html">手機 APP</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="kicker">人資與主管用的網頁版</span>
+    <h1>從報到到發薪，<br>資料<em>只輸入一次</em></h1>
+    <p class="lead">人事、出勤、薪資在同一套系統裡互相串接。新人報到之後，班表、打卡、請假、薪資與保險都接得起來，月底不用再拿三份 Excel 互相核對。</p>
+    <div class="cta">
+      <a class="btn primary" href="#modules">看三大功能</a>
+      <a class="btn" href="產品介紹-APP.html">看手機 APP →</a>
+      <span class="time">閱讀時間約 3 分鐘</span>
+    </div>
+  </div>
+  <div>
+    <div class="win" aria-label="主介面畫面示意">
+      <div class="win-bar"><i></i><i></i><i></i><span>人人 人資管理系統｜範例股份有限公司</span></div>
+      <div class="app-top"><strong>🏢 範例股份有限公司</strong>
+        <div class="app-tabs"><span class="on">首頁</span><span>組織人事管理</span><span>出勤時間管理</span><span>薪酬管理</span></div></div>
+      <div class="app-body">
+        <div class="grp">我的快捷</div>
+        <div class="tiles"><span class="tile"><u>📍</u>我要打卡</span><span class="tile"><u>📅</u>個人班表</span><span class="tile"><u>💰</u>薪資單</span><span class="tile"><u>📝</u>表單申請</span><span class="tile"><u>✅</u>表單簽核<b class="dot">3</b></span><span class="tile"><u>🔍</u>表單查詢</span><span class="tile"><u>📜</u>規章與公告</span><span class="tile"><u>👤</u>個人資訊</span></div>
+        <div class="grp">單位主管功能</div>
+        <div class="tiles"><span class="tile"><u>📋</u>班表審核</span><span class="tile"><u>👥</u>我的部屬</span><span class="tile"><u>🚶</u>人員出勤</span><span class="tile"><u>🧾</u>主管確認時數</span></div>
+      </div>
+    </div>
+    <p class="cap">依角色只顯示用得到的功能，待簽核數量標在圖示上。</p>
+  </div>
+</div></header>
+
+<section class="alt"><div class="wrap">
+  <div class="head"><span class="kicker">解決的問題</span><h2>每個月都在發生的四件事</h2></div>
+  <div class="pains">
+    <div class="pain"><div class="was"><b class="tag">以前</b><p>人事資料、出勤表、薪資表各一份 Excel，改一個地方要同步三個地方。</p></div><div class="now"><b class="tag">現在</b><p>只有一份人員主檔。報到、異動、離職做一次，出勤與薪資自動跟著變。</p></div></div>
+    <div class="pain"><div class="was"><b class="tag">以前</b><p>月底人工核對打卡、請假、加班，再一筆一筆輸入薪資表。</p></div><div class="now"><b class="tag">現在</b><p>出勤結算後直接帶進薪資作業，加班費、請假扣薪、勞健保與所得稅自動算好。</p></div></div>
+    <div class="pain"><div class="was"><b class="tag">以前</b><p>假單、加班單用紙本或通訊軟體簽，事後找不到紀錄。</p></div><div class="now"><b class="tag">現在</b><p>線上申請、最多四關簽核；誰簽了、卡在哪一關，隨時查得到。</p></div></div>
+    <div class="pain"><div class="was"><b class="tag">以前</b><p>薪資單一張張列印、裝信封、發送。</p></div><div class="now"><b class="tag">現在</b><p>關帳後自動發布，同仁在手機收到通知，用加密 PDF 查看。</p></div></div>
+  </div>
+</div></section>
+
+<section id="modules"><div class="wrap">
+  <div class="head"><span class="kicker">三大功能</span><h2>人事、出勤、薪酬，各司其職又互相串接</h2></div>
+
+  <div class="mod m-hr">
+    <div class="txt">
+      <span class="chip">組織人事管理</span>
+      <h3>人員從進來到離開，一條線走完</h3>
+      <ul>
+        <li><b>錄取通知、報到、異動、離職、留停</b>都在同一處辦理。</li>
+        <li><b>組織圖與單位主管</b>：主管換人時，部屬的直屬主管與簽核關卡自動跟著改。</li>
+        <li><b>批次作業</b>：用 Excel 一次處理多人，先檢查、預覽再寫入。</li>
+      </ul>
+    </div>
+    <div>
+      <div class="win" aria-label="人員報到畫面示意">
+        <div class="win-bar"><i></i><i></i><i></i><span>組織人事管理 › 人員報到</span></div>
+        <div class="app-body">
+          <div class="steps"><span class="done" data-n="1">個人</span><span class="done" data-n="2">任職</span><span class="cur" data-n="3">考勤</span><span data-n="4">敘薪</span><span data-n="5">配發工號</span></div>
+          <div class="scroll"><table class="t">
+            <tr><th>姓名</th><th>所屬單位</th><th>直屬主管</th><th>預定報到日</th><th>狀態</th></tr>
+            <tr><td>王小明</td><td>營運一組</td><td>陳怡君</td><td class="num">2026/12/15</td><td><span class="pill warn">資料填寫中</span></td></tr>
+            <tr><td>林志豪</td><td>業務組</td><td>張雅婷</td><td class="num">2026/12/15</td><td><span class="pill info">待配發工號</span></td></tr>
+            <tr><td>黃美玲</td><td>財務組</td><td>李國華</td><td class="num">2026/12/01</td><td><span class="pill ok">已報到</span></td></tr>
+          </table></div>
+          <div class="note">💡 確認報到後，出勤設定、薪資、保險資料與登入帳號一併建立。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod flip m-att">
+    <div class="txt">
+      <span class="chip">出勤時間管理</span>
+      <h3>班表、打卡、請假，異常自己浮上來</h3>
+      <ul>
+        <li><b>排班與審核</b>：同仁排班、主管審核；遲到、早退、漏打卡自動標示。</li>
+        <li><b>五種表單</b>：請假、加班、出差外出、打卡調整、調班，線上申請與簽核。</li>
+        <li><b>假別自動管理</b>：特休依到職日自動給假，補休與加班時數一併統計。</li>
+      </ul>
+    </div>
+    <div>
+      <div class="win" aria-label="班表審核畫面示意">
+        <div class="win-bar"><i></i><i></i><i></i><span>出勤時間管理 › 班表審核</span></div>
+        <div class="app-body">
+          <div class="scroll"><table class="t">
+            <tr><th>同仁</th><th>12/7 一</th><th>12/8 二</th><th>12/9 三</th><th>12/10 四</th><th>12/11 五</th><th class="r">本週工時</th></tr>
+            <tr><td>王小明</td><td><span class="sh">早</span></td><td><span class="sh">早</span></td><td><span class="sh x">早</span></td><td><span class="sh off">休</span></td><td><span class="sh b">晚</span></td><td class="r">32.0</td></tr>
+            <tr><td>林志豪</td><td><span class="sh b">晚</span></td><td><span class="sh b">晚</span></td><td><span class="sh off">休</span></td><td><span class="sh">早</span></td><td><span class="sh">早</span></td><td class="r">32.0</td></tr>
+            <tr><td>黃美玲</td><td><span class="sh">早</span></td><td><span class="sh off">假</span></td><td><span class="sh">早</span></td><td><span class="sh">早</span></td><td><span class="sh">早</span></td><td class="r">32.0</td></tr>
+          </table></div>
+          <div class="note">⚠️ 王小明 12/9 下班未打卡，可直接請同仁補送打卡調整單。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod m-pay">
+    <div class="txt">
+      <span class="chip">薪酬管理</span>
+      <h3>出勤結算完，薪資就差不多算好了</h3>
+      <ul>
+        <li><b>薪資作業</b>：出勤資料自動帶入，勞健保、勞退、所得稅、補充保費自動計算。</li>
+        <li><b>離職與資遣</b>：離職薪資、資遣費、預告工資照日期計算。</li>
+        <li><b>薪資單發布</b>：關帳後發布到同仁手機；單位主管依權限查看部屬薪資單。</li>
+      </ul>
+    </div>
+    <div>
+      <div class="win" aria-label="薪資作業畫面示意">
+        <div class="win-bar"><i></i><i></i><i></i><span>薪酬管理 › 薪資/獎金作業</span></div>
+        <div class="app-body">
+          <div class="scroll"><table class="t">
+            <tr><th>工號</th><th>姓名</th><th class="r">應發</th><th class="r">加班費</th><th class="r">勞健保</th><th class="r">所得稅</th><th class="r">實發</th></tr>
+            <tr><td>A0012</td><td>王小明</td><td class="r">38,000</td><td class="r">2,150</td><td class="r">−1,486</td><td class="r">0</td><td class="r"><b>38,664</b></td></tr>
+            <tr><td>A0027</td><td>林志豪</td><td class="r">45,000</td><td class="r">0</td><td class="r">−1,771</td><td class="r">−2,010</td><td class="r"><b>41,219</b></td></tr>
+            <tr><td>A0031</td><td>黃美玲</td><td class="r">52,000</td><td class="r">1,300</td><td class="r">−2,063</td><td class="r">−2,340</td><td class="r"><b>48,897</b></td></tr>
+          </table></div>
+          <div class="note">✅ 2026/11 出勤結算資料已帶入，3 位同仁計算完成，可以關帳發布。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:44px">
+    <div class="grp" style="margin-bottom:12px;font-size:13.5px">一份資料，從頭走到尾</div>
+    <ol class="flow"><li><span>人員報到</span></li><li><span>排班與打卡</span></li><li><span>表單簽核</span></li><li><span>出勤結算</span></li><li><span>薪資計算</span></li><li><span>薪資單發布</span></li></ol>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="head"><span class="kicker">便利功能</span><h2>導入之後，日常會用到的細節</h2></div>
+  <div class="feats">
+    <div class="feat"><u>🔐</u><h3>角色與權限</h3><p>總管理員、單位主管、一般員工各看各的；主管只看得到自己管理單位的同仁。</p></div>
+    <div class="feat"><u>🏢</u><h3>集團多公司</h3><p>多家公司共用一套系統，資料彼此隔離、設定各自獨立。</p></div>
+    <div class="feat"><u>📊</u><h3>報表中心</h3><p>人事、出勤、薪資報表，直接匯出 Excel；班別、假別、薪資科目等規則可自行設定。</p></div>
+    <div class="feat"><u>📥</u><h3>批次匯入</h3><p>大量資料用 Excel 上傳；只要有一筆錯誤，整批都不會寫入。</p></div>
+    <div class="feat"><u>🧭</u><h3>公司導入精靈</h3><p>既有的人員、薪資與假別資料用範本一次匯入，不必從頭輸入。</p></div>
+    <div class="feat"><u>🛡️</u><h3>備份與稽核</h3><p>資料庫每日自動備份；重要操作留下稽核紀錄。</p></div>
+  </div>
+</div></section>
+
+<section class="end"><div class="wrap"><div class="box">
+  <h2>同仁那一端長什麼樣子？</h2>
+  <p>打卡、請假、簽核、看薪資單都在手機 APP 上完成。想看實際操作，歡迎向您的業務窗口預約展示。</p>
+  <div class="cta"><a class="btn" href="產品介紹-APP.html">看手機 APP 介紹 →</a></div>
+</div></div></section>
+<footer><div class="wrap">人人 人資管理系統　·　畫面為示意，資料皆為虛構　·　<a href="index.html">系統更新說明</a></div></footer>
+</body>
+</html>
