@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人人 人資管理系統｜開始導入</title>
+<meta name="description" content="新公司開始使用前要準備的資料與前置動作：公司資料、規則設定、組織與人員、薪資保險與假別，以及 APP 下載。">
+<meta property="og:title" content="人人 人資管理系統｜開始導入">
+<meta property="og:description" content="新公司開始使用前要準備的資料與前置動作：公司資料、規則設定、組織與人員、薪資保險與假別，以及 APP 下載。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f3f5fb; --surface: #ffffff; --surface-2: #f6f8fd; --ink: #141a2b; --body: #3d4660; --muted: #667089; --line: #dfe4f0;
+  --brand: #3554e6; --brand-ink: #ffffff; --brand-soft: #e7ecff;
+  --hr: #2f6fe4; --hr-soft: #e4eeff; --att: #a86a00; --att-soft: #fff3cf; --pay: #17803f; --pay-soft: #ddf5e4;
+  --bad: #b3261e; --bad-soft: #fde8e6; --ok: #17803f; --ok-soft: #ddf5e4; --warn: #a86a00; --warn-soft: #fff3cf;
+  --mesh1: rgba(255, 196, 140, .50); --mesh2: rgba(160, 170, 255, .55); --mesh3: rgba(150, 230, 190, .45);
+  --glass: rgba(255, 255, 255, .62); --device: #1b2030;
+  --shadow: 0 1px 2px rgba(20, 30, 60, .06), 0 14px 36px -14px rgba(30, 45, 100, .22);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d111a; --surface: #161c29; --surface-2: #1c2434; --ink: #eef1f8; --body: #c3cadb; --muted: #97a1b8; --line: #2a3346;
+    --brand: #8da2ff; --brand-ink: #0d111a; --brand-soft: #1f2a55;
+    --hr: #8db6ff; --hr-soft: #17294a; --att: #f4c654; --att-soft: #3a2e0e; --pay: #6fdc97; --pay-soft: #11331f;
+    --bad: #ff9a92; --bad-soft: #3d1a17; --ok: #6fdc97; --ok-soft: #11331f; --warn: #f4c654; --warn-soft: #3a2e0e;
+    --mesh1: rgba(91, 140, 255, .30); --mesh2: rgba(167, 112, 255, .28); --mesh3: rgba(45, 212, 191, .20);
+    --glass: rgba(255, 255, 255, .07); --device: #3a4358;
+    --shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 16px 40px -16px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--body); font-size: 17px; line-height: 1.8;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { color: var(--ink); margin: 0; text-wrap: balance; letter-spacing: .01em; }
+p { margin: 0; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 22px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- 導覽列 ---------- */
+.nav { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 900; color: var(--ink); font-size: 17px; text-decoration: none; white-space: nowrap; }
+.brand i { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #5b7bff, #7c4dff); display: grid; place-items: center;
+  color: #fff; font-style: normal; font-size: 15px; font-weight: 900; }
+.seg { display: flex; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+.seg a { padding: 5px 14px; border-radius: 999px; font-size: 14.5px; font-weight: 700; text-decoration: none; color: var(--muted); white-space: nowrap; }
+.seg a[aria-current="page"] { background: var(--brand); color: var(--brand-ink); }
+.seg a:not([aria-current]):hover { color: var(--ink); }
+
+/* ---------- 主視覺 ---------- */
+.hero { position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(42% 46% at 12% 18%, var(--mesh2), transparent 70%), radial-gradient(38% 42% at 88% 12%, var(--mesh1), transparent 70%),
+    radial-gradient(46% 50% at 60% 92%, var(--mesh3), transparent 70%); }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 44px; align-items: center; padding-block: 64px 72px; }
+.hero.app .wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
+.kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--brand); letter-spacing: .08em; }
+.kicker::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+h1 { font-size: clamp(34px, 5.2vw, 56px); line-height: 1.18; font-weight: 900; margin: 14px 0 18px; }
+h1 em { font-style: normal; color: var(--brand); }
+.lead { font-size: clamp(17px, 1.6vw, 19px); max-width: 30em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: transform .15s, border-color .15s; }
+.btn:hover { transform: translateY(-1px); border-color: var(--brand); }
+.btn.primary { background: var(--brand); color: var(--brand-ink); border-color: transparent; }
+.time { font-size: 14px; color: var(--muted); }
+
+/* ---------- 區塊 ---------- */
+section { padding-block: 72px; }
+section.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.head { max-width: 40em; margin-bottom: 36px; }
+.head h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.3; font-weight: 900; margin-top: 10px; }
+.head p { margin-top: 12px; }
+
+/* 痛點：以前 → 現在 */
+.pains { display: grid; gap: 14px; counter-reset: pain; }
+.pain { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.15fr); gap: 0; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+section.alt .pain { background: var(--bg); box-shadow: none; }
+.pain::before { counter-increment: pain; content: "0" counter(pain); display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--muted);
+  font-variant-numeric: tabular-nums; border-right: 1px solid var(--line); }
+.pain > div { padding: 20px 24px; min-width: 0; }
+.pain .was { border-right: 1px dashed var(--line); }
+.pain b.tag { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; padding: 1px 10px; border-radius: 999px; margin-bottom: 6px; }
+.pain .was b.tag { background: var(--bad-soft); color: var(--bad); }
+.pain .now b.tag { background: var(--ok-soft); color: var(--ok); }
+.pain .was p { color: var(--muted); }
+.pain .now p { color: var(--ink); font-weight: 500; }
+
+/* 功能模組：文字＋畫面示意 */
+.mod { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; padding-block: 34px; }
+.mod + .mod { border-top: 1px solid var(--line); }
+.mod.flip > .txt { order: 2; }
+.mod .chip { display: inline-block; padding: 2px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 700; background: var(--m-soft); color: var(--m); }
+.mod h3 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 900; line-height: 1.35; margin: 12px 0 14px; }
+.mod ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.mod li { position: relative; padding-left: 26px; }
+.mod li::before { content: ""; position: absolute; left: 4px; top: .72em; width: 9px; height: 9px; border-radius: 3px; background: var(--m); }
+.mod li b { color: var(--ink); }
+.m-hr { --m: var(--hr); --m-soft: var(--hr-soft); } .m-att { --m: var(--att); --m-soft: var(--att-soft); } .m-pay { --m: var(--pay); --m-soft: var(--pay-soft); }
+.m-brand { --m: var(--brand); --m-soft: var(--brand-soft); }
+
+/* ---------- 畫面示意：瀏覽器視窗 ---------- */
+.win { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; font-size: 13px; line-height: 1.5; color: var(--body); }
+.win-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.win-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.win-bar.plain span { margin-left: 0; font-weight: 700; color: var(--ink); }
+.win-bar span { margin-left: 8px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-top { display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.app-top strong { color: var(--ink); font-size: 14px; white-space: nowrap; }
+.app-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.app-tabs span { padding: 3px 11px; border-radius: 999px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.app-tabs span.on { background: var(--m, var(--brand)); color: var(--surface); font-weight: 700; }
+.app-body { padding: 16px; display: grid; gap: 12px; }
+.grp { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .06em; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
+.tile { position: relative; display: grid; justify-items: center; gap: 3px; padding: 10px 4px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); text-align: center; font-size: 12px; color: var(--ink); }
+.tile u { text-decoration: none; font-size: 20px; line-height: 1.2; }
+.tile .dot { position: absolute; top: 5px; right: 7px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #e5484d; color: #fff; font-size: 10.5px; font-weight: 700; line-height: 17px; }
+.steps { display: flex; align-items: center; gap: 0; }
+.steps span { display: grid; justify-items: center; gap: 4px; font-size: 11.5px; color: var(--muted); flex: 1; position: relative; white-space: nowrap; }
+.steps span::before { content: attr(data-n); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px;
+  border: 2px solid var(--line); background: var(--surface); color: var(--muted); position: relative; z-index: 1; }
+.steps span + span::after { content: ""; position: absolute; top: 12px; right: 50%; width: 100%; height: 2px; background: var(--line); }
+.steps span.done::before { content: "✓"; background: var(--m); border-color: var(--m); color: var(--surface); }
+.steps span.done + span::after { background: var(--m); }
+.steps span.cur::before { border-color: var(--m); color: var(--m); }
+.steps span.cur { color: var(--ink); font-weight: 700; }
+table.t { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.t th { text-align: left; font-weight: 700; color: var(--muted); font-size: 11.5px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.t td { padding: 7px 8px; border-bottom: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+table.t tr:last-child td { border-bottom: 0; }
+table.t td.r, table.t th.r { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.pill { display: inline-block; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); } .pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); } .pill.info { background: var(--brand-soft); color: var(--brand); }
+.sh { display: inline-block; min-width: 30px; text-align: center; padding: 1px 6px; border-radius: 6px; font-size: 11.5px; font-weight: 700; background: var(--hr-soft); color: var(--hr); }
+.sh.b { background: var(--pay-soft); color: var(--pay); } .sh.off { background: var(--surface-2); color: var(--muted); } .sh.x { outline: 2px solid var(--bad); outline-offset: 1px; }
+.note { display: flex; gap: 8px; align-items: flex-start; padding: 9px 12px; border-radius: 10px; background: var(--m-soft, var(--brand-soft)); color: var(--ink); font-size: 12.5px; }
+.cap { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
+
+/* ---------- 畫面示意：手機 ---------- */
+.phone { width: min(100%, 262px); margin-inline: auto; border: 8px solid var(--device); border-radius: 40px; background: var(--bg); overflow: hidden; position: relative;
+  box-shadow: var(--shadow); font-size: 12px; line-height: 1.5; color: var(--body); }
+.phone::before { content: ""; position: absolute; top: 8px; left: 50%; width: 74px; height: 20px; margin-left: -37px; border-radius: 12px; background: var(--device); z-index: 3; }
+.scr { position: relative; padding: 40px 12px 16px; min-height: 500px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start;
+  background: radial-gradient(60% 34% at 10% 6%, var(--mesh2), transparent 70%), radial-gradient(60% 30% at 95% 30%, var(--mesh1), transparent 70%),
+    radial-gradient(70% 34% at 40% 100%, var(--mesh3), transparent 70%), var(--bg); }
+.g { background: var(--glass); border: 1px solid color-mix(in srgb, var(--surface) 70%, transparent); border-radius: 16px; padding: 12px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.scr h4 { margin: 0; font-size: 14px; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+.clock { text-align: center; }
+.clock b { display: block; font-size: 38px; line-height: 1.15; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.clock small { color: var(--muted); font-size: 11.5px; }
+.punch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.punch span { display: grid; place-items: center; aspect-ratio: 1.5; border-radius: 16px; font-weight: 700; font-size: 14px; color: #fff; background: linear-gradient(135deg, #5b7bff, #7c4dff); }
+.punch span + span { background: var(--glass); color: var(--ink); border: 1px solid var(--line); }
+.ways { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.ptiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ptiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ptile { display: flex; align-items: center; gap: 5px; padding: 9px 7px; min-width: 0; white-space: nowrap; border-radius: 13px; background: var(--glass); border: 1px solid color-mix(in srgb, var(--surface) 70%, transparent); color: var(--ink); font-weight: 500; font-size: 11.5px; position: relative; }
+.ptiles.three .ptile { flex-direction: column; gap: 2px; padding: 8px 0; font-size: 10.5px; text-align: center; }
+.ptile u { text-decoration: none; font-size: 17px; }
+.ptile .dot { position: absolute; top: -5px; right: -3px; min-width: 17px; height: 17px; border-radius: 9px; background: #e5484d; color: #fff; font-size: 10.5px; font-weight: 700; text-align: center; line-height: 17px; }
+.dash { border-top: 1.5px dashed var(--line); padding-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.ptabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+.ptabs span.on { background: var(--surface); color: var(--ink); border-radius: 999px; }
+.kv { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; min-width: 0; }
+.kv span:first-child { white-space: nowrap; color: var(--muted); }
+.kv span:last-child { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+.hint { border: 1.5px dashed var(--brand); border-radius: 10px; padding: 7px 9px; font-size: 11.5px; display: grid; gap: 2px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.acts span { text-align: center; padding: 8px; border-radius: 12px; font-weight: 700; font-size: 13px; }
+.acts .y { background: var(--brand); color: var(--brand-ink); } .acts .n { border: 1px solid var(--line); color: var(--bad); background: var(--glass); }
+.big { font-size: 26px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.bar { height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 4px; background: var(--brand); }
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.shot h3 { font-size: 19px; font-weight: 900; margin: 18px 0 6px; text-align: center; }
+.shot p { font-size: 15.5px; text-align: center; max-width: 19em; margin-inline: auto; }
+
+/* 便利功能 */
+.feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+.feat { padding: 20px 22px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+section.alt .feat { background: var(--bg); }
+.feat u { text-decoration: none; font-size: 24px; display: block; line-height: 1.2; }
+.feat h3 { font-size: 17.5px; font-weight: 700; margin: 8px 0 4px; }
+.feat p { font-size: 15px; }
+
+/* 一條資料流 */
+.flow { display: flex; flex-wrap: wrap; gap: 8px 0; margin: 0; padding: 0; list-style: none; counter-reset: f; }
+.flow li { counter-increment: f; display: flex; align-items: center; font-weight: 700; color: var(--ink); font-size: 15.5px; }
+.flow li span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); white-space: nowrap; }
+.flow li span::before { content: counter(f); width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); font-size: 12.5px; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.flow li + li::before { content: "→"; color: var(--muted); padding-inline: 8px; }
+
+/* 結尾 */
+.end { text-align: center; }
+.end .box { padding: 44px 28px; border-radius: 24px; background: linear-gradient(135deg, #4a66f5, #7c4dff); color: #fff; }
+.end h2 { color: #fff; font-size: clamp(24px, 3.2vw, 34px); font-weight: 900; }
+.end p { margin: 12px auto 0; max-width: 32em; color: rgba(255, 255, 255, .88); }
+.end .cta { justify-content: center; }
+.end .btn { background: #fff; color: #2a3cc0; border-color: transparent; }
+footer { padding: 28px 0 44px; text-align: center; font-size: 13.5px; color: var(--muted); }
+footer a { color: var(--muted); }
+
+@media (max-width: 860px) {
+  .hero .wrap, .hero.app .wrap, .mod { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .hero .wrap { padding-block: 44px 52px; }
+  .mod.flip > .txt { order: 0; }
+  .phones { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  section { padding-block: 52px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .pain { grid-template-columns: 44px minmax(0, 1fr); }
+  .pain::before { grid-row: span 2; font-size: 18px; }
+  .pain .was { border-right: 0; border-bottom: 1px dashed var(--line); }
+  .pain > div { padding: 16px 18px; }
+  .flow li + li::before { padding-inline: 4px; }
+  .flow li span { padding: 6px 12px; font-size: 14.5px; }
+  .nav .wrap { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+
+/* ---------- 開始導入 ---------- */
+.who { display: inline-block; padding: 1px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.who.you { background: var(--att-soft); color: var(--att); } .who.us { background: var(--hr-soft); color: var(--hr); } .who.both { background: var(--pay-soft); color: var(--pay); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14.5px; color: var(--muted); margin-top: 14px; }
+.tl { margin: 0; padding: 0; list-style: none; counter-reset: tl; display: grid; gap: 0; }
+.tl li { counter-increment: tl; position: relative; padding: 0 0 26px 62px; }
+.tl li::before { content: counter(tl); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--brand); color: var(--brand-ink); font-weight: 900; font-size: 17px; font-variant-numeric: tabular-nums; z-index: 1; }
+.tl li::after { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--line); }
+.tl li:last-child { padding-bottom: 0; } .tl li:last-child::after { display: none; }
+.tl h3 { font-size: 19px; font-weight: 900; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding-top: 5px; }
+.tl p { margin-top: 4px; max-width: 40em; }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; }
+.check { padding: 24px 26px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--m); box-shadow: var(--shadow); }
+section.alt .check { background: var(--bg); box-shadow: none; }
+.check .chip { display: inline-block; padding: 2px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--m-soft); color: var(--m); }
+.check h3 { font-size: 20px; font-weight: 900; margin: 10px 0 4px; }
+.check > p { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+.check ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 15.5px; }
+.check li { position: relative; padding-left: 28px; }
+.check li::before { content: ""; position: absolute; left: 0; top: .38em; width: 16px; height: 16px; border-radius: 5px; border: 2px solid var(--m); }
+.check li b { color: var(--ink); }
+.dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.store { display: flex; align-items: center; gap: 20px; padding: 22px 24px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.store .qr { width: 112px; height: 112px; flex: none; border-radius: 10px; border: 1px solid var(--line); }
+.store h3 { font-size: 19px; font-weight: 900; }
+.store p { font-size: 14.5px; color: var(--muted); margin: 2px 0 12px; }
+.store .btn { padding: 9px 18px; font-size: 15px; white-space: nowrap; }
+@media (max-width: 420px) { .store { gap: 14px; padding: 18px 16px; } .store .qr { width: 96px; height: 96px; } }
+.stepsline { margin: 26px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.stepsline li { counter-increment: s; padding: 16px 18px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); font-size: 15px; }
+.stepsline li::before { content: counter(s); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: var(--brand-ink);
+  font-weight: 900; font-size: 14px; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.stepsline b { color: var(--ink); display: block; }
+.callout { margin-top: 18px; padding: 14px 18px; border-radius: 14px; background: var(--warn-soft); color: var(--ink); font-size: 15px; }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="產品介紹-網頁版.html"><i>人</i>人人 人資管理系統</a>
+  <div class="seg" aria-label="產品介紹">
+    <a href="產品介紹-網頁版.html">網頁版</a>
+    <a href="產品介紹-APP.html">手機 APP</a>
+    <a href="開始導入.html" aria-current="page">開始導入</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="kicker">新公司開始使用之前</span>
+    <h1>開始導入：<br>先把<em>四類資料</em>備齊</h1>
+    <p class="lead">新公司上線不必從零設定。班別、假別、薪資科目等規則可以整套帶入既有設定再調整；貴公司主要的工作，是把組織、人員與薪資資料填進兩份 Excel 範本。</p>
+    <div class="cta">
+      <a class="btn primary" href="#prepare">看要準備的資料</a>
+      <a class="btn" href="#app">下載 APP ↓</a>
+      <span class="time">閱讀時間約 5 分鐘</span>
+    </div>
+  </div>
+  <div>
+    <div class="win" aria-label="導入進度畫面示意">
+      <div class="win-bar"><i></i><i></i><i></i><span>公司導入　範例股份有限公司</span></div>
+      <div class="app-body m-brand">
+        <div class="scroll"><table class="t">
+          <tr><th>項目</th><th>由誰準備</th><th>狀態</th></tr>
+          <tr><td>公司資料與工號規則</td><td><span class="who both">一起確認</span></td><td><span class="pill ok">完成</span></td></tr>
+          <tr><td>範本一　組織與人員</td><td><span class="who you">貴公司</span></td><td><span class="pill ok">已匯入 86 位</span></td></tr>
+          <tr><td>範本二　薪資、保險、假別</td><td><span class="who you">貴公司</span></td><td><span class="pill warn">檢查中</span></td></tr>
+          <tr><td>產生帳號、管理員檢查</td><td><span class="who both">一起確認</span></td><td><span class="pill info">待進行</span></td></tr>
+          <tr><td>啟用上線</td><td><span class="who us">導入顧問</span></td><td><span class="pill info">待進行</span></td></tr>
+        </table></div>
+        <div class="note">⚠️ 範本二第 14 列「薪資範圍」不是可以選的值，請修正後重新上傳。</div>
+      </div>
+    </div>
+    <p class="cap">匯入前會先檢查；只要有一筆錯誤，整批都不會寫入，並指出哪一列、哪一欄要修。</p>
+  </div>
+</div></header>
+
+<section class="alt"><div class="wrap">
+  <div class="head"><span class="kicker">導入流程</span><h2>六個步驟，從準備到上線</h2>
+    <div class="legend"><span><b class="who you">貴公司</b>　準備資料、做決定</span><span><b class="who us">導入顧問</b>　設定系統、匯入資料</span><span><b class="who both">一起確認</b></span></div></div>
+  <ol class="tl">
+    <li><h3>確認公司資料與規則 <span class="who both">一起確認</span></h3><p>公司代碼、工號規則、薪資範圍、班別與假別。這些決定之後，範本裡的下拉選項才會出現正確的值。</p></li>
+    <li><h3>填寫範本一：組織與人員 <span class="who you">貴公司</span></h3><p>組織圖、在職人員清冊、每個人的出勤設定。先定組織、再填人員，主管欄位才對得起來。</p></li>
+    <li><h3>匯入與檢查 <span class="who us">導入顧問</span></h3><p>上傳後系統逐列檢查，有問題會回報要修正的位置；可以重複匯入直到正確。</p></li>
+    <li><h3>填寫範本二：薪資、保險與假別 <span class="who you">貴公司</span></h3><p>範本會先帶入已匯入的人員名單，貴公司只要補上每個人的薪資、投保與剩餘假別。</p></li>
+    <li><h3>產生帳號、管理員檢查 <span class="who both">一起確認</span></h3><p>導入期間只有公司管理員能登入，逐項核對資料；也可以先試跑一次出勤結算。</p></li>
+    <li><h3>啟用上線 <span class="who us">導入顧問</span></h3><p>啟用後同仁才能登入。通知同仁下載 APP、登入並修改密碼，就可以開始打卡。</p></li>
+  </ol>
+</div></section>
+
+<section id="prepare"><div class="wrap">
+  <div class="head"><span class="kicker">要準備的資料</span><h2>四類資料，可以現在就開始蒐集</h2><p>前兩類是「決定」，後兩類是「填表」。範本附有填寫說明與可選的值，另外提供一份虛構資料的範例檔可以對照。</p></div>
+  <div class="checks">
+    <div class="check m-brand"><span class="chip">① 公司基本資料</span><h3>公司是誰</h3><p>建立公司時需要，請先確認正式名稱與證號。</p><ul>
+      <li><b>公司全名、統一編號</b></li>
+      <li><b>公司代碼</b>：1～3 碼大寫英文，由貴公司決定</li>
+      <li><b>勞健保投保單位、所得稅扣繳單位</b></li>
+      <li><b>公司地址與各工作地點</b></li>
+      <li><b>單位圖章、錄取通知範本</b>：產生文件時使用，啟用前提供</li>
+    </ul></div>
+    <div class="check m-att"><span class="chip">② 規則與設定</span><h3>公司怎麼運作</h3><p>大多可以帶入既有設定再調整，只需要告訴我們和貴公司不同的地方。</p><ul>
+      <li><b>工號規則</b>：前置碼（1～5 碼）＋流水號（3～4 碼）；原有工號符合規則可以沿用</li>
+      <li><b>班別</b>：各班的上下班與休息時間</li>
+      <li><b>假別與給假方式</b>、國定假日與例休日</li>
+      <li><b>薪資範圍與子範圍</b>：例如總公司、各分部或門市</li>
+      <li><b>薪資科目</b>：本薪以外的津貼、加扣項</li>
+      <li><b>打卡方式與地點</b>：定位範圍、NFC 感應或 QR Code</li>
+    </ul></div>
+    <div class="check m-hr"><span class="chip">③ 範本一：組織與人員</span><h3>有哪些單位、哪些人</h3><p>一個 Excel 檔，三個分頁。</p><ul>
+      <li><b>組織圖</b>：單位代碼、名稱、上層單位、單位主管、成本中心</li>
+      <li><b>在職人員清冊</b>：工號、姓名、到職日、所屬單位、直屬主管、職稱、身分類別</li>
+      <li><b>個人資料</b>：證件號碼、生日、聯絡方式、緊急聯絡人、合約</li>
+      <li><b>出勤設定</b>：每個人的班別、是否需要打卡、表單簽核關卡（最多四關）</li>
+    </ul></div>
+    <div class="check m-pay"><span class="chip">④ 範本二：薪資、保險與假別</span><h3>每個人的薪資與保險現況</h3><p>一個 Excel 檔，以導入當時在職中的資料為準。</p><ul>
+      <li><b>基本薪資</b>：薪資類別、各薪資科目金額、薪轉帳戶</li>
+      <li><b>勞保、健保、勞退</b>：投保金額、投保身分、提繳率</li>
+      <li><b>所得稅</b>：扣繳方式、補充保費身分</li>
+      <li><b>眷屬</b>：健保眷屬、所得稅扶養親屬</li>
+      <li><b>剩餘假別</b>：特休、補休等目前還能使用的時數</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="head"><span class="kicker">前置動作</span><h2>資料以外，還要先安排的五件事</h2></div>
+  <div class="feats">
+    <div class="feat"><u>🙋</u><h3>指定導入窗口與管理員</h3><p>一位熟悉人事與薪資的窗口負責填表；至少一位公司管理員，導入期間登入檢查資料。</p></div>
+    <div class="feat"><u>📅</u><h3>決定上線日</h3><p>建議選在月初或計薪週期的第一天，當月的出勤與薪資才會完整。</p></div>
+    <div class="feat"><u>📍</u><h3>確認打卡地點</h3><p>列出所有上班地點；用定位打卡要確認範圍，用 NFC 或 QR Code 要先準備好張貼位置。</p></div>
+    <div class="feat"><u>🧹</u><h3>先整理舊資料</h3><p>工號不符合規則或重複、主管填的不是名冊上的人、選項填了範本沒有的值，是最常被擋下的三種錯誤。</p></div>
+    <div class="feat"><u>🔒</u><h3>安全地傳送檔案</h3><p>範本內含證件號碼與薪資，請用雙方約定的方式傳送，不要放在公開連結或群組裡。</p></div>
+  </div>
+</div></section>
+
+<section id="app"><div class="wrap">
+  <div class="head"><span class="kicker">APP 下載</span><h2>啟用當天，請同仁先裝好 APP</h2><p>在商店搜尋不到時請直接用下面的連結或掃描 QR Code。商店名稱是「人人 人資管理系統」，安裝後手機桌面顯示為「打卡系統」。</p></div>
+  <div class="dl">
+    <div class="store"><svg class="qr" viewBox="0 0 53 53" role="img" aria-label="iPhone 下載 QR Code" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM37 4h1v1h-1zM40 4h1v1h-1zM42 4h1v1h-1zM43 4h1v1h-1zM44 4h1v1h-1zM45 4h1v1h-1zM46 4h1v1h-1zM47 4h1v1h-1zM48 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM29 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM33 5h1v1h-1zM39 5h1v1h-1zM42 5h1v1h-1zM48 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM19 6h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM34 6h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM39 6h1v1h-1zM42 6h1v1h-1zM44 6h1v1h-1zM45 6h1v1h-1zM46 6h1v1h-1zM48 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM39 7h1v1h-1zM40 7h1v1h-1zM42 7h1v1h-1zM44 7h1v1h-1zM45 7h1v1h-1zM46 7h1v1h-1zM48 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM34 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM39 8h1v1h-1zM40 8h1v1h-1zM42 8h1v1h-1zM44 8h1v1h-1zM45 8h1v1h-1zM46 8h1v1h-1zM48 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM35 9h1v1h-1zM37 9h1v1h-1zM42 9h1v1h-1zM48 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h1v1h-1zM40 10h1v1h-1zM42 10h1v1h-1zM43 10h1v1h-1zM44 10h1v1h-1zM45 10h1v1h-1zM46 10h1v1h-1zM47 10h1v1h-1zM48 10h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM34 11h1v1h-1zM35 11h1v1h-1zM36 11h1v1h-1zM37 11h1v1h-1zM39 11h1v1h-1zM40 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM42 12h1v1h-1zM43 12h1v1h-1zM44 12h1v1h-1zM45 12h1v1h-1zM46 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM22 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM40 13h1v1h-1zM44 13h1v1h-1zM45 13h1v1h-1zM46 13h1v1h-1zM47 13h1v1h-1zM48 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM38 14h1v1h-1zM39 14h1v1h-1zM41 14h1v1h-1zM42 14h1v1h-1zM43 14h1v1h-1zM45 14h1v1h-1zM46 14h1v1h-1zM47 14h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM39 15h1v1h-1zM40 15h1v1h-1zM43 15h1v1h-1zM44 15h1v1h-1zM46 15h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM35 16h1v1h-1zM41 16h1v1h-1zM43 16h1v1h-1zM45 16h1v1h-1zM48 16h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM26 17h1v1h-1zM31 17h1v1h-1zM34 17h1v1h-1zM36 17h1v1h-1zM40 17h1v1h-1zM44 17h1v1h-1zM46 17h1v1h-1zM5 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM33 18h1v1h-1zM37 18h1v1h-1zM39 18h1v1h-1zM40 18h1v1h-1zM42 18h1v1h-1zM47 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM26 19h1v1h-1zM32 19h1v1h-1zM34 19h1v1h-1zM36 19h1v1h-1zM40 19h1v1h-1zM41 19h1v1h-1zM44 19h1v1h-1zM46 19h1v1h-1zM48 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM31 20h1v1h-1zM34 20h1v1h-1zM35 20h1v1h-1zM41 20h1v1h-1zM42 20h1v1h-1zM43 20h1v1h-1zM45 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM28 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM36 21h1v1h-1zM39 21h1v1h-1zM40 21h1v1h-1zM43 21h1v1h-1zM46 21h1v1h-1zM4 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM16 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM33 22h1v1h-1zM35 22h1v1h-1zM36 22h1v1h-1zM37 22h1v1h-1zM39 22h1v1h-1zM42 22h1v1h-1zM43 22h1v1h-1zM44 22h1v1h-1zM47 22h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM25 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM37 23h1v1h-1zM39 23h1v1h-1zM41 23h1v1h-1zM43 23h1v1h-1zM46 23h1v1h-1zM47 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM35 24h1v1h-1zM37 24h1v1h-1zM38 24h1v1h-1zM40 24h1v1h-1zM41 24h1v1h-1zM42 24h1v1h-1zM43 24h1v1h-1zM44 24h1v1h-1zM47 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM33 25h1v1h-1zM34 25h1v1h-1zM35 25h1v1h-1zM37 25h1v1h-1zM39 25h1v1h-1zM40 25h1v1h-1zM44 25h1v1h-1zM45 25h1v1h-1zM46 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM32 26h1v1h-1zM34 26h1v1h-1zM36 26h1v1h-1zM38 26h1v1h-1zM40 26h1v1h-1zM42 26h1v1h-1zM44 26h1v1h-1zM46 26h1v1h-1zM47 26h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM37 27h1v1h-1zM40 27h1v1h-1zM44 27h1v1h-1zM45 27h1v1h-1zM46 27h1v1h-1zM47 27h1v1h-1zM4 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM18 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM33 28h1v1h-1zM34 28h1v1h-1zM35 28h1v1h-1zM37 28h1v1h-1zM39 28h1v1h-1zM40 28h1v1h-1zM41 28h1v1h-1zM42 28h1v1h-1zM43 28h1v1h-1zM44 28h1v1h-1zM45 28h1v1h-1zM47 28h1v1h-1zM4 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM35 29h1v1h-1zM41 29h1v1h-1zM45 29h1v1h-1zM46 29h1v1h-1zM48 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM30 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM38 30h1v1h-1zM41 30h1v1h-1zM43 30h1v1h-1zM44 30h1v1h-1zM46 30h1v1h-1zM47 30h1v1h-1zM4 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM32 31h1v1h-1zM39 31h1v1h-1zM40 31h1v1h-1zM43 31h1v1h-1zM46 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM27 32h1v1h-1zM31 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM42 32h1v1h-1zM44 32h1v1h-1zM47 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM9 33h1v1h-1zM11 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM17 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM31 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM37 33h1v1h-1zM42 33h1v1h-1zM46 33h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM9 34h1v1h-1zM10 34h1v1h-1zM11 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM14 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM23 34h1v1h-1zM27 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1zM35 34h1v1h-1zM38 34h1v1h-1zM40 34h1v1h-1zM43 34h1v1h-1zM45 34h1v1h-1zM47 34h1v1h-1zM6 35h1v1h-1zM8 35h1v1h-1zM9 35h1v1h-1zM11 35h1v1h-1zM14 35h1v1h-1zM15 35h1v1h-1zM16 35h1v1h-1zM18 35h1v1h-1zM19 35h1v1h-1zM23 35h1v1h-1zM24 35h1v1h-1zM28 35h1v1h-1zM29 35h1v1h-1zM31 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM36 35h1v1h-1zM37 35h1v1h-1zM42 35h1v1h-1zM43 35h1v1h-1zM46 35h1v1h-1zM47 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM11 36h1v1h-1zM14 36h1v1h-1zM16 36h1v1h-1zM17 36h1v1h-1zM20 36h1v1h-1zM22 36h1v1h-1zM23 36h1v1h-1zM25 36h1v1h-1zM27 36h1v1h-1zM29 36h1v1h-1zM31 36h1v1h-1zM34 36h1v1h-1zM40 36h1v1h-1zM41 36h1v1h-1zM44 36h1v1h-1zM47 36h1v1h-1zM5 37h1v1h-1zM8 37h1v1h-1zM9 37h1v1h-1zM11 37h1v1h-1zM13 37h1v1h-1zM14 37h1v1h-1zM16 37h1v1h-1zM17 37h1v1h-1zM18 37h1v1h-1zM19 37h1v1h-1zM20 37h1v1h-1zM21 37h1v1h-1zM23 37h1v1h-1zM26 37h1v1h-1zM28 37h1v1h-1zM32 37h1v1h-1zM33 37h1v1h-1zM34 37h1v1h-1zM35 37h1v1h-1zM36 37h1v1h-1zM39 37h1v1h-1zM40 37h1v1h-1zM41 37h1v1h-1zM43 37h1v1h-1zM45 37h1v1h-1zM46 37h1v1h-1zM48 37h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM11 38h1v1h-1zM14 38h1v1h-1zM15 38h1v1h-1zM18 38h1v1h-1zM20 38h1v1h-1zM21 38h1v1h-1zM24 38h1v1h-1zM25 38h1v1h-1zM27 38h1v1h-1zM29 38h1v1h-1zM30 38h1v1h-1zM37 38h1v1h-1zM40 38h1v1h-1zM41 38h1v1h-1zM45 38h1v1h-1zM46 38h1v1h-1zM5 39h1v1h-1zM6 39h1v1h-1zM7 39h1v1h-1zM8 39h1v1h-1zM16 39h1v1h-1zM23 39h1v1h-1zM24 39h1v1h-1zM28 39h1v1h-1zM31 39h1v1h-1zM32 39h1v1h-1zM34 39h1v1h-1zM36 39h1v1h-1zM37 39h1v1h-1zM39 39h1v1h-1zM40 39h1v1h-1zM45 39h1v1h-1zM46 39h1v1h-1zM4 40h1v1h-1zM7 40h1v1h-1zM8 40h1v1h-1zM10 40h1v1h-1zM11 40h1v1h-1zM13 40h1v1h-1zM15 40h1v1h-1zM16 40h1v1h-1zM17 40h1v1h-1zM19 40h1v1h-1zM22 40h1v1h-1zM24 40h1v1h-1zM25 40h1v1h-1zM26 40h1v1h-1zM27 40h1v1h-1zM28 40h1v1h-1zM31 40h1v1h-1zM35 40h1v1h-1zM40 40h1v1h-1zM41 40h1v1h-1zM42 40h1v1h-1zM43 40h1v1h-1zM44 40h1v1h-1zM46 40h1v1h-1zM48 40h1v1h-1zM12 41h1v1h-1zM17 41h1v1h-1zM20 41h1v1h-1zM24 41h1v1h-1zM28 41h1v1h-1zM33 41h1v1h-1zM34 41h1v1h-1zM35 41h1v1h-1zM36 41h1v1h-1zM37 41h1v1h-1zM39 41h1v1h-1zM40 41h1v1h-1zM44 41h1v1h-1zM45 41h1v1h-1zM46 41h1v1h-1zM48 41h1v1h-1zM4 42h1v1h-1zM5 42h1v1h-1zM6 42h1v1h-1zM7 42h1v1h-1zM8 42h1v1h-1zM9 42h1v1h-1zM10 42h1v1h-1zM16 42h1v1h-1zM19 42h1v1h-1zM20 42h1v1h-1zM21 42h1v1h-1zM22 42h1v1h-1zM24 42h1v1h-1zM26 42h1v1h-1zM28 42h1v1h-1zM29 42h1v1h-1zM30 42h1v1h-1zM31 42h1v1h-1zM34 42h1v1h-1zM35 42h1v1h-1zM36 42h1v1h-1zM37 42h1v1h-1zM38 42h1v1h-1zM39 42h1v1h-1zM40 42h1v1h-1zM42 42h1v1h-1zM44 42h1v1h-1zM46 42h1v1h-1zM4 43h1v1h-1zM10 43h1v1h-1zM12 43h1v1h-1zM13 43h1v1h-1zM16 43h1v1h-1zM18 43h1v1h-1zM23 43h1v1h-1zM24 43h1v1h-1zM28 43h1v1h-1zM29 43h1v1h-1zM30 43h1v1h-1zM31 43h1v1h-1zM32 43h1v1h-1zM33 43h1v1h-1zM34 43h1v1h-1zM36 43h1v1h-1zM37 43h1v1h-1zM39 43h1v1h-1zM40 43h1v1h-1zM44 43h1v1h-1zM45 43h1v1h-1zM46 43h1v1h-1zM47 43h1v1h-1zM48 43h1v1h-1zM4 44h1v1h-1zM6 44h1v1h-1zM7 44h1v1h-1zM8 44h1v1h-1zM10 44h1v1h-1zM12 44h1v1h-1zM13 44h1v1h-1zM15 44h1v1h-1zM16 44h1v1h-1zM22 44h1v1h-1zM24 44h1v1h-1zM25 44h1v1h-1zM26 44h1v1h-1zM27 44h1v1h-1zM28 44h1v1h-1zM29 44h1v1h-1zM33 44h1v1h-1zM34 44h1v1h-1zM37 44h1v1h-1zM39 44h1v1h-1zM40 44h1v1h-1zM41 44h1v1h-1zM42 44h1v1h-1zM43 44h1v1h-1zM44 44h1v1h-1zM45 44h1v1h-1zM47 44h1v1h-1zM48 44h1v1h-1zM4 45h1v1h-1zM6 45h1v1h-1zM7 45h1v1h-1zM8 45h1v1h-1zM10 45h1v1h-1zM12 45h1v1h-1zM13 45h1v1h-1zM14 45h1v1h-1zM16 45h1v1h-1zM17 45h1v1h-1zM19 45h1v1h-1zM20 45h1v1h-1zM22 45h1v1h-1zM24 45h1v1h-1zM25 45h1v1h-1zM28 45h1v1h-1zM31 45h1v1h-1zM34 45h1v1h-1zM35 45h1v1h-1zM39 45h1v1h-1zM41 45h1v1h-1zM44 45h1v1h-1zM45 45h1v1h-1zM46 45h1v1h-1zM47 45h1v1h-1zM48 45h1v1h-1zM4 46h1v1h-1zM6 46h1v1h-1zM7 46h1v1h-1zM8 46h1v1h-1zM10 46h1v1h-1zM12 46h1v1h-1zM14 46h1v1h-1zM17 46h1v1h-1zM19 46h1v1h-1zM30 46h1v1h-1zM32 46h1v1h-1zM33 46h1v1h-1zM35 46h1v1h-1zM38 46h1v1h-1zM40 46h1v1h-1zM41 46h1v1h-1zM43 46h1v1h-1zM45 46h1v1h-1zM46 46h1v1h-1zM47 46h1v1h-1zM4 47h1v1h-1zM10 47h1v1h-1zM13 47h1v1h-1zM14 47h1v1h-1zM15 47h1v1h-1zM21 47h1v1h-1zM24 47h1v1h-1zM26 47h1v1h-1zM28 47h1v1h-1zM29 47h1v1h-1zM32 47h1v1h-1zM34 47h1v1h-1zM36 47h1v1h-1zM41 47h1v1h-1zM45 47h1v1h-1zM46 47h1v1h-1zM4 48h1v1h-1zM5 48h1v1h-1zM6 48h1v1h-1zM7 48h1v1h-1zM8 48h1v1h-1zM9 48h1v1h-1zM10 48h1v1h-1zM12 48h1v1h-1zM14 48h1v1h-1zM16 48h1v1h-1zM17 48h1v1h-1zM20 48h1v1h-1zM22 48h1v1h-1zM23 48h1v1h-1zM26 48h1v1h-1zM27 48h1v1h-1zM28 48h1v1h-1zM29 48h1v1h-1zM31 48h1v1h-1zM37 48h1v1h-1zM40 48h1v1h-1zM46 48h1v1h-1zM47 48h1v1h-1z" fill="#000"/></svg><div><h3>iPhone</h3><p>App Store</p><a class="btn primary" href="https://apps.apple.com/tw/app/%E4%BA%BA%E4%BA%BA-%E4%BA%BA%E8%B3%87%E7%AE%A1%E7%90%86%E7%B3%BB%E7%B5%B1/id6820888032" target="_blank" rel="noopener">前往 App Store</a></div></div>
+    <div class="store"><svg class="qr" viewBox="0 0 41 41" role="img" aria-label="Android 下載 QR Code" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM36 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM32 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM6 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM4 17h1v1h-1zM9 17h1v1h-1zM15 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM30 17h1v1h-1zM34 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM33 18h1v1h-1zM35 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM34 19h1v1h-1zM5 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM36 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM4 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM35 22h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM29 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM26 26h1v1h-1zM33 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM35 28h1v1h-1zM36 28h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM35 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM25 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h1v1h-1zM17 34h1v1h-1zM19 34h1v1h-1zM21 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM26 34h1v1h-1zM27 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM14 35h1v1h-1zM15 35h1v1h-1zM16 35h1v1h-1zM20 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM27 35h1v1h-1zM29 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM18 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM23 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM31 36h1v1h-1zM35 36h1v1h-1z" fill="#000"/></svg><div><h3>Android</h3><p>Google Play</p><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.shuhsen.hrs" target="_blank" rel="noopener">前往 Google Play</a></div></div>
+  </div>
+  <ol class="stepsline">
+    <li><b>下載並開啟 APP</b>依手機系統選擇上面的連結。</li>
+    <li><b>登入</b>帳號與初始密碼由貴公司人事通知。</li>
+    <li><b>修改密碼</b>第一次登入一定要改成自己的密碼。</li>
+    <li><b>允許定位與通知</b>定位用來打卡，通知用來收薪資單與公告。</li>
+  </ol>
+  <div class="callout">💡 公司啟用之前，一般同仁還不能登入；APP 可以先安裝，等人事通知上線日再登入。</div>
+</div></section>
+
+<section class="end"><div class="wrap"><div class="box">
+  <h2>還不確定系統適不適合？</h2>
+  <p>先看看系統實際能做什麼，再決定要不要開始準備資料。需要範本或有任何問題，歡迎聯絡您的業務窗口。</p>
+  <div class="cta"><a class="btn" href="產品介紹-網頁版.html">網頁版介紹 →</a><a class="btn" href="產品介紹-APP.html">手機 APP 介紹 →</a></div>
+</div></div></section>
+<footer><div class="wrap">人人 人資管理系統　·　畫面為示意，資料皆為虛構　·　<a href="index.html">系統更新說明</a></div></footer>
+</body>
+</html>

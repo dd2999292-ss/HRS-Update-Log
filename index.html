@@ -27,6 +27,7 @@
   .list.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .list.two .item { height: 100%; display: flex; flex-direction: column; }
   .list.two .meta { margin-top: auto; padding-top: 14px; }
+  .list.two li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .item { display: block; padding: 22px 26px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
     color: inherit; text-decoration: none; transition: border-color .15s; }
   .item:hover, .item:focus-visible { border-color: var(--brand); outline: none; }
@@ -74,6 +75,17 @@
           <span class="tag">APP</span>
           <span class="tag ok">約 3 分鐘</span>
           <span class="go">看介紹 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="item" href="開始導入.html">
+        <h3>開始導入：新公司上線前要準備什麼</h3>
+        <p>導入流程六個步驟、要蒐集的四類資料（公司資料、規則設定、組織與人員、薪資保險與假別）、前置動作，以及 APP 下載連結。</p>
+        <div class="meta">
+          <span class="tag">導入指南</span>
+          <span class="tag ok">含 APP 下載</span>
+          <span class="go">看說明 →</span>
         </div>
       </a>
     </li>
