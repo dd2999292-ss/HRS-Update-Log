@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加班費與日加班說明</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #ffffff; --ink: #1c2434; --muted: #5b6577; --line: #dde3ee;
+    --brand: #2f4fd0; --brand-soft: #e8edff; --ok: #166534; --ok-soft: #dcfce7;
+    --warn: #92400e; --warn-soft: #fef3c7; --hr: #1d4ed8; --hr-soft: #dbeafe; --mgr: #7c3aed; --mgr-soft: #ede9fe;
+    --red: #b91c1c; --red-soft: #fee2e2; --field: #ffffff; --gray-soft: #eef1f6;
+    --shadow: 0 1px 2px rgba(20, 30, 60, .06), 0 8px 24px rgba(20, 30, 60, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #10141d; --card: #181e2a; --ink: #e8ecf5; --muted: #a2acc0; --line: #2a3344;
+      --brand: #8ea2ff; --brand-soft: #222c52; --ok: #86efac; --ok-soft: #12351f; --warn: #fcd34d; --warn-soft: #3d2f0c;
+      --hr: #93c5fd; --hr-soft: #172b4d; --mgr: #c4b5fd; --mgr-soft: #2c2350;
+      --red: #fca5a5; --red-soft: #47191c; --field: #121824; --gray-soft: #222a3a;
+      --shadow: none; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.75; font-size: 16px;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  header.top { padding: 28px 28px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+  header.top .kicker { color: var(--brand); font-weight: 700; font-size: 14px; letter-spacing: .08em; }
+  header.top .kicker a { color: inherit; text-decoration: none; }
+  header.top .kicker a:hover { text-decoration: underline; }
+  h1 { font-size: 30px; line-height: 1.3; margin: 6px 0 10px; text-wrap: balance; }
+  header.top p { margin: 0; color: var(--muted); max-width: 44em; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--brand-soft); color: var(--brand); white-space: nowrap; }
+  .tag.hr { background: var(--hr-soft); color: var(--hr); }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  nav.toc { margin: 20px 0 0; padding: 16px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  nav.toc b { font-size: 14px; color: var(--muted); }
+  nav.toc ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--brand); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { margin-top: 28px; padding: 26px 28px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+  h2 { font-size: 23px; margin: 0 0 6px; line-height: 1.35; }
+  h2 .no { color: var(--brand); margin-right: 8px; }
+  h3 { font-size: 18px; margin: 26px 0 6px; }
+  p { margin: 8px 0; }
+  .lead { color: var(--muted); margin-top: 0; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin: 3px 0; }
+  .note { margin: 14px 0; padding: 12px 16px; border-radius: 12px; background: var(--brand-soft); border-left: 4px solid var(--brand); font-size: 15px; }
+  .note.warn { background: var(--warn-soft); border-left-color: var(--warn); }
+  .note.ok { background: var(--ok-soft); border-left-color: var(--ok); }
+  .note b:first-child { margin-right: 4px; }
+  .tablewrap { overflow-x: auto; margin: 12px 0; }
+  table.t { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 520px; }
+  table.t th, table.t td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.t th { font-size: 13px; color: var(--muted); font-weight: 700; background: var(--bg); }
+  table.t td.c, table.t th.c { text-align: center; white-space: nowrap; }
+  table.t td.n, table.t th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  kbd { display: inline-block; padding: 0 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); font-family: inherit; font-size: .92em; font-weight: 700; white-space: nowrap; }
+  dl.faq dt { font-weight: 700; margin-top: 16px; }
+  dl.faq dd { margin: 4px 0 0; color: var(--ink); }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; text-align: center; }
+  .nw { white-space: nowrap; }
+
+  /* 流程步驟 */
+  .steps { list-style: none; padding: 0; margin: 14px 0 4px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; counter-reset: st; }
+  .steps li { counter-increment: st; margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14px; line-height: 1.6; }
+  .steps li::before { content: counter(st); display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center;
+    background: var(--brand); color: #fff; font-weight: 700; font-size: 13px; margin-right: 8px; }
+  .steps li b { font-size: 15px; }
+  .steps li span { display: block; color: var(--muted); margin-top: 4px; }
+
+  /* 示意圖：用網頁元件畫出畫面的樣子（資料是虛構的） */
+  figure.shot { margin: 16px 0 6px; padding: 18px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+  figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 12px; text-align: center; }
+  .ui { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.6; min-width: 0; }
+  .ui + .ui { margin-top: 10px; }
+  .ui .ttl { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .ui .s { color: var(--muted); font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .inp { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--field);
+    font-variant-numeric: tabular-nums; white-space: nowrap; min-height: 32px; }
+  .inp.ph { color: var(--muted); }
+  .inp i { font-style: normal; color: var(--muted); font-size: 12px; }
+  .btn { display: inline-block; padding: 5px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .btn.pri { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .crumbs span { padding: 3px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13px; font-weight: 700; color: var(--muted); }
+  .crumbs span.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .ck { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; white-space: nowrap; }
+  .ck::before { content: ""; width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid var(--muted); background: var(--field); }
+  .ck.on::before { background: var(--brand); border-color: var(--brand); box-shadow: inset 0 0 0 2.5px var(--field); }
+  .rd { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--field); vertical-align: -3px; }
+  .rd.on { border-color: var(--brand); box-shadow: inset 0 0 0 3.5px var(--field); background: var(--brand); }
+  .opt { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; white-space: nowrap; }
+  table.m { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 560px; }
+  table.m th, table.m td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.m th { font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  table.m td.c, table.m th.c { text-align: center; }
+  table.m td.n, table.m th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.m tr.hl td { background: var(--warn-soft); }
+  table.m tr:last-child td { border-bottom: 0; }
+  .law { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--hr-soft); color: var(--hr); vertical-align: 1px; }
+  .pill { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: var(--gray-soft); color: var(--muted); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.part { background: var(--warn-soft); color: var(--warn); }
+  .pill.no { background: var(--red-soft); color: var(--red); }
+  .pill.pend { background: var(--mgr-soft); color: var(--mgr); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .alert { padding: 10px 14px; border-radius: 10px; background: var(--warn-soft); border: 1px solid var(--warn); color: var(--ink); font-size: 14px; }
+  .alert b { color: var(--warn); }
+  .formula { margin: 12px 0; padding: 14px 18px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 15px; line-height: 2; overflow-x: auto; }
+  .formula b { white-space: nowrap; }
+  .eg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; margin: 12px 0; }
+  .eg > div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14.5px; line-height: 1.7; min-width: 0; }
+  .eg h4 { margin: 0 0 4px; font-size: 15px; }
+  .eg .calc { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .eg .res { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 640px) {
+    header.top, section { padding: 20px 18px; }
+    h1 { font-size: 25px; }
+    h2 { font-size: 20px; }
+    nav.toc ol { columns: 1; }
+    figure.shot { padding: 12px; }
+  }
+
+  /* 這一頁加的：小字說明、分段倍率圖、薪資單示意 */
+  .s { color: var(--muted); font-size: 13px; }
+  section a { color: var(--brand); }
+  table.slip { min-width: 320px; }
+  table.slip td, table.slip th { padding: 6px 8px; }
+  .tiers { display: grid; gap: 10px; margin: 14px 0; }
+  .tier-row { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 12px; align-items: center; }
+  .tier-name { font-size: 14px; line-height: 1.4; }
+  .tier { display: flex; gap: 2px; border-radius: 10px; overflow: hidden; min-width: 0; }
+  .tier > div { min-width: 0; padding: 8px 10px; font-size: 13px; line-height: 1.45; color: var(--ink); }
+  .tier > div b { display: block; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .tier > div span { color: var(--muted); }
+  .tier .z { background: var(--gray-soft); }
+  .tier .a { background: var(--brand-soft); }
+  .tier .b { background: var(--hr-soft); }
+  .tier .c { background: var(--mgr-soft); }
+  @media (max-width: 640px) {
+    .tier-row { grid-template-columns: 1fr; gap: 4px; }
+    .tier { flex-direction: column; }
+    .meta .tag { white-space: normal; }
+    table.slip { min-width: 0; font-size: 12.5px; }
+    table.slip td, table.slip th { padding: 6px 4px; }
+    table.slip td.c { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker"><a href="index.html">人人 人資管理系統</a>　操作說明</div>
+    <h1>加班費與日加班說明</h1>
+    <p>薪資單上的加班費怎麼分列、主管怎麼指定「日加班」、加班費與日加班的金額各是怎麼算出來的，一次說明清楚。</p>
+    <div class="meta">
+      <span class="tag">網頁版</span>
+      <span class="tag hr">出勤時間管理</span>
+      <span class="tag hr">薪酬管理</span>
+      <span class="tag ok">含畫面示意與計算範例</span>
+      <span class="tag warn">適用對象：公司管理員、單位主管、出勤與薪資管理人員</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <b>目錄</b>
+    <ol>
+      <li><a href="#s1">先分清楚三個名詞</a></li>
+      <li><a href="#s2">加班類型怎麼判定</a></li>
+      <li><a href="#s3">薪資單：加班日的顯示方式</a></li>
+      <li><a href="#s4">主管怎麼指定日加班</a></li>
+      <li><a href="#s5">月休日有出勤怎麼處理</a></li>
+      <li><a href="#s6">加班費怎麼算（含範例）</a></li>
+      <li><a href="#s7">日加班怎麼算（含範例）</a></li>
+      <li><a href="#s8">每月作業流程</a></li>
+      <li><a href="#s9">常見問題</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section id="s1">
+    <h2><span class="no">1</span>先分清楚三個名詞</h2>
+    <p class="lead">「加班日」和「日加班」名稱很像，但來源、算法、在薪資單上的位置都不一樣。</p>
+    <div class="tablewrap">
+      <table class="t">
+        <thead><tr><th style="width:8em">名詞</th><th>意思</th><th style="width:8em">結算項目</th><th style="width:15em">薪資單上的位置</th></tr></thead>
+        <tbody>
+          <tr><td><b>加班時</b><br><span class="s">平日加班</span></td><td>班表是上班的日子，提早上班或延後下班的加班。</td><td>加班費</td><td>加班費區塊「(免稅)加班時-前段」「(免稅)加班時-後段」</td></tr>
+          <tr><td><b>加班日</b><br><span class="s">假日加班</span></td><td>平日以外的日子送的加班單：休息日、休假日（班表排月休的那一天）、例假日、國定假日。</td><td>加班費</td><td>加班費區塊「(免稅)加班日」，或拆成加班日細目三列（<a href="#s3">第 3 節</a>）</td></tr>
+          <tr><td><b>日加班</b></td><td>這個月排休天數不足時，主管把某個「上班日」整天指定為休息日加班（<a href="#s4">第 4 節</a>）。</td><td>月休代金</td><td>不休假代金區塊「月休、其他假別」</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>簡單記：</b>同仁送加班單算出來的是「加班時」或「加班日」；主管在月底「主管確認時數」指定的才是「日加班」。</div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <h2><span class="no">2</span>加班類型怎麼判定</h2>
+    <p class="lead">系統依「加班那一天」的班表與行事曆決定加班類型，由上往下判斷，符合就停。</p>
+    <div class="tablewrap">
+      <table class="t">
+        <thead><tr><th class="c" style="width:4em">順序</th><th>那一天的狀況</th><th style="width:9em">加班類型</th></tr></thead>
+        <tbody>
+          <tr><td class="c">1</td><td>是「國定假日」設定裡的日子</td><td><b>國定假日</b></td></tr>
+          <tr><td class="c">2</td><td>班表排的是「月休」</td><td><b>休假日</b></td></tr>
+          <tr><td class="c">3</td><td>班表排的是半天休（上午休／下午休），而且班別的「半天休當天加班性質」設為休假日加班</td><td><b>休假日</b></td></tr>
+          <tr><td class="c">4</td><td>那一天沒有班表：依出勤管理設定的例假日、休息日是星期幾</td><td><b>例假日</b>或<b>休息日</b></td></tr>
+          <tr><td class="c">5</td><td>其他（班表是上班日）</td><td><b>平日</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><b>特殊情形日</b>（例如投票日）設定成「出勤視為加班」時，依設定「比照休息日」或「比照國定假日」計算。</li>
+      <li><b>休假日與休息日的差別：</b>休假日是班表排月休的那一天；休息日是沒有班表時依星期判定的那一天。兩者的加班費倍率各自在班別設定，通常相同。</li>
+    </ul>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <h2><span class="no">3</span>薪資單：加班日的顯示方式</h2>
+    <p class="lead">假日加班在薪資單上可以合併成一列，也可以依加班類型拆成三列，由各公司自己選。</p>
+    <h3>設定畫面在哪裡</h3>
+    <p>主介面 › 薪酬管理 › <kbd>薪資管理設定</kbd> › <kbd>計算與清單</kbd> › <kbd>薪資單設計</kbd> › 加班費區塊最上面的「加班日的顯示方式」</p>
+    <figure class="shot">
+      <div class="ui">
+        <div class="ttl">加班日的顯示方式 <span class="pill">二選一</span></div>
+        <div class="row">
+          <span class="opt"><span class="rd"></span>合併一列「(免稅)加班日」</span>
+          <span class="opt"><span class="rd on"></span>加班日細目（依加班類型分列）</span>
+        </div>
+      </div>
+      <div class="eg" style="margin-bottom:0">
+        <div>
+          <h4>合併一列（預設）</h4>
+          <div class="tablewrap" style="margin:6px 0 0">
+            <table class="m slip">
+              <thead><tr><th>項目</th><th class="n">時數</th><th class="c">倍數</th><th class="n">金額</th></tr></thead>
+              <tbody>
+                <tr class="hl"><td>(免稅)加班日</td><td class="n">12.00</td><td class="c">—</td><td class="n">2,804</td></tr>
+                <tr><td>(免稅)加班時-前段</td><td class="n">6.00</td><td class="c">4/3</td><td class="n">1,608</td></tr>
+                <tr><td>(免稅)加班時-後段</td><td class="n">2.00</td><td class="c">5/3</td><td class="n">668</td></tr>
+                <tr><td><b>加班費小計</b></td><td></td><td></td><td class="n"><b>5,080</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h4>加班日細目</h4>
+          <div class="tablewrap" style="margin:6px 0 0">
+            <table class="m slip">
+              <thead><tr><th>項目</th><th class="n">時數</th><th class="c">倍數</th><th class="n">金額</th></tr></thead>
+              <tbody>
+                <tr class="hl"><td>(免稅)加班日-休息日</td><td class="n">4.00</td><td class="c">4/3+5/3+8/3</td><td class="n">1,204</td></tr>
+                <tr class="hl"><td>(免稅)加班日-國定假日</td><td class="n">8.00</td><td class="c">1+4/3+5/3</td><td class="n">1,600</td></tr>
+                <tr><td>(免稅)加班時-前段</td><td class="n">6.00</td><td class="c">4/3</td><td class="n">1,608</td></tr>
+                <tr><td>(免稅)加班時-後段</td><td class="n">2.00</td><td class="c">5/3</td><td class="n">668</td></tr>
+                <tr><td><b>加班費小計</b></td><td></td><td></td><td class="n"><b>5,080</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <figcaption>同一位同仁、同一個月的兩種顯示方式（示意，金額是虛構的）。這位同仁沒有例假日加班，所以「(免稅)加班日-例假日」那一列沒有出現。</figcaption>
+    </figure>
+    <h3>細目三列各放什麼</h3>
+    <div class="tablewrap">
+      <table class="t">
+        <thead><tr><th style="width:14em">薪資單上的列</th><th>包含的加班類型</th><th style="width:9em">倍數欄文字</th></tr></thead>
+        <tbody>
+          <tr><td><b>(免稅)加班日-休息日</b></td><td>休息日、休假日（班表排月休的那一天）、比照休息日的特殊情形日</td><td class="nw">4/3+5/3+8/3</td></tr>
+          <tr><td><b>(免稅)加班日-例假日</b></td><td>例假日</td><td class="nw">1+4/3+5/3</td></tr>
+          <tr><td><b>(免稅)加班日-國定假日</b></td><td>國定假日、比照國定假日的特殊情形日</td><td class="nw">1+4/3+5/3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>規則</h3>
+    <ul>
+      <li><b>兩種方式只能選一種。</b>沒有改過的公司是合併一列，跟以前一樣。</li>
+      <li><b>兩種方式的金額相同。</b>細目三列加起來就是原本「(免稅)加班日」那一列，加班費小計、實領金額都不會變。</li>
+      <li><b>倍數欄是固定的說明文字</b>，代表各時段的倍率（見<a href="#s6">第 6 節</a>），不會隨班別設定改變。實際金額一律依班別設定的倍率計算。</li>
+      <li>細目三列預設「有金額才顯示」，可以各自改成一律顯示或隱藏。</li>
+      <li>只列免稅的部分。當月加班超過免稅時數上限的部分，列在「(應稅)加班」。</li>
+      <li>主管指定的「日加班」不在這裡，它列在不休假代金區塊（見<a href="#s7">第 7 節</a>）。</li>
+    </ul>
+    <div class="note warn"><b>改成細目之後，要「重新計算」過的月份才會有三列。</b>改設定以前就算好的月份，系統分不出類型，仍然顯示成一列「(免稅)加班日」；已經發布給同仁的薪資單不會變。</div>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <h2><span class="no">4</span>主管怎麼指定日加班</h2>
+    <p class="lead">同仁這個月實際排休的天數比可排休的天數少時，少休的那幾天要由主管指定是哪幾個上班日，那幾天整天以休息日加班計算。</p>
+    <div class="formula"><b>日加班天數</b> ＝ <b>本月可排休天數</b> － <b>已排休天數</b><br><span class="s">可排休天數來自班別設定；到職、離職當月依在職天數比例計算。半天休算 0.5 天。</span></div>
+    <h3>操作畫面在哪裡</h3>
+    <p>主介面 › 出勤時間管理 › <kbd>主管確認時數</kbd></p>
+    <figure class="shot">
+      <div class="ui">
+        <div class="ttl">🗓️ 本月日加班天數</div>
+        <div class="alert"><b>⚠️</b> 本月可排休 8 天 − 排休 7 天 ＝ 日加班 <b>1</b> 天；請在下方勾選「指定為日加班」剛好 1 天（只能選班表上班、有打卡的日子），那天整天算休息日加班。</div>
+      </div>
+      <div class="ui">
+        <div class="tablewrap" style="margin:0">
+          <table class="m">
+            <thead><tr><th>日期</th><th>班表</th><th>打卡</th><th>確認內容</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">12/18（五）</td><td class="nw">08:00–17:00</td><td class="nw">07:58–17:03</td><td><span class="ck">指定為日加班</span></td></tr>
+              <tr class="hl"><td class="nw">12/19（六）</td><td class="nw">08:00–17:00</td><td class="nw">07:00–19:00</td><td>
+                <span class="ck on">指定為日加班</span><br>
+                <span class="s">🗓️ 日加班（整天算休息日加班）打卡 07:00–19:00，共 12 小時；當天已核准加班 3 小時（會併入，不另算）</span><br>
+                <span class="opt"><span class="rd on"></span>固定 8 小時＋當天加班 3 小時</span>
+                <span class="opt"><span class="rd"></span>依實際打卡</span>
+                <b class="nw">→ 11 小時</b>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px;justify-content:flex-end"><span class="btn pri">以上已確認，送出存檔</span></div>
+      <figcaption>示意畫面，日期與時間是虛構的。</figcaption>
+    </figure>
+    <h3>操作步驟</h3>
+    <ol>
+      <li>選月份，點要確認的同仁。</li>
+      <li>看「本月日加班天數」的提示，確認要指定幾天。</li>
+      <li>在逐日明細找到要指定的日子，勾選 <kbd>指定為日加班</kbd>。</li>
+      <li>選那一天的時數算法：<b>固定 8 小時（＋當天已核准的加班時數）</b>，或<b>依實際打卡</b>（打卡總時數扣掉休息時數，休息預設 1.5 小時，可以修改）。</li>
+      <li>其他日子照平常確認：提早上班、延後下班是否承認加班，遲到、早退是否確認。</li>
+      <li>按 <kbd>以上已確認，送出存檔</kbd>，狀態變成「主管已確認」。</li>
+      <li>管理員在 <kbd>主管確認時數總覽</kbd> 勾選同仁，按 <kbd>拋轉到結算作業</kbd> 之後才生效。</li>
+    </ol>
+    <h3>規則</h3>
+    <ul>
+      <li><b>只能指定班表是「上班」而且當天有打卡的日子。</b>班表排月休的日子不能指定（改用<a href="#s5">第 5 節</a>的方式）。</li>
+      <li><b>要剛好指定提示的天數</b>，多或少都不能送出。半天休那天算 0.5 天，固定時數是上班那半天的時數。</li>
+      <li><b>當天有「審核中」的加班單時不能指定。</b>請先簽核，或請同仁撤回。</li>
+      <li><b>當天已核准的加班單會併入日加班</b>：時數算進日加班（見<a href="#s7">第 7 節</a>），拋轉後那幾張加班單的狀態變成「已併入日加班」，不再另外計算加班費或補休。</li>
+      <li>指定為日加班的那一天，遲到、早退不列入出勤異常扣薪。</li>
+      <li>該月的「出勤異常」「月休代金」「加班費」任何一項已經結算拋轉後，主管確認就鎖定不能再改。拋轉前可以重新送出；已拋轉的要請管理員在總覽按「退回」，退回時併入的加班單會還原成「已通過」。</li>
+    </ul>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <h2><span class="no">5</span>月休日有出勤怎麼處理</h2>
+    <p class="lead">班表排月休（或沒有排班）的日子有打卡，在「主管確認時數」是另一列「休息日出勤」，不是用指定日加班。</p>
+    <div class="tablewrap">
+      <table class="t">
+        <thead><tr><th style="width:15em">當天的狀況</th><th>處理方式</th></tr></thead>
+        <tbody>
+          <tr><td><b>已經有核准的加班單</b></td><td>照加班單的時數計算，主管不能再另外承認。加班單沒有涵蓋到的出勤時間不會計算。</td></tr>
+          <tr><td><b>沒有加班單，主管選「A.承認加班」</b></td><td>出勤時數 ＝ 打卡時間 － 休息時數（預設 1.5 小時，可以修改），再選一種：<br>・<b>承認休息日總出勤時數</b>：12 小時以內給加班費，超過的部分轉補休。<br>・<b>承認日加班</b>：8 小時以內給加班費，超過的部分轉補休。</td></tr>
+          <tr><td><b>主管選「B.不算加班」</b></td><td>那一天的出勤不計算加班。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>主管承認的時數，在管理員拋轉時由系統自動建立已核准的加班單（加班原因「主管月結承認」，不會通知同仁），之後跟一般加班單一樣由「加班費」結算。</li>
+      <li>這類加班在薪資單上屬於「加班日」（休假日歸在休息日那一列）。</li>
+      <li>當天有審核中的加班單時，要先簽核或請同仁撤回才能承認。</li>
+    </ul>
+    <div class="note"><b>月休日出勤的加班單要涵蓋整段出勤時間。</b>例如當天 07:00–19:00 都有出勤，只送 07:00–08:00、17:00–19:00 兩張，系統只會採計這 3 小時。要算整天，請送涵蓋整段時間的加班單，或都不送、由主管在這裡承認。</div>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6">
+    <h2><span class="no">6</span>加班費怎麼算</h2>
+    <p class="lead">出勤「結算作業」的「加班費」把加班單依加班類型拆成各段時數，薪資計算再乘上時薪。</p>
+    <div class="formula"><b>加班費</b> ＝ 各段的（<b>時數</b> × <b>該段倍率</b>）加總 × <b>時薪</b><br>
+      <b>時薪</b>：月薪制 ＝（基本薪資 ＋ 固定津貼）÷ 240，無條件進位到元；時薪制 ＝ 時薪</div>
+    <h3>各加班類型的分段倍率</h3>
+    <p>倍率由各公司在班別設定，下面是常見的設定值。同一天的加班時數從 0 開始累計，落在哪一段就用哪一段的倍率。</p>
+    <div class="tiers">
+      <div class="tier-row">
+        <div class="tier-name"><b>平日</b></div>
+        <div class="tier"><div class="a" style="flex:2"><b>134%</b><span>前 2 小時（4/3）</span></div><div class="b" style="flex:4"><b>167%</b><span>第 3 小時起（5/3）</span></div></div>
+      </div>
+      <div class="tier-row">
+        <div class="tier-name"><b>休息日</b><br><b>休假日</b></div>
+        <div class="tier"><div class="a" style="flex:2"><b>134%</b><span>前 2 小時（4/3）</span></div><div class="b" style="flex:4"><b>167%</b><span>2–8 小時（5/3）</span></div><div class="c" style="flex:3"><b>267%</b><span>超過 8 小時（8/3）</span></div></div>
+      </div>
+      <div class="tier-row">
+        <div class="tier-name"><b>例假日</b><br><b>國定假日</b></div>
+        <div class="tier"><div class="z" style="flex:4"><b>100%</b><span>8 小時以內（1）</span></div><div class="a" style="flex:2"><b>134%</b><span>8–10 小時（4/3）</span></div><div class="b" style="flex:3"><b>167%</b><span>超過 10 小時（5/3）</span></div></div>
+      </div>
+    </div>
+    <h3>規則</h3>
+    <ul>
+      <li>只計算<b>已通過</b>、給付方式選「<b>加班費</b>」的加班單。選「補休」的加班單換成補休時數，不在這裡。</li>
+      <li><b>同一天有好幾張加班單時</b>，依開始時間先後把時數接起來再套分段。例如同一個平日早上 1 小時、晚上 2 小時，是「前 2 小時 134%、第 3 小時 167%」，不是兩張各自從頭算。</li>
+      <li>班別沒有設定那一種加班類型的倍率時，以 100% 計算，結算明細會註明。</li>
+      <li><b>免稅上限：</b>當月加班時數依日期先後累計，46 小時以內的加班費免稅，超過的部分列在薪資單的「(應稅)加班」。上限時數可以在「薪資管理設定 › 薪資計算參數」調整。</li>
+      <li>金額在薪資計算時依科目加總後四捨五入到元。</li>
+    </ul>
+    <h3>計算範例</h3>
+    <p>以月薪 48,000 元（時薪 48,000 ÷ 240 ＝ 200 元）、上表的倍率為例。</p>
+    <div class="eg">
+      <div>
+        <h4>平日延後下班 3 小時</h4>
+        <div class="calc">2 小時 × 134% ＋ 1 小時 × 167% ＝ 4.35<br>4.35 × 200</div>
+        <div class="res">＝ 870 元</div>
+        <div class="s">薪資單：加班時-前段 2 小時、後段 1 小時</div>
+      </div>
+      <div>
+        <h4>休息日（或月休日）加班 10 小時</h4>
+        <div class="calc">2 × 134% ＋ 6 × 167% ＋ 2 × 267% ＝ 18.04<br>18.04 × 200</div>
+        <div class="res">＝ 3,608 元</div>
+        <div class="s">薪資單：加班日（細目：加班日-休息日）10 小時</div>
+      </div>
+      <div>
+        <h4>國定假日加班 10 小時</h4>
+        <div class="calc">8 × 100% ＋ 2 × 134% ＝ 10.68<br>10.68 × 200</div>
+        <div class="res">＝ 2,136 元</div>
+        <div class="s">薪資單：加班日（細目：加班日-國定假日）10 小時</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="s7">
+    <h2><span class="no">7</span>日加班怎麼算</h2>
+    <p class="lead">主管指定的日加班由出勤「結算作業」的「月休代金」計算：每一天各自從 0 小時開始，套「休息日加班」的分段倍率。</p>
+    <div class="formula"><b>當天時數</b>（二選一）：固定 8 小時 ＋ 當天已核准的加班時數　或　打卡總時數 － 休息時數<br>
+      <b>日加班金額</b> ＝ 當天時數依休息日倍率分段的（<b>時數</b> × <b>倍率</b>）加總 × <b>時薪</b></div>
+    <ul>
+      <li>結算明細每一天會列成「日加班（日期）」，依倍率分列。</li>
+      <li>薪資科目是「不休假代金-月休」，薪資單列在不休假代金區塊的「月休、其他假別」，<b>不在加班費區塊</b>，也不計入第 3 節的加班日細目。</li>
+      <li>班別設定「月休可保留」時，日加班的時數會整筆保留到之後使用，不折算成金額。</li>
+    </ul>
+    <h3>計算範例</h3>
+    <p>班表 08:00–17:00，當天打卡 07:00–19:00。同仁送了 07:00–08:00、17:00–19:00 兩張加班單（共 3 小時）而且都已核准，主管把這一天指定為日加班。時薪 200 元。</p>
+    <div class="eg">
+      <div>
+        <h4>選「固定 8 小時＋當天加班」</h4>
+        <div class="calc">時數 ＝ 8 ＋ 3 ＝ 11 小時<br>2 × 134% ＋ 6 × 167% ＋ 3 × 267% ＝ 20.71<br>20.71 × 200</div>
+        <div class="res">＝ 4,142 元</div>
+      </div>
+      <div>
+        <h4>選「依實際打卡」（休息 1.5 小時）</h4>
+        <div class="calc">時數 ＝ 12 － 1.5 ＝ 10.5 小時<br>2 × 134% ＋ 6 × 167% ＋ 2.5 × 267% ＝ 19.375<br>19.375 × 200</div>
+        <div class="res">＝ 3,875 元</div>
+      </div>
+    </div>
+    <div class="note ok"><b>加班單不會重複計算。</b>兩種算法都已經包含那 3 小時，所以那兩張加班單在拋轉後變成「已併入日加班」，不再由「加班費」另外計算。如果這一天沒有被指定為日加班，那兩張加班單就照平日加班計算（2 × 134% ＋ 1 × 167%，870 元）。</div>
+  </section>
+
+  <!-- 8 -->
+  <section id="s8">
+    <h2><span class="no">8</span>每月作業流程</h2>
+    <ol class="steps">
+      <li><b>送單與簽核</b><span>同仁送加班單，主管簽核。月底前把審核中的加班單處理完。</span></li>
+      <li><b>主管確認時數</b><span>逐日確認加班、遲到早退，指定日加班、承認月休日出勤。</span></li>
+      <li><b>管理員拋轉</b><span>在「主管確認時數總覽」拋轉到結算作業，主管的確認才生效。</span></li>
+      <li><b>結算作業</b><span>結算「加班費」「月休代金」等項目，確認後拋轉給薪資。</span></li>
+      <li><b>薪資計算</b><span>薪資作業取得出勤資料、計算，關帳後發布薪資單。</span></li>
+    </ol>
+    <div class="note warn"><b>順序很重要。</b>主管確認之後同仁才送的加班單不會併入日加班，也可能讓主管確認的內容跟實際不一致。主管確認後加班單又有異動時，請主管在管理員拋轉前重新確認一次。</div>
+  </section>
+
+  <!-- 9 -->
+  <section id="s9">
+    <h2><span class="no">9</span>常見問題</h2>
+    <dl class="faq">
+      <dt>被指定為日加班的那一天，超過 8 小時的部分可以另外送加班單嗎？會被採計嗎？</dt>
+      <dd>可以送，也會被採計，但不會重複給。已核准的加班單時數會併入那一天的日加班（固定 8 小時＋加班單時數），整天以休息日加班倍率計算；拋轉後加班單的狀態變成「已併入日加班」，不再另外算加班費。加班單要在主管確認之前核准，還在審核中時主管不能指定那一天。</dd>
+      <dt>主管確認之後，同仁才補送那一天的加班單，會怎樣？</dt>
+      <dd>不會併入日加班，核准後會照平日加班另外計算。請主管在拋轉前重新開啟那位同仁、再送出一次；已經拋轉的，請管理員先退回。</dd>
+      <dt>班表排月休的日子來上班，可以指定為日加班嗎？</dt>
+      <dd>不行。指定日加班只能選班表是上班的日子。月休日出勤請用加班單，或由主管在「休息日出勤」那一列承認（第 5 節）。</dd>
+      <dt>日加班的錢為什麼不在薪資單的加班費區塊？</dt>
+      <dd>日加班是「月休沒有休完」的補償，由月休代金結算，薪資科目是「不休假代金-月休」，所以列在不休假代金區塊。</dd>
+      <dt>薪資單設計已經選了「加班日細目」，為什麼還是只看到一列「(免稅)加班日」？</dt>
+      <dd>那個月是在改設定以前計算的，系統分不出加班類型。在薪資作業重新計算那個月就會拆成三列；已經發布的薪資單不會變。</dd>
+      <dt>倍數欄寫「4/3+5/3+8/3」，用它去乘卻跟金額對不上？</dt>
+      <dd>倍數欄只是說明各時段倍率的固定文字。實際金額是每一段時數乘上班別設定的倍率（例如 134%、167%、267%）再加總；當月超過免稅時數上限的部分也不在這一列，而是列在「(應稅)加班」。</dd>
+      <dt>改成加班日細目，同仁實領的金額會變嗎？</dt>
+      <dd>不會。只是把同一筆金額依加班類型分開顯示，三列加起來等於原本的一列。</dd>
+    </dl>
+  </section>
+
+  <footer>人人 人資管理系統　加班費與日加班說明　2026/12/10　<a href="index.html" style="color:var(--brand)">回更新說明首頁</a></footer>
+</div>
+</body>
+</html>
