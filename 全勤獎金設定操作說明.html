@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全勤獎金設定操作說明</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #ffffff; --ink: #1c2434; --muted: #5b6577; --line: #dde3ee;
+    --brand: #2f4fd0; --brand-soft: #e8edff; --ok: #166534; --ok-soft: #dcfce7;
+    --warn: #92400e; --warn-soft: #fef3c7; --hr: #1d4ed8; --hr-soft: #dbeafe; --mgr: #7c3aed; --mgr-soft: #ede9fe;
+    --red: #b91c1c; --red-soft: #fee2e2; --field: #ffffff; --gray-soft: #eef1f6;
+    --shadow: 0 1px 2px rgba(20, 30, 60, .06), 0 8px 24px rgba(20, 30, 60, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #10141d; --card: #181e2a; --ink: #e8ecf5; --muted: #a2acc0; --line: #2a3344;
+      --brand: #8ea2ff; --brand-soft: #222c52; --ok: #86efac; --ok-soft: #12351f; --warn: #fcd34d; --warn-soft: #3d2f0c;
+      --hr: #93c5fd; --hr-soft: #172b4d; --mgr: #c4b5fd; --mgr-soft: #2c2350;
+      --red: #fca5a5; --red-soft: #47191c; --field: #121824; --gray-soft: #222a3a;
+      --shadow: none; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.75; font-size: 16px;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  header.top { padding: 28px 28px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+  header.top .kicker { color: var(--brand); font-weight: 700; font-size: 14px; letter-spacing: .08em; }
+  header.top .kicker a { color: inherit; text-decoration: none; }
+  header.top .kicker a:hover { text-decoration: underline; }
+  h1 { font-size: 30px; line-height: 1.3; margin: 6px 0 10px; text-wrap: balance; }
+  header.top p { margin: 0; color: var(--muted); max-width: 44em; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--brand-soft); color: var(--brand); white-space: nowrap; }
+  .tag.hr { background: var(--hr-soft); color: var(--hr); }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  nav.toc { margin: 20px 0 0; padding: 16px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  nav.toc b { font-size: 14px; color: var(--muted); }
+  nav.toc ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--brand); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { margin-top: 28px; padding: 26px 28px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+  h2 { font-size: 23px; margin: 0 0 6px; line-height: 1.35; }
+  h2 .no { color: var(--brand); margin-right: 8px; }
+  h3 { font-size: 18px; margin: 26px 0 6px; }
+  p { margin: 8px 0; }
+  .lead { color: var(--muted); margin-top: 0; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin: 3px 0; }
+  .note { margin: 14px 0; padding: 12px 16px; border-radius: 12px; background: var(--brand-soft); border-left: 4px solid var(--brand); font-size: 15px; }
+  .note.warn { background: var(--warn-soft); border-left-color: var(--warn); }
+  .note.ok { background: var(--ok-soft); border-left-color: var(--ok); }
+  .note b:first-child { margin-right: 4px; }
+  .tablewrap { overflow-x: auto; margin: 12px 0; }
+  table.t { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 520px; }
+  table.t th, table.t td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.t th { font-size: 13px; color: var(--muted); font-weight: 700; background: var(--bg); }
+  table.t td.c, table.t th.c { text-align: center; white-space: nowrap; }
+  table.t td.n, table.t th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  kbd { display: inline-block; padding: 0 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); font-family: inherit; font-size: .92em; font-weight: 700; white-space: nowrap; }
+  dl.faq dt { font-weight: 700; margin-top: 16px; }
+  dl.faq dd { margin: 4px 0 0; color: var(--ink); }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; text-align: center; }
+  .nw { white-space: nowrap; }
+
+  /* 流程步驟 */
+  .steps { list-style: none; padding: 0; margin: 14px 0 4px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; counter-reset: st; }
+  .steps li { counter-increment: st; margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14px; line-height: 1.6; }
+  .steps li::before { content: counter(st); display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center;
+    background: var(--brand); color: #fff; font-weight: 700; font-size: 13px; margin-right: 8px; }
+  .steps li b { font-size: 15px; }
+  .steps li span { display: block; color: var(--muted); margin-top: 4px; }
+
+  /* 示意圖：用網頁元件畫出畫面的樣子（資料是虛構的） */
+  figure.shot { margin: 16px 0 6px; padding: 18px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+  figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 12px; text-align: center; }
+  .ui { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.6; min-width: 0; }
+  .ui + .ui { margin-top: 10px; }
+  .ui .ttl { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .ui .s { color: var(--muted); font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .inp { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--field);
+    font-variant-numeric: tabular-nums; white-space: nowrap; min-height: 32px; }
+  .inp.ph { color: var(--muted); }
+  .inp i { font-style: normal; color: var(--muted); font-size: 12px; }
+  .btn { display: inline-block; padding: 5px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .btn.pri { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .crumbs span { padding: 3px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13px; font-weight: 700; color: var(--muted); }
+  .crumbs span.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .ck { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; white-space: nowrap; }
+  .ck::before { content: ""; width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid var(--muted); background: var(--field); }
+  .ck.on::before { background: var(--brand); border-color: var(--brand); box-shadow: inset 0 0 0 2.5px var(--field); }
+  .rd { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--field); vertical-align: -3px; }
+  .rd.on { border-color: var(--brand); box-shadow: inset 0 0 0 3.5px var(--field); background: var(--brand); }
+  .opt { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; white-space: nowrap; }
+  table.m { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 560px; }
+  table.m th, table.m td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.m th { font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  table.m td.c, table.m th.c { text-align: center; }
+  table.m td.n, table.m th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.m tr.hl td { background: var(--warn-soft); }
+  table.m tr:last-child td { border-bottom: 0; }
+  .law { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--hr-soft); color: var(--hr); vertical-align: 1px; }
+  .pill { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: var(--gray-soft); color: var(--muted); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.part { background: var(--warn-soft); color: var(--warn); }
+  .pill.no { background: var(--red-soft); color: var(--red); }
+  .pill.pend { background: var(--mgr-soft); color: var(--mgr); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .alert { padding: 10px 14px; border-radius: 10px; background: var(--warn-soft); border: 1px solid var(--warn); color: var(--ink); font-size: 14px; }
+  .alert b { color: var(--warn); }
+  .formula { margin: 12px 0; padding: 14px 18px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 15px; line-height: 2; overflow-x: auto; }
+  .formula b { white-space: nowrap; }
+  .eg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; margin: 12px 0; }
+  .eg > div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14.5px; line-height: 1.7; min-width: 0; }
+  .eg h4 { margin: 0 0 4px; font-size: 15px; }
+  .eg .calc { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .eg .res { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 640px) {
+    header.top, section { padding: 20px 18px; }
+    h1 { font-size: 25px; }
+    h2 { font-size: 20px; }
+    nav.toc ol { columns: 1; }
+    figure.shot { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker"><a href="index.html">人人 人資管理系統</a>　操作說明</div>
+    <h1>全勤獎金設定操作說明</h1>
+    <p>怎樣算全勤、發多少、哪些假不影響全勤，都由各公司自己設定。設定好之後，系統每個月依出勤紀錄算出每位同仁的全勤獎金，結算拋轉後直接進薪資。</p>
+    <div class="meta">
+      <span class="tag">網頁版</span>
+      <span class="tag hr">出勤時間管理</span>
+      <span class="tag ok">含畫面示意與計算範例</span>
+      <span class="tag warn">適用對象：公司管理員、出勤管理人員</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <b>目錄</b>
+    <ol>
+      <li><a href="#s1">整體流程</a></li>
+      <li><a href="#s2">開始之前要準備什麼</a></li>
+      <li><a href="#s3">設定一：全勤獎金規則</a></li>
+      <li><a href="#s4">設定二：出勤異常容許範圍</a></li>
+      <li><a href="#s5">設定三：各假別對全勤的影響</a></li>
+      <li><a href="#s6">設定四：未滿月與離職</a></li>
+      <li><a href="#s7">查看全勤獎金預估</a></li>
+      <li><a href="#s8">每月結算與人工決定</a></li>
+      <li><a href="#s9">金額怎麼算（含範例）</a></li>
+      <li><a href="#s10">常見問題</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section id="s1">
+    <h2><span class="no">1</span>整體流程</h2>
+    <p class="lead">設定只要做一次，之後每個月照一般結算的流程走就可以。</p>
+    <ol class="steps">
+      <li><b>設定全勤定義</b><span>規則、容許範圍、假別影響、未滿月。只做一次，之後有變動再改。</span></li>
+      <li><b>看預估清單</b><span>確認每位同仁的預估結果跟公司的認定一致。</span></li>
+      <li><b>月底結算</b><span>在「結算作業」結算「全勤獎金」。</span></li>
+      <li><b>人工決定</b><span>系統無法判定的同仁，逐位選擇全額發放或不發。</span></li>
+      <li><b>拋轉給薪資</b><span>金額進到設定的薪資科目，薪資作業直接帶入。</span></li>
+    </ol>
+    <div class="note"><b>還沒設定前不會有任何影響。</b>沒有建立規則的公司，結算作業的「全勤獎金」不會自動勾選，也不會產生資料。</div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <h2><span class="no">2</span>開始之前要準備什麼</h2>
+    <div class="tablewrap">
+      <table class="t">
+        <thead><tr><th style="width:9em">項目</th><th>說明</th><th style="width:16em">在哪裡確認</th></tr></thead>
+        <tbody>
+          <tr><td><b>權限</b></td><td>公司管理員，或有出勤功能「出勤管理設定」權限的人才能設定；結算與拋轉需要「結算作業」權限。</td><td>帳號管理</td></tr>
+          <tr><td><b>班別</b></td><td>全勤獎金是<b>依班別</b>設定的，不是依個人。請先確認每位同仁的班別正確。</td><td>出勤管理設定 › 行事曆與班務 › 班別管理；人員基本資料</td></tr>
+          <tr><td><b>薪資科目</b></td><td>要有一個用來發全勤獎金的薪資科目（加項）。科目名稱剛好叫「全勤獎金」時，新增規則會自動帶入。</td><td>薪資管理設定 › 科目與保險 › 薪資科目設定</td></tr>
+          <tr><td><b>班表與打卡</b></td><td>系統依班表、打卡、請假單判定出勤。沒有班表的同仁系統無法判定，會列出來請您人工決定。</td><td>班表審核、出勤紀錄</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>設定畫面在哪裡</h3>
+    <p>主介面 › 出勤時間管理 › <kbd>出勤管理設定</kbd> › 上方頁籤 <kbd>出勤規則</kbd> › <kbd>全勤定義</kbd></p>
+    <figure class="shot">
+      <div class="crumbs"><span>行事曆與班務</span><span>假別</span><span class="on">出勤規則</span></div>
+      <div class="crumbs" style="margin-bottom:0"><span>打卡規則與例休日</span><span>補休期限與折現</span><span>出勤異常扣薪與結算</span><span class="on">全勤定義</span><span>其他設定頁面</span></div>
+      <figcaption>畫面由上到下分成四段設定，最下面是「全勤獎金預估」。每次修改後要按右下角的「儲存」才會生效。</figcaption>
+    </figure>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <h2><span class="no">3</span>設定一：全勤獎金規則（依班別）</h2>
+    <p class="lead">決定哪些班別有全勤獎金、每月多少、發到哪一個薪資科目。</p>
+    <figure class="shot">
+      <div class="ui">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="btn">＋ 新增規則</span><span class="s">共 2 條</span></div>
+        <div class="tablewrap" style="margin:0">
+          <table class="m">
+            <thead><tr><th>規則名稱 *</th><th>適用班別 *</th><th class="n">每月金額 *</th><th>薪資科目 *</th><th class="c">停用</th><th class="c">刪除</th></tr></thead>
+            <tbody>
+              <tr><td><span class="inp">門市全勤獎金</span></td><td><span class="ck on">門市早班</span><span class="ck on">門市晚班</span><span class="ck">行政班</span></td><td class="n"><span class="inp">2,000</span></td><td><span class="inp">全勤獎金 ▾</span></td><td class="c"><span class="ck" style="margin:0"></span></td><td class="c">✕</td></tr>
+              <tr><td><span class="inp">行政全勤獎金</span></td><td><span class="ck">門市早班</span><span class="ck">門市晚班</span><span class="ck on">行政班</span></td><td class="n"><span class="inp">1,000</span></td><td><span class="inp">全勤獎金 ▾</span></td><td class="c"><span class="ck" style="margin:0"></span></td><td class="c">✕</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ui">
+        <div class="ttl">開始計算全勤獎金的薪資年月</div>
+        <span class="inp">2027 年 1 月</span>
+        <div class="s" style="margin-top:6px">這個月（含）以後，結算作業的「全勤獎金」預設勾選「是否結算」。</div>
+      </div>
+      <figcaption>示意畫面，班別與金額是虛構的。</figcaption>
+    </figure>
+    <h3>操作步驟</h3>
+    <ol>
+      <li>按 <kbd>＋ 新增規則</kbd>，填規則名稱（例如「門市全勤獎金」）。</li>
+      <li>勾選適用的班別，可以勾多個。</li>
+      <li>填每月金額（正整數），選擇薪資科目。</li>
+      <li>填「開始計算全勤獎金的薪資年月」。</li>
+    </ol>
+    <h3>規則</h3>
+    <ul>
+      <li><b>一個班別只能在一條啟用中的規則裡。</b>已經被其他規則勾走的班別會顯示成灰色。</li>
+      <li><b>沒有規則的班別不發全勤獎金</b>，結算時也不會列出那些同仁。</li>
+      <li>暫時不用的規則勾「停用」，不必刪除。</li>
+      <li>不同金額就分成不同規則，例如門市 2,000、行政 1,000。</li>
+    </ul>
+    <div class="note warn"><b>起算年月請填「要開始發的那個月」。</b>更早的月份不會自動勾選，避免以前已經結算、拋轉完成的月份被影響。空白表示每個月都要自己勾選。</div>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <h2><span class="no">4</span>設定二：出勤異常每月容許範圍</h2>
+    <p class="lead">決定遲到、早退等異常「到什麼程度」才算沒有全勤。每種異常可以同時設次數與總分鐘數。</p>
+    <figure class="shot">
+      <div class="ui">
+        <div class="tablewrap" style="margin:0">
+          <table class="m">
+            <thead><tr><th>異常類型</th><th>容許次數</th><th>容許總分鐘數</th></tr></thead>
+            <tbody>
+              <tr><td><b>遲到</b></td><td><span class="inp">3 <i>次</i></span></td><td><span class="inp">15 <i>分鐘</i></span></td></tr>
+              <tr><td><b>早退</b></td><td><span class="inp">0 <i>次</i></span></td><td><span class="inp ph">不限制 <i>分鐘</i></span></td></tr>
+              <tr><td><b>休息超時</b></td><td><span class="inp">0 <i>次</i></span></td><td><span class="inp ph">不限制 <i>分鐘</i></span></td></tr>
+              <tr><td><b>打卡異常</b><span class="s">（忘打卡、沒有補登）</span></td><td><span class="inp ph">不限制 <i>次</i></span></td><td>—</td></tr>
+              <tr><td><b>曠職</b></td><td><span class="inp">0 <i>天</i></span></td><td><span class="inp ph">不限制 <i>分鐘</i></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ui">
+        <div class="ttl">超過容許範圍時</div>
+        <span class="opt"><span class="rd on"></span>當月不發</span><span class="opt"><span class="rd"></span>每超過一次扣固定金額</span>
+      </div>
+      <figcaption>上面的例子：一個月最多遲到 3 次、而且合計不超過 15 分鐘，才算全勤。</figcaption>
+    </figure>
+    <h3>怎麼填</h3>
+    <div class="tablewrap">
+      <table class="t">
+        <thead><tr><th style="width:9em">填法</th><th>意思</th></tr></thead>
+        <tbody>
+          <tr><td><b>空白</b></td><td>不限制，這種異常不影響全勤。</td></tr>
+          <tr><td><b>0</b></td><td>一次都不行，發生一次就算超過。</td></tr>
+          <tr><td><b>數字</b></td><td>在這個數字以內都算全勤，超過才算超過。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>「容許次數」與「容許總分鐘數」<b>任一項超過就算超過</b>。</li>
+      <li>曠職的次數以「天」計算；打卡異常沒有分鐘數。</li>
+      <li>第一次打開時的預設值：遲到、早退、休息超時、曠職都是 0（一次都不行），打卡異常不限制。</li>
+    </ul>
+    <div class="note warn"><b>打卡異常預設「不限制」。</b>如果公司認定忘打卡沒有補登就不算全勤，請把打卡異常的容許次數改成 0 或公司允許的次數。</div>
+    <h3>超過時的兩種處理</h3>
+    <ul>
+      <li><b>當月不發</b>：整筆全勤獎金不發。</li>
+      <li><b>每超過一次扣固定金額</b>：超過幾次扣幾次，扣到 0 為止。只有分鐘數超過（次數沒超過）時算 1 次。</li>
+    </ul>
+    <h3>哪些算異常、哪些不算</h3>
+    <ul>
+      <li>系統<b>照實際出勤紀錄</b>計算。出勤異常扣薪選了「結算不拋轉」（不扣薪）的那一筆，在全勤這裡一樣會算。</li>
+      <li>已通過的忘打卡申請、請假單、出差單補上的時段，不算異常。</li>
+      <li>特殊情形日（例如颱風停班）整天適用的日子，不算異常。</li>
+      <li>主管在「主管確認時數」確認為「非遲到／非早退」的，不計入。</li>
+    </ul>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <h2><span class="no">5</span>設定三：各假別對全勤的影響</h2>
+    <p class="lead">每一種假別選一種處理方式。只計算<b>已通過</b>的請假單。</p>
+    <div class="tablewrap">
+      <table class="t">
+        <thead><tr><th style="width:15em">選項</th><th>效果</th></tr></thead>
+        <tbody>
+          <tr><td><b>依比例扣</b></td><td>全勤獎金 ×（1 − 這類請假時數 ÷ 當月應出勤時數）。請得越多扣得越多。</td></tr>
+          <tr><td><b>當月如有此假別則不發全勤獎金</b></td><td>這個月只要請了這種假，整筆全勤獎金不發。</td></tr>
+          <tr><td><b>不影響全勤</b></td><td>請這種假不影響全勤獎金。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="shot">
+      <div class="ui">
+        <div class="tablewrap" style="margin:0">
+          <table class="m">
+            <thead><tr><th>假別</th><th class="c">依比例扣</th><th class="c">當月如有此假別則不發全勤獎金</th><th class="c">不影響全勤</th></tr></thead>
+            <tbody>
+              <tr><td><b>特休</b><span class="law">法定</span></td><td class="c"><span class="rd"></span></td><td class="c"><span class="rd"></span></td><td class="c"><span class="rd on"></span></td></tr>
+              <tr><td><b>事假</b></td><td class="c"><span class="rd on"></span></td><td class="c"><span class="rd"></span></td><td class="c"><span class="rd"></span></td></tr>
+              <tr><td><b>有薪病假</b></td><td class="c"><span class="rd on"></span></td><td class="c"><span class="rd"></span></td><td class="c"><span class="rd"></span></td></tr>
+              <tr><td><b>婚假</b><span class="law">法定</span></td><td class="c"><span class="rd"></span></td><td class="c"><span class="rd"></span></td><td class="c"><span class="rd on"></span></td></tr>
+              <tr class="hl"><td><b>喪假</b><span class="law">法定</span></td><td class="c"><span class="rd"></span></td><td class="c"><span class="rd on"></span></td><td class="c"><span class="rd"></span></td></tr>
+              <tr><td><b>公假</b><span class="law">法定</span></td><td class="c"><span class="rd"></span></td><td class="c"><span class="rd"></span></td><td class="c"><span class="rd on"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ui">
+        <div class="alert"><b>下列假別依勞工請假規則、性別平等工作法等規定，通常不得因為請假而扣發全勤獎金。確定仍要這樣設定嗎？</b><br>喪假：當月如有此假別則不發全勤獎金
+          <div class="row" style="margin-top:8px"><span class="btn pri">仍要儲存</span><span class="btn">回去修改</span></div>
+        </div>
+      </div>
+      <figcaption>標示「法定」的假別改成會影響全勤時，那一列會變色；按儲存時畫面上方會出現確認訊息。</figcaption>
+    </figure>
+    <h3>預設值</h3>
+    <ul>
+      <li><b>事假、有薪病假、無薪病假</b>：依比例扣。</li>
+      <li><b>其他假別</b>（特休、補休、婚假、喪假、公假、公傷假、產假、產檢假、陪產假、安胎假、生理假、家庭照顧假、颱風假等）：不影響全勤。</li>
+    </ul>
+    <div class="note warn"><b>標示「法定」的假別請特別留意。</b>這些假別依相關法令，通常不得因為同仁請假而扣發全勤獎金。系統開放各公司自行設定，但改成會影響全勤時會再請您確認一次；是否符合法令，請由貴公司人事或法務確認後再調整。</div>
+    <h3>病假年度不影響全勤的日數</h3>
+    <p>同一年度累計的病假（假別名稱含「病假」）在這個日數以內不影響全勤，超過的部分才依上表的選項處理。預設 10 日，每日以 8 小時計；填 0 表示不設保護。</p>
+    <div class="note"><b>例：</b>設定 10 日（＝80 小時）。某位同仁今年已經請了 9 天病假，這個月再請 2 天：第 10 天不影響全勤，第 11 天的 8 小時才依「依比例扣」計算。</div>
+    <h3>假別名稱怎麼對照</h3>
+    <p>請假單上的假別名稱先找完全相同的設定；找不到時用開頭相同的（例如「喪假A」「喪假B」都套用「喪假」的設定）；都對不到就當作不影響全勤。</p>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6">
+    <h2><span class="no">6</span>設定四：未滿月與離職</h2>
+    <figure class="shot">
+      <div class="ui">
+        <div class="ttl">未滿月（當月到職、離職、留停）</div>
+        <span class="opt"><span class="rd on"></span>依在職日數比例發</span><span class="opt"><span class="rd"></span>不發全勤</span><span class="opt"><span class="rd"></span>全額全勤</span>
+      </div>
+      <div class="ui">
+        <div class="ttl">離職出勤結算是否計算全勤獎金</div>
+        <span class="opt"><span class="rd on"></span>否（當月離職的人不發）</span><span class="opt"><span class="rd"></span>是（依上面「未滿月」的方式計算）</span>
+      </div>
+    </figure>
+    <div class="tablewrap">
+      <table class="t">
+        <thead><tr><th style="width:12em">選項</th><th>效果</th></tr></thead>
+        <tbody>
+          <tr><td><b>依在職日數比例發</b></td><td>全勤獎金 × 在職日數 ÷ 當月日數。留停的日子不算在職。</td></tr>
+          <tr><td><b>不發全勤</b></td><td>這個月沒有做滿整個月就不發。</td></tr>
+          <tr><td><b>全額全勤</b></td><td>不看在職日數，其他條件符合就發全額。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>當月離職的同仁不在一般結算裡，而是走「離職出勤結算」。要不要在離職出勤結算計算全勤獎金，由第二個選項決定，預設是「否」。</p>
+    <div class="note ok"><b>四段都設定好之後，按右下角的「儲存」。</b>儲存後下方的預估清單會依新的設定重新計算。</div>
+  </section>
+
+  <!-- 7 -->
+  <section id="s7">
+    <h2><span class="no">7</span>查看全勤獎金預估</h2>
+    <p class="lead">設定畫面最下面的區塊，列出所有同仁目前的出勤與預估結果。建議儲存設定後先看這裡，確認跟公司的認定一致，再進行結算。</p>
+    <figure class="shot">
+      <div class="ui">
+        <div class="ttl">全勤獎金預估</div>
+        <div class="row"><span class="inp">2027 年 1 月</span><span class="inp">全部判定 ▾</span><span class="inp ph">搜尋單位／工號／姓名</span><span class="btn">↻ 重新計算</span></div>
+        <div class="chips"><span class="pill">共 6 位</span><span class="pill ok">全勤 2</span><span class="pill part">部分發放 1</span><span class="pill no">不發 1</span><span class="pill pend">待人工決定 1</span><span class="pill">無適用規則 1</span><span class="pill">預估合計 $4,909</span></div>
+        <div class="tablewrap" style="margin:0">
+          <table class="m">
+            <thead><tr><th>工號</th><th>姓名</th><th>班別</th><th class="n">規則金額</th><th>判定</th><th class="n">預估領取比例</th><th class="n">預估金額</th><th>扣減原因／說明</th></tr></thead>
+            <tbody>
+              <tr><td>A0012</td><td>林佳蓉</td><td>門市早班</td><td class="n">2,000</td><td><span class="pill ok">全勤</span></td><td class="n"><b>100%</b></td><td class="n">2,000</td><td class="s">無<br>特休 8 小時（不影響全勤）</td></tr>
+              <tr><td>A0015</td><td>張志豪</td><td>門市早班</td><td class="n">2,000</td><td><span class="pill part">部分發放</span></td><td class="n"><b>95.5%</b></td><td class="n">1,909</td><td>事假 8 小時（依比例扣）</td></tr>
+              <tr><td>A0021</td><td>黃雅婷</td><td>門市晚班</td><td class="n">2,000</td><td><span class="pill no">不發</span></td><td class="n"><b>0%</b></td><td class="n">0</td><td>遲到合計 20 分鐘（容許 15 分鐘）</td></tr>
+              <tr><td>A0027</td><td>吳承翰</td><td>門市晚班</td><td class="n">2,000</td><td><span class="pill pend">待人工決定</span></td><td class="n">-</td><td class="n">-</td><td>沒有班表，系統無法判定出勤</td></tr>
+              <tr><td>B0003</td><td>許淑芬</td><td>行政班</td><td class="n">1,000</td><td><span class="pill ok">全勤</span></td><td class="n"><b>100%</b></td><td class="n">1,000</td><td class="s">無</td></tr>
+              <tr><td>C0008</td><td>蔡明哲</td><td>兼職班</td><td class="n">-</td><td><span class="pill">無適用規則</span></td><td class="n">-</td><td class="n">-</td><td>班別「兼職班」沒有全勤獎金規則</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figcaption>示意畫面，姓名與資料是虛構的。往右捲還可以看到遲到、早退、休息超時、打卡異常、曠職的次數與請假明細。</figcaption>
+    </figure>
+    <h3>五種判定</h3>
+    <div class="tablewrap">
+      <table class="t">
+        <thead><tr><th style="width:9em">判定</th><th>意思</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill ok">全勤</span></td><td>可以領全額。</td></tr>
+          <tr><td><span class="pill part">部分發放</span></td><td>有依比例扣、未滿月或固定扣款，領部分金額。</td></tr>
+          <tr><td><span class="pill no">不發</span></td><td>出勤異常超過容許範圍、請了「有此假別不發」的假，或未滿月設定為不發。</td></tr>
+          <tr><td><span class="pill pend">待人工決定</span></td><td>系統無法判定：這個月沒有班表，或出勤時數是由「主管確認時數」確認的。結算後要人工決定。</td></tr>
+          <tr><td><span class="pill">無適用規則</span></td><td>這位同仁的班別沒有全勤獎金規則，不發。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>預估是依<b>已儲存</b>的設定計算，上面改了設定要先按儲存。</li>
+      <li>還沒結束的月份，出勤異常只算到今天，月底前還會變動。</li>
+      <li>待人工決定的同仁不算進預估合計。</li>
+      <li>這裡只是預估，<b>實際金額以結算作業的結果為準</b>。</li>
+    </ul>
+  </section>
+
+  <!-- 8 -->
+  <section id="s8">
+    <h2><span class="no">8</span>每月結算與人工決定</h2>
+    <p class="lead">主介面 › 出勤時間管理 › <kbd>結算作業</kbd> › 一般結算 › 選薪資年月。</p>
+    <h3>步驟</h3>
+    <ol>
+      <li>確認「全勤獎金」那一列有勾選「是否結算」（起算年月以後會自動勾選）。全勤獎金固定結算整個月，不能選起迄日。</li>
+      <li>按 <kbd>全數結算</kbd>，或只按全勤獎金那一列的結算按鈕。</li>
+      <li>狀態下方如果出現紫色的「○ 位待人工決定（決定後才能拋轉）」，按 <kbd>詳細內容</kbd> 逐位決定。</li>
+      <li>確認金額後按 <kbd>拋轉</kbd>。</li>
+    </ol>
+    <figure class="shot">
+      <div class="ui">
+        <div class="alert"><b>⚠ 有 1 位同仁系統無法判定（沒有班表，或出勤時數由主管確認），請逐位在「人工決定」選擇全額發放或不發，決定完才能拋轉</b>
+          <div class="row" style="margin-top:8px"><span class="s">還沒決定的 1 位一次選：</span><span class="btn">全部全額發放</span><span class="btn">全部不發</span></div>
+        </div>
+        <div class="s" style="text-align:right;margin:10px 0 6px">共 5 筆：發放 3 位、合計 $4,909，不發 2 位（其中待人工決定 1 位）</div>
+        <div class="tablewrap" style="margin:0">
+          <table class="m">
+            <thead><tr><th>工號</th><th>姓名</th><th class="n">規則金額</th><th>系統判定</th><th>人工決定</th><th class="n">實發金額</th><th class="n">發放比例(%)</th><th>扣減原因</th></tr></thead>
+            <tbody>
+              <tr><td>A0012</td><td>林佳蓉</td><td class="n">2,000</td><td><span class="pill ok">全勤</span></td><td><span class="inp">照系統判定 ▾</span></td><td class="n">2,000</td><td class="n">100</td><td></td></tr>
+              <tr><td>A0015</td><td>張志豪</td><td class="n">2,000</td><td><span class="pill part">部分發放</span></td><td><span class="inp">照系統判定 ▾</span></td><td class="n">1,909</td><td class="n">95.5</td><td>事假 8 小時（依比例扣）</td></tr>
+              <tr><td>A0021</td><td>黃雅婷</td><td class="n">2,000</td><td><span class="pill no">不發</span></td><td><span class="inp">照系統判定 ▾</span></td><td class="n">0</td><td class="n">0</td><td>遲到合計 20 分鐘（容許 15 分鐘）</td></tr>
+              <tr class="hl"><td>A0027</td><td>吳承翰</td><td class="n">2,000</td><td><span class="pill pend">待人工決定</span></td><td><span class="inp">（尚未決定） ▾</span></td><td class="n">0</td><td class="n">0</td><td>沒有班表，系統無法判定出勤</td></tr>
+              <tr><td>B0003</td><td>許淑芬</td><td class="n">1,000</td><td><span class="pill ok">全勤</span></td><td><span class="inp">照系統判定 ▾</span></td><td class="n">1,000</td><td class="n">100</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figcaption>全勤獎金的「詳細內容」。只列出班別有規則的同仁。</figcaption>
+    </figure>
+    <h3>人工決定</h3>
+    <ul>
+      <li><b>待人工決定的同仁一定要選</b>「全額發放」或「不發」，還有人沒決定時不能拋轉。人數多時可以用上方的「全部全額發放」「全部不發」一次選完，再個別調整。</li>
+      <li><b>其他同仁也可以人工覆寫。</b>例如系統判定不發，但主管同意照發，就把人工決定改成「全額發放」；選回「照系統判定」就恢復系統算的金額。</li>
+      <li>只有「已結算、還沒拋轉」時可以改。已經拋轉的要先取消拋轉。</li>
+      <li>人工決定會記住：之後作廢重新結算，同一位同仁同一個月的決定會沿用。</li>
+    </ul>
+    <h3>拋轉之後</h3>
+    <ul>
+      <li>只有<b>實發金額大於 0</b> 的同仁會拋轉給薪資，金額進到規則設定的薪資科目。</li>
+      <li>薪資作業收集出勤結算資料時直接帶入，不用另外輸入。</li>
+    </ul>
+    <div class="note warn"><b>改了全勤定義之後，已經結算的月份不會自動更新。</b>要套用新設定，請把那個月的全勤獎金「作廢」後重新結算（已拋轉的先取消拋轉）。</div>
+    <h3>離職出勤結算</h3>
+    <p>設定四選「是」的公司，離職出勤結算的明細裡會多一個「全勤獎金」區塊，顯示系統判定與實發金額，同樣可以選擇人工決定；選了之後整份會重新結算。系統無法判定的同仁，一樣要先決定才能拋轉。</p>
+  </section>
+
+  <!-- 9 -->
+  <section id="s9">
+    <h2><span class="no">9</span>金額怎麼算</h2>
+    <div class="formula">
+      <b>實發金額</b> ＝ <b>規則金額</b> × <b>在職比例</b> × <b>（1 − 請假比例）</b> − <b>每次扣的金額 × 超過次數</b><br>
+      四捨五入到整數，最低為 0。
+    </div>
+    <ul>
+      <li><b>在職比例</b>：未滿月選「依在職日數比例發」時＝在職日數 ÷ 當月日數；做滿整個月，或選「全額全勤」時＝1。</li>
+      <li><b>請假比例</b>：設定為「依比例扣」的請假時數合計 ÷ 當月應出勤時數。應出勤時數＝在職期間班表排上班的工時合計。</li>
+      <li><b>每次扣的金額 × 超過次數</b>：只有「超過容許範圍時」選「每超過一次扣固定金額」才會扣。</li>
+      <li>以下任一種情形，<b>整筆直接為 0</b>：出勤異常超過容許範圍且設定「當月不發」、請了「當月如有此假別則不發全勤獎金」的假、未滿月且設定「不發全勤」。</li>
+    </ul>
+    <h3>範例</h3>
+    <p class="lead">以下都以規則金額 2,000 元、當月 31 天、整個月應出勤 176 小時（22 天 × 8 小時）為例。</p>
+    <div class="eg">
+      <div>
+        <h4>例一：請了 1 天事假</h4>
+        事假設定「依比例扣」，請 8 小時。
+        <div class="calc">2,000 ×（1 − 8 ÷ 176）</div>
+        <div class="res">＝ 1,909 元（95.5%）</div>
+      </div>
+      <div>
+        <h4>例二：當月 16 日到職</h4>
+        未滿月設定「依在職日數比例發」，在職 16 天。
+        <div class="calc">2,000 × 16 ÷ 31</div>
+        <div class="res">＝ 1,032 元（51.6%）</div>
+      </div>
+      <div>
+        <h4>例三：遲到超過容許分鐘</h4>
+        遲到容許 3 次、15 分鐘；實際遲到 2 次共 20 分鐘。次數沒超過，但分鐘數超過。
+        <div class="calc">選「當月不發」</div>
+        <div class="res">＝ 0 元</div>
+        <div class="calc">選「每超過一次扣 300 元」：2,000 − 300 × 1</div>
+        <div class="res">＝ 1,700 元（85%）</div>
+      </div>
+      <div>
+        <h4>例四：16 日到職又請 1 天事假</h4>
+        在職 16 天，在職期間應出勤 88 小時，事假 8 小時。
+        <div class="calc">2,000 ×（16 ÷ 31）×（1 − 8 ÷ 88）</div>
+        <div class="res">＝ 938 元（46.9%）</div>
+      </div>
+    </div>
+    <h3>「超過次數」怎麼數</h3>
+    <ul>
+      <li>次數超過：超過幾次算幾次。例如遲到容許 1 次、實際 3 次，算超過 2 次。</li>
+      <li>只有總分鐘數超過（次數沒超過）：算 1 次。</li>
+      <li>好幾種異常都超過時，各自的超過次數相加。</li>
+    </ul>
+  </section>
+
+  <!-- 10 -->
+  <section id="s10">
+    <h2><span class="no">10</span>常見問題</h2>
+    <dl class="faq">
+      <dt>結算作業的「全勤獎金」結算後是 0 筆？</dt>
+      <dd>還沒有啟用中的全勤獎金規則，或同仁的班別都沒有被任何規則勾選。請回到全勤定義確認規則與適用班別。</dd>
+
+      <dt>某位同仁沒有出現在全勤獎金的明細裡？</dt>
+      <dd>明細只列出班別有規則的在職同仁。請到預估清單搜尋這位同仁，如果判定是「無適用規則」，表示他的班別沒有規則；當月離職的同仁則是在離職出勤結算處理。</dd>
+
+      <dt>為什麼有人是「待人工決定」？</dt>
+      <dd>兩種情形：這個月沒有排上班的班表，系統沒有依據可以判斷遲到、早退或缺勤；或是這位同仁的出勤時數由「主管確認時數」確認，不是用打卡紀錄計算。請向主管確認後，在明細選擇全額發放或不發。</dd>
+
+      <dt>出勤異常那一筆已經選了不扣薪，為什麼全勤還是不發？</dt>
+      <dd>全勤是照實際出勤認定的，跟要不要扣薪分開處理。如果這一次確定不影響全勤，可以在全勤獎金明細把人工決定改成「全額發放」；如果那一筆其實不是遲到或早退，請主管在「主管確認時數」確認為非遲到／非早退。</dd>
+
+      <dt>同仁事後補了忘打卡申請或請假單，全勤獎金會自動更新嗎？</dt>
+      <dd>預估清單按「重新計算」就會更新。已經結算的月份不會自動更新，要作廢後重新結算。</dd>
+
+      <dt>可以依個人設定不同金額嗎？</dt>
+      <dd>不行，全勤獎金依班別設定。個別同仁要調整時，結算後用人工決定處理（全額發放或不發）；需要其他金額時，請在薪資作業另外加扣。</dd>
+
+      <dt>設定錯了，已經拋轉給薪資怎麼辦？</dt>
+      <dd>在結算作業對全勤獎金按「取消拋轉」，再「作廢」，修正設定後重新結算與拋轉。薪資作業如果已經計算過，要重新收集出勤結算資料並重算。</dd>
+
+      <dt>年中才開始使用，以前的月份會被影響嗎？</dt>
+      <dd>不會。「開始計算全勤獎金的薪資年月」以前的月份不會自動勾選全勤獎金；已經結算或拋轉完成的月份也不會被改動。</dd>
+    </dl>
+  </section>
+
+  <footer>人人 人資管理系統　全勤獎金設定操作說明　2026/12/10　<a href="index.html" style="color:var(--brand)">回更新說明首頁</a></footer>
+</div>
+</body>
+</html>
