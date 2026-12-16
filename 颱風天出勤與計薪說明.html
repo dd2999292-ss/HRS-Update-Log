@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>颱風天出勤與計薪說明</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #ffffff; --ink: #1c2434; --muted: #5b6577; --line: #dde3ee;
+    --brand: #2f4fd0; --brand-soft: #e8edff; --ok: #166534; --ok-soft: #dcfce7;
+    --warn: #92400e; --warn-soft: #fef3c7; --hr: #1d4ed8; --hr-soft: #dbeafe; --mgr: #7c3aed; --mgr-soft: #ede9fe;
+    --red: #b91c1c; --red-soft: #fee2e2; --field: #ffffff; --gray-soft: #eef1f6;
+    --shadow: 0 1px 2px rgba(20, 30, 60, .06), 0 8px 24px rgba(20, 30, 60, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #10141d; --card: #181e2a; --ink: #e8ecf5; --muted: #a2acc0; --line: #2a3344;
+      --brand: #8ea2ff; --brand-soft: #222c52; --ok: #86efac; --ok-soft: #12351f; --warn: #fcd34d; --warn-soft: #3d2f0c;
+      --hr: #93c5fd; --hr-soft: #172b4d; --mgr: #c4b5fd; --mgr-soft: #2c2350;
+      --red: #fca5a5; --red-soft: #47191c; --field: #121824; --gray-soft: #222a3a;
+      --shadow: none; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.75; font-size: 16px;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  header.top { padding: 28px 28px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+  header.top .kicker { color: var(--brand); font-weight: 700; font-size: 14px; letter-spacing: .08em; }
+  header.top .kicker a { color: inherit; text-decoration: none; }
+  header.top .kicker a:hover { text-decoration: underline; }
+  h1 { font-size: 30px; line-height: 1.3; margin: 6px 0 10px; text-wrap: balance; }
+  header.top p { margin: 0; color: var(--muted); max-width: 44em; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--brand-soft); color: var(--brand); white-space: nowrap; }
+  .tag.hr { background: var(--hr-soft); color: var(--hr); }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  nav.toc { margin: 20px 0 0; padding: 16px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  nav.toc b { font-size: 14px; color: var(--muted); }
+  nav.toc ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--brand); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { margin-top: 28px; padding: 26px 28px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+  h2 { font-size: 23px; margin: 0 0 6px; line-height: 1.35; }
+  h2 .no { color: var(--brand); margin-right: 8px; }
+  h3 { font-size: 18px; margin: 26px 0 6px; }
+  p { margin: 8px 0; }
+  .lead { color: var(--muted); margin-top: 0; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin: 3px 0; }
+  .note { margin: 14px 0; padding: 12px 16px; border-radius: 12px; background: var(--brand-soft); border-left: 4px solid var(--brand); font-size: 15px; }
+  .note.warn { background: var(--warn-soft); border-left-color: var(--warn); }
+  .note.ok { background: var(--ok-soft); border-left-color: var(--ok); }
+  .note b:first-child { margin-right: 4px; }
+  .tablewrap { overflow-x: auto; margin: 12px 0; }
+  table.t { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 520px; }
+  table.t th, table.t td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.t th { font-size: 13px; color: var(--muted); font-weight: 700; background: var(--bg); }
+  table.t td.c, table.t th.c { text-align: center; white-space: nowrap; }
+  table.t td.n, table.t th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  kbd { display: inline-block; padding: 0 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); font-family: inherit; font-size: .92em; font-weight: 700; white-space: nowrap; }
+  dl.faq dt { font-weight: 700; margin-top: 16px; }
+  dl.faq dd { margin: 4px 0 0; color: var(--ink); }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; text-align: center; }
+  .nw { white-space: nowrap; }
+
+  /* 流程步驟 */
+  .steps { list-style: none; padding: 0; margin: 14px 0 4px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; counter-reset: st; }
+  .steps li { counter-increment: st; margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14px; line-height: 1.6; }
+  .steps li::before { content: counter(st); display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center;
+    background: var(--brand); color: #fff; font-weight: 700; font-size: 13px; margin-right: 8px; }
+  .steps li b { font-size: 15px; }
+  .steps li span { display: block; color: var(--muted); margin-top: 4px; }
+
+  /* 示意圖：用網頁元件畫出畫面的樣子（資料是虛構的） */
+  figure.shot { margin: 16px 0 6px; padding: 18px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+  figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 12px; text-align: center; }
+  .ui { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.6; min-width: 0; }
+  .ui + .ui { margin-top: 10px; }
+  .ui .ttl { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .ui .s { color: var(--muted); font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .inp { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--field);
+    font-variant-numeric: tabular-nums; white-space: nowrap; min-height: 32px; }
+  .inp.ph { color: var(--muted); }
+  .inp i { font-style: normal; color: var(--muted); font-size: 12px; }
+  .btn { display: inline-block; padding: 5px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .btn.pri { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .crumbs span { padding: 3px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13px; font-weight: 700; color: var(--muted); }
+  .crumbs span.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .ck { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; white-space: nowrap; }
+  .ck::before { content: ""; width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid var(--muted); background: var(--field); }
+  .ck.on::before { background: var(--brand); border-color: var(--brand); box-shadow: inset 0 0 0 2.5px var(--field); }
+  .rd { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--field); vertical-align: -3px; }
+  .rd.on { border-color: var(--brand); box-shadow: inset 0 0 0 3.5px var(--field); background: var(--brand); }
+  .opt { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; white-space: nowrap; }
+  table.m { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 560px; }
+  table.m th, table.m td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.m th { font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  table.m td.c, table.m th.c { text-align: center; }
+  table.m td.n, table.m th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.m tr.hl td { background: var(--warn-soft); }
+  table.m tr:last-child td { border-bottom: 0; }
+  .law { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--hr-soft); color: var(--hr); vertical-align: 1px; }
+  .pill { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: var(--gray-soft); color: var(--muted); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.part { background: var(--warn-soft); color: var(--warn); }
+  .pill.no { background: var(--red-soft); color: var(--red); }
+  .pill.pend { background: var(--mgr-soft); color: var(--mgr); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .alert { padding: 10px 14px; border-radius: 10px; background: var(--warn-soft); border: 1px solid var(--warn); color: var(--ink); font-size: 14px; }
+  .alert b { color: var(--warn); }
+  .formula { margin: 12px 0; padding: 14px 18px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 15px; line-height: 2; overflow-x: auto; }
+  .formula b { white-space: nowrap; }
+  .eg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; margin: 12px 0; }
+  .eg > div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14.5px; line-height: 1.7; min-width: 0; }
+  .eg h4 { margin: 0 0 4px; font-size: 15px; }
+  .eg .calc { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .eg .res { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 640px) {
+    header.top, section { padding: 20px 18px; }
+    h1 { font-size: 25px; }
+    h2 { font-size: 20px; }
+    nav.toc ol { columns: 1; }
+    figure.shot { padding: 12px; }
+  }
+  a { color: var(--brand); }
+  .eg { grid-template-columns: minmax(0, 440px); }
+  #s4 table.t { min-width: 640px; }
+  #s4 table.t td:first-child { min-width: 7.5em; }
+  #s4 table.t td:first-child > b { white-space: nowrap; }
+  #s4 h3 { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker"><a href="index.html">人人 人資管理系統</a>　操作說明</div>
+    <h1>颱風天怎麼設定，扣薪和加班費怎麼算</h1>
+    <p>依系統目前的程式規則整理。頁面上的時數和金額，都用系統的結算與薪資程式實際算過。</p>
+    <div class="meta"><span class="tag">網頁版</span><span class="tag">人資／管理員</span><span class="tag">2026/12/16</span></div>
+  </header>
+
+  <section id="s1">
+    <h2><span class="no">1</span>先看結論</h2>
+    <p>在「特殊情形日」新增一筆<b>颱風停班日</b>，系統就會自動處理。預設的算法是：</p>
+    <div class="tablewrap"><table class="t">
+      <thead><tr><th>當天情況</th><th>出勤怎麼算</th><th>薪資怎麼算</th></tr></thead>
+      <tbody>
+        <tr><td><b>沒來</b></td><td>不算曠職、不算打卡異常</td><td>依應出勤時數扣「颱風假」，預設扣 100%</td></tr>
+        <tr><td><b>有來，上滿班</b></td><td>一般出勤</td><td>照給當日工資，<b>沒有另外加給</b></td></tr>
+        <tr><td><b>有來，提早走或晚到</b></td><td>不算遲到、早退</td><td>只扣沒出勤的時數</td></tr>
+        <tr><td><b>下班後繼續加班</b></td><td>要自己送加班單</td><td>照<b>平日加班</b>倍數給加班費</td></tr>
+        <tr><td><b>原本就排休</b></td><td>不受影響</td><td>不扣、不給，照原本的排休規則</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note warn"><b>需要公司決定的兩件事</b>沒來要不要扣薪、有來要不要加給。勞動部的要點建議「沒來不扣、有來加給」，用的字是「宜」，不是強制。系統預設是「沒來扣、有來不加給」，要改請看第 3 節和第 4 節。</div>
+  </section>
+
+  <section id="s2">
+    <h2><span class="no">2</span>設定步驟</h2>
+    <p class="lead">主介面 › 出勤時間管理 › <kbd>出勤管理設定</kbd> › <kbd>假別</kbd> › <kbd>特殊情形日</kbd>（要有出勤管理設定的權限）</p>
+    <ol class="steps">
+      <li><b>看類型規則</b><span>確認「颱風停班日」是：需要打卡「是」、出勤視為加班「否」、未出勤扣除假別「颱風假」。</span></li>
+      <li><b>新增日期</b><span>在下方日期清單按「新增日期」，選日期和類型。</span></li>
+      <li><b>選工作地和時段</b><span>只有部分縣市停班就勾工作地；只停下午就填時段起。</span></li>
+      <li><b>儲存</b><span>當天的打卡異常會馬上重算。事後補設定也可以。</span></li>
+    </ol>
+    <figure class="shot">
+      <div class="ui">
+        <div class="ttl">特殊情形日（日期）</div>
+        <div class="tablewrap" style="margin:0"><table class="m">
+          <thead><tr><th>日期</th><th>類型</th><th>適用工作地</th><th>時段起</th><th>時段迄</th><th>意思</th></tr></thead>
+          <tbody>
+            <tr><td><span class="inp">2026/10/20</span></td><td><span class="inp">颱風停班日</span></td><td class="s">都不勾</td><td><span class="inp ph">空白</span></td><td><span class="inp ph">空白</span></td><td>全公司、全天</td></tr>
+            <tr><td><span class="inp">2026/10/21</span></td><td><span class="inp">颱風停班日</span></td><td><span class="ck on">新北分部</span></td><td><span class="inp">13:00</span></td><td><span class="inp ph">空白</span></td><td>新北下午 1 點起停班</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <figcaption>填寫示意，資料是虛構的。同一天、工作地重疊的只能有一筆。</figcaption>
+    </figure>
+  </section>
+
+  <section id="s3">
+    <h2><span class="no">3</span>沒來：扣薪怎麼算</h2>
+    <div class="formula"><b>扣款金額</b> ＝ <b>沒出勤的時數</b> × <b>颱風假扣薪比例</b> × <b>時薪</b><br>
+      <b>沒出勤的時數</b> ＝ 應出勤（班表時間扣掉休息）－ 已出勤（打卡、已核准的請假和公出）<br>
+      <b>時薪</b>（月薪制）＝（基本薪資＋固定津貼）÷ 240，小數無條件進位</div>
+    <p>例：月薪 48,000 元，時薪 200 元；班表 08:00～17:00，休息 12:00～13:00，應出勤 8 小時；扣薪比例 100%。</p>
+    <div class="tablewrap"><table class="t">
+      <thead><tr><th>當天情況</th><th class="n">扣的時數</th><th class="n">扣款</th></tr></thead>
+      <tbody>
+        <tr><td>全天停班，整天沒來</td><td class="n">8</td><td class="n">1,600 元</td></tr>
+        <tr><td>全天停班，08:00 來、15:00 走</td><td class="n">2</td><td class="n">400 元</td></tr>
+        <tr><td>全天停班，上滿 08:00～17:00</td><td class="n">0</td><td class="n">0 元</td></tr>
+        <tr><td>全天停班，已核准 8 小時特休</td><td class="n">0</td><td class="n">0 元（用掉特休）</td></tr>
+        <tr><td>13:00 起停班，13:00 下班</td><td class="n">4</td><td class="n">800 元</td></tr>
+        <tr><td>全天停班，只打上班卡、沒打下班卡</td><td class="n">8</td><td class="n">1,600 元（當成沒來）</td></tr>
+      </tbody>
+    </table></div>
+    <h3>不想扣薪，或只扣一半</h3>
+    <p>到 <kbd>出勤管理設定</kbd> › <kbd>假別</kbd> › <kbd>假別扣薪比例</kbd>，修改「颱風假」：填 <b>0</b> 是照給工資，填 <b>50</b> 是扣一半（上例整天沒來扣 800 元）。這個比例是全公司共用，會套用到所有還沒結算的颱風日。</p>
+    <h3>時薪制同仁</h3>
+    <p>本來就照實際工時給薪，沒來就沒有工時，所以<b>不會再另外扣款</b>。把颱風假比例改成 0，時薪制同仁沒來也不會有工資。</p>
+  </section>
+
+  <section id="s4">
+    <h2><span class="no">4</span>有來：加班費怎麼算</h2>
+    <p class="lead">先決定颱風天有來的人，上班時段要不要加給，再照對應的做法設定。</p>
+    <div class="tablewrap"><table class="t">
+      <thead><tr><th>做法</th><th>上班時段</th><th>下班後加班</th><th>沒來的人</th><th>看哪裡</th></tr></thead>
+      <tbody>
+        <tr><td><b>A 不加給</b>（預設）</td><td>一般出勤</td><td>同仁送加班單，平日倍數</td><td>扣颱風假</td><td><a href="#s4a">4-1</a></td></tr>
+        <tr><td><b>B 視為加班</b></td><td>系統自動產生加班單</td><td>併入當天一起算</td><td><b>不扣薪</b></td><td><a href="#s4b">4-2～4-4</a></td></tr>
+        <tr><td><b>C 固定加給</b></td><td>人工輸入加給金額</td><td>同仁送加班單，平日倍數</td><td>扣颱風假</td><td><a href="#s4c">4-5</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="s4a">4-1　做法 A：上班時段不加給，下班後才算加班</h3>
+    <p>日期的類型用「颱風停班日」就好，不用另外設定。08:00～17:00 是一般出勤，17:00 之後繼續工作要送加班單。</p>
+    <div class="tablewrap"><table class="t">
+      <thead><tr><th>誰</th><th>做什麼</th><th>操作路徑</th></tr></thead>
+      <tbody>
+        <tr><td><b>同仁</b></td><td>送加班單：加班日期選颱風那天，時間填下班後的時段，給付方式選「加班費」或「補休」</td><td>APP：首頁 › <kbd>表單申請</kbd> › <kbd>加班申請</kbd><br>網頁：出勤時間管理 › <kbd>表單申請</kbd>，選加班</td></tr>
+        <tr><td><b>主管</b></td><td>核對打卡時間後簽核；時段不能包含 08:00～17:00</td><td>網頁：出勤時間管理 › <kbd>表單簽核</kbd></td></tr>
+        <tr><td><b>人資</b></td><td>確認平日加班倍數</td><td>出勤管理設定 › 行事曆與班務 › <kbd>班別管理</kbd> › 選班別 › 加班倍數(%) › 平日加班</td></tr>
+        <tr><td><b>人資</b></td><td>月底結算加班費</td><td>出勤時間管理 › <kbd>結算作業</kbd> › 一般結算 › 加班費</td></tr>
+      </tbody>
+    </table></div>
+    <div class="eg"><div><h4>例：加班 17:00～20:00（3 小時），時薪 200 元</h4>
+      <div class="calc">前 2 小時 2 × 134%，第 3 小時 1 × 167%，合計 4.35 小時</div>
+      <div class="res">4.35 × 200 ＝ 870 元</div></div></div>
+
+    <h3 id="s4b">4-2　做法 B：出勤視為加班，設定步驟</h3>
+    <p>主介面 › 出勤時間管理 › <kbd>出勤管理設定</kbd> › <kbd>假別</kbd> › <kbd>特殊情形日</kbd></p>
+    <ol class="steps">
+      <li><b>新增類型</b><span>在「類型與規則」按「＋ 新增類型」，取名「颱風出勤加給日」。<b>不要直接改「颱風停班日」</b>，以前的颱風日會一起變。</span></li>
+      <li><b>填規則</b><span>照下面的表填。</span></li>
+      <li><b>確認倍數</b><span>選好計算方式，倍數會<b>自動換成</b>那一種的勞基法標準。要用自己的倍數，選好之後再改。</span></li>
+      <li><b>改日期的類型</b><span>颱風那天如果已經設成「颱風停班日」，直接改那一列的類型，不要再加一列。</span></li>
+      <li><b>儲存</b><span>沒按儲存，類型和日期都不會生效。</span></li>
+    </ol>
+    <figure class="shot">
+      <div class="ui">
+        <div class="ttl">類型與規則</div>
+        <div class="row" style="margin-bottom:10px"><span class="inp">颱風出勤加給日</span><span class="s">適用對象</span><span class="inp">全部 <i>▾</i></span></div>
+        <div class="row" style="margin-bottom:10px"><span class="s">需要打卡</span><span class="inp">是 <i>▾</i></span><span class="s">出勤視為加班</span><span class="inp">是 <i>▾</i></span></div>
+        <div class="row" style="margin-bottom:10px"><span class="s">加班計算方式</span><span class="inp">同國定假日/例假日加班 <i>▾</i></span><span class="btn">帶入勞基法標準</span></div>
+        <div class="tablewrap" style="margin:0 0 10px"><table class="m">
+          <thead><tr><th></th><th class="c">0-2 小時</th><th class="c">2-8 小時</th><th class="c">8-10 小時</th><th class="c">10 小時以上</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td>加班費倍數(%)</td><td class="c">100</td><td class="c">100</td><td class="c">134</td><td class="c">167</td></tr>
+            <tr><td>補休倍數(%)</td><td class="c">100</td><td class="c">100</td><td class="c">100</td><td class="c">100</td></tr>
+          </tbody>
+        </table></div>
+        <div class="row"><span class="s">自動加班單給付方式</span><span class="inp">加班費 <i>▾</i></span></div>
+      </div>
+      <figcaption>填寫示意：全天停班，有來的人多給一天工資。</figcaption>
+    </figure>
+    <div class="tablewrap"><table class="t">
+      <thead><tr><th>欄位</th><th>怎麼填</th><th>注意</th></tr></thead>
+      <tbody>
+        <tr><td>適用對象</td><td>全部</td><td>選「本國籍」的話，外籍同仁當天照一般上班日處理，沒來或晚到會算出勤異常</td></tr>
+        <tr><td>需要打卡</td><td>是</td><td>選「否」就不看打卡，也不會產生加班單</td></tr>
+        <tr><td>出勤視為加班</td><td>是</td><td>選「是」之後，沒來或早退的時數都不扣薪</td></tr>
+        <tr><td>加班計算方式</td><td>全天停班選「同國定假日」或「視同休息日」；<b>下午停班選「視同休息日」</b></td><td>切換後，倍數會自動換成那一種的標準；之前自己改過的倍數也會換掉，畫面會寫出原本的數字</td></tr>
+        <tr><td>加班費倍數</td><td>可以自己改</td><td>低於勞基法標準時，儲存前會提醒，但不會擋</td></tr>
+        <tr><td>給付方式</td><td>加班費或補休</td><td>全部的人用同一種，不能由同仁個別選</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>4-3　做法 B：金額怎麼算</h3>
+    <div class="formula"><b>加給</b> ＝ <b>各段時數 × 倍數</b>，加總後 × <b>時薪</b>（月薪照給，這是另外再加的）</div>
+    <div class="tablewrap"><table class="t">
+      <thead><tr><th>當天情況（時薪 200 元）</th><th class="n">同國定假日<br>100／100／134／167</th><th class="n">視同休息日<br>134／167／267／267</th></tr></thead>
+      <tbody>
+        <tr><td>全天停班，上滿 08:00～17:00（8 小時）</td><td class="n">＋1,600 元</td><td class="n">＋2,540 元</td></tr>
+        <tr><td>全天停班，做到 20:00（11 小時）</td><td class="n">＋2,470 元</td><td class="n">＋4,142 元</td></tr>
+        <tr><td>13:00 起停班，做到 17:00（4 小時）</td><td class="n">＋800 元</td><td class="n">＋1,204 元</td></tr>
+        <tr><td>13:00 起停班，做到 20:00（7 小時）</td><td class="n">＋1,400 元</td><td class="n">＋2,206 元</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note warn"><b>下午才停班，不要選「同國定假日」</b>當天的加班會全部用這組倍數，從停班時間開始累計。上例 17:00～20:00 落在前 8 小時內，只算 100%＝600 元，比平日加班的 870 元還少。選「視同休息日」就不會有這個問題。設定時如果選到這種組合，日期那一列會出現紅字提醒，儲存前也會再問一次。</div>
+
+    <h3>4-4　做法 B：加班單怎麼產生，要檢查什麼</h3>
+    <ul>
+      <li><b>時間：</b>日期過後第 3 天，每日排程自動產生。例如 10/20 的颱風天，10/23 產生。直接「已通過」，不用簽核，並在 APP 訊息通知同仁。</li>
+      <li><b>時段：</b>從上班打卡算到下班打卡，扣掉班表的休息時間。下班後的加班也已經包含在內，<b>同仁不用再送加班單</b>；已經送過的，系統會扣掉那一段，不會重複給。</li>
+      <li><b>看結果：</b>在特殊情形日那一列的「加班單」欄，會顯示已產生幾張。單據在 出勤時間管理 › <kbd>出勤記錄管理</kbd> › 加班，事由是「特殊情形日:颱風出勤加給日(系統自動產生)」。</li>
+    </ul>
+    <div class="tablewrap"><table class="t">
+      <thead><tr><th>注意事項</th><th>會怎樣</th><th>怎麼處理</th></tr></thead>
+      <tbody>
+        <tr><td><b>提早到、晚走</b></td><td>照打卡時間計入。07:30 到、17:20 走，會算 8.83 小時，不是 8 小時</td><td>不想計入的，到出勤記錄管理刪除，再用「批次出勤紀錄補登」補正確的時段。<b>之後不要再按「↻ 重新產生」</b>，不然刪掉的時段又會產生</td></tr>
+        <tr><td><b>只打一次卡</b></td><td>不會產生加班單，也不會出現打卡異常，容易漏掉</td><td>請同仁送忘打卡申請，核准後按「↻ 重新產生」，結果會列出打卡不完整的人</td></tr>
+        <tr><td><b>下班卡在隔天</b>（跨夜班）</td><td>不會自動產生</td><td>人工補登加班單</td></tr>
+        <tr><td><b>月底的颱風天</b></td><td>結算時可能還沒滿 3 天</td><td>日期過後可以先按「↻ 重新產生」，再結算加班費</td></tr>
+        <tr><td><b>已經拋轉薪資</b></td><td>重新產生不會動到這些人，會列在結果裡</td><td>先取消加班費的拋轉，再重新產生</td></tr>
+        <tr><td><b>刪除日期或改類型</b></td><td>已經產生的加班單不會跟著刪，儲存前會提醒</td><td>不要的單據到出勤記錄管理刪除</td></tr>
+        <tr><td><b>加班上限</b></td><td>不會擋單，超過的人會列在「⚠️ 超過加班上限」</td><td>人資自行確認當月工時</td></tr>
+        <tr><td><b>免稅額度</b></td><td>時數算進每月 46 小時免稅加班，超過的部分要課稅</td><td>不用處理，系統會自動分開</td></tr>
+        <tr><td><b>時薪制</b></td><td>當天工時工資照給，再另外加上表中的加給</td><td>不用另外設定</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="s4c">4-5　做法 C：有來加給，沒來也要扣薪</h3>
+    <p>做法 B 一選，沒來的人就不扣薪，同一天同一個工作地也不能設兩筆。兩者都要的話，日期維持「颱風停班日」，加給用人工輸入：</p>
+    <ol class="steps">
+      <li><b>列出有來的人</b><span>出勤時間管理 › 打卡記錄維護，查颱風那天的打卡。</span></li>
+      <li><b>進薪資作業</b><span>薪酬管理 › 薪資/獎金作業，選年月和範圍，先完成「人員資料」。</span></li>
+      <li><b>輸入加給</b><span>開啟「其他加扣項」，按「輸入單次加扣項」，一人一列：工號、薪資科目、金額、原因。</span></li>
+      <li><b>重新計算</b><span>儲存後重新計算薪資，再到薪資單核對。</span></li>
+    </ol>
+    <div class="note warn"><b>科目不要選固定津貼類</b>固定津貼會算進時薪，當月的加班費和請假扣款都會跟著變。建議另外開一個獎金類科目，例如「颱風出勤津貼」，並先確認它要不要課稅。</div>
+  </section>
+
+  <section id="s5">
+    <h2><span class="no">5</span>容易漏掉的情況</h2>
+    <dl class="faq">
+      <dt>下午才停班，但同仁早上也沒來</dt>
+      <dd>系統只扣下午 4 小時。早上會列「打卡異常」，預設<b>不扣薪</b>，要請同仁補請早上的假。早上 10:00 才到，則算遲到 2 小時，預設扣 400 元。</dd>
+      <dt>公司沒停班，但同仁住的縣市或上班途中停班</dt>
+      <dd>系統只看<b>工作地</b>，不會看住址。要點規定這種情況也不能算曠職、遲到，或扣全勤，所以要人工處理：先在「假別時數管理」給同仁颱風假時數，再用「批次作業 › 批次請假」建立颱風假。</dd>
+      <dt>忘了設定颱風日</dt>
+      <dd>沒來的人會變成「打卡異常」，預設<b>不扣薪</b>，晚到早退反而照算遲到早退。補設定後重新結算就會修正；已經拋轉的出勤異常要先取消拋轉。</dd>
+      <dt>同仁把上班時段送成加班單</dt>
+      <dd>颱風停班日上滿班是一般出勤，不該再送 08:00～17:00 的加班單。主管簽核時，請確認加班時段沒有跟上班時間重疊。</dd>
+      <dt>全勤獎金</dt>
+      <dd>颱風停班日自動扣的時數不影響全勤。在「全勤定義」裡，颱風假也請維持「不影響全勤」。</dd>
+      <dt>已經拋轉薪資才發現打卡有誤</dt>
+      <dd>補打卡後，下個月結算的「銷假補發」會自動退回多扣的金額。</dd>
+    </dl>
+  </section>
+
+  <section id="s6">
+    <h2><span class="no">6</span>月底結算要看哪裡</h2>
+    <ol class="steps">
+      <li><b>先補打卡</b><span>處理只打一次卡的同仁，避免被當成整天沒來。</span></li>
+      <li><b>結算請假扣款</b><span>結算作業 › 一般結算。颱風假會列在「請假扣款」，備註寫明應出勤和已出勤時段。</span></li>
+      <li><b>結算加班費</b><span>核對下班後的加班單，或自動產生的加班單。</span></li>
+      <li><b>看薪資單</b><span>扣款在請假扣款區塊的「其他假別」，不會顯示成事假。</span></li>
+    </ol>
+  </section>
+
+  <section id="s7">
+    <h2><span class="no">7</span>跟勞動部要點對照</h2>
+    <p class="lead">《天然災害發生事業單位勞工出勤管理及工資給付要點》，114 年 9 月 19 日修正。下表是重點摘要，正式引用請看原文。</p>
+    <div class="tablewrap"><table class="t">
+      <thead><tr><th>要點內容</th><th class="c">性質</th><th>系統目前</th></tr></thead>
+      <tbody>
+        <tr><td>不得視為曠工、遲到，不得強迫用事假或其他假別處理，不得扣全勤</td><td class="c"><span class="pill no">不得</span></td><td>停班日符合。住家或途中停班要人工處理（第 5 節）。不要強迫同仁請特休或事假。</td></tr>
+        <tr><td>沒來，宜不扣發工資</td><td class="c"><span class="pill part">建議</span></td><td>預設扣 100%，可改成 0</td></tr>
+        <tr><td>應雇主要求而出勤，工資照給，並宜加給</td><td class="c"><span class="pill part">建議</span></td><td>預設不加給，可另設類型</td></tr>
+        <tr><td>要求出勤時，應提供通勤協助；須搭計程車時支付費用</td><td class="c"><span class="pill no">應</span></td><td>系統沒有這個功能，要另外處理</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>建議</b>扣薪比例和加給方式先寫進工作規則或勞動契約，再照規則設定系統。系統裡的「颱風假」是扣薪項目的名稱，意思是颱風停班未出勤、不計薪，不是要求同仁請假。</div>
+    <p class="lead">來源：<a href="https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL049533">勞動部法令查詢系統：要點全文</a>、<a href="https://www.mol.gov.tw/1607/1632/1633/84781/">勞動部網站說明</a></p>
+  </section>
+  <footer>人人 人資管理系統　颱風天出勤與計薪說明　2026/12/16　<a href="index.html" style="color:var(--brand)">回更新說明首頁</a></footer>
+</div>
+</body>
+</html>
