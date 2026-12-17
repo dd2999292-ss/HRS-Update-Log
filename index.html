@@ -39,8 +39,27 @@
   .tag.ok { background: var(--ok-soft); color: var(--ok); }
   .go { margin-left: auto; color: var(--brand); font-weight: 700; white-space: nowrap; }
   footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 13px; }
+  /* 配圖（2026/12/17）：每張卡片一張內嵌 SVG，新增更新時也要配一張 */
+  .wrap { max-width: 880px; }
+  .item { position: relative; overflow: hidden; padding: 0; transition: border-color .15s, transform .2s, box-shadow .2s; }
+  .list:not(.two) .item, .list.two li:last-child:nth-child(odd) .item { display: grid; grid-template-columns: 230px minmax(0, 1fr); }
+  .txt { padding: 22px 26px; min-width: 0; display: flex; flex-direction: column; }
+  .txt .meta { margin-top: auto; padding-top: 14px; }
+  .list.two .txt { flex: 1; }
+  .art { display: grid; place-items: center; padding: 12px; background: radial-gradient(circle at 12% 12%, rgba(255, 255, 255, var(--g, .5)) 0 46px, transparent 47px), radial-gradient(circle at 96% 92%, rgba(255, 255, 255, calc(var(--g, .5) * .55)) 0 64px, transparent 65px), linear-gradient(150deg, var(--a), var(--b)); }
+  .art svg { display: block; width: 100%; max-width: 224px; height: auto; max-height: 176px; transition: transform .3s; }
+  .item:hover { transform: translateY(-2px); }
+  .item:hover .art svg { transform: scale(1.05) rotate(-1deg); }
+  .item h3 { word-break: keep-all; overflow-wrap: anywhere; }
+  @media (prefers-color-scheme: dark) { .art { filter: brightness(.88) saturate(.95); } }
+  @media (prefers-reduced-motion: reduce) { .item, .art svg { transition: none; } .item:hover, .item:hover .art svg { transform: none; } }
+  @media (max-width: 640px) {
+    .list:not(.two) .item, .list.two li:last-child:nth-child(odd) .item { display: block; }
+    .art svg { max-height: 150px; }
+  }
+  /* 配圖結束 */
   @media (max-width: 520px) {
-    header.top, .item { padding: 20px 18px; }
+    header.top, .txt { padding: 20px 18px; }
     h1 { font-size: 25px; }
     .go { margin-left: 0; flex-basis: 100%; }
   }
@@ -58,6 +77,8 @@
   <ul class="list two">
     <li>
       <a class="item" href="產品介紹-網頁版.html">
+        <div class="art" style="--a:#dfe8ff;--b:#a9bfff" aria-hidden="true"><svg viewBox="0 0 200 160" focusable="false"><ellipse cx="100" cy="144" rx="78" ry="5" fill="#26324d" opacity=".12"/><rect x="36" y="22" width="128" height="92" rx="10" fill="#26324d"/><rect x="42" y="28" width="116" height="80" rx="5" fill="#fff"/><path d="M42 33a5 5 0 0 1 5-5h106a5 5 0 0 1 5 5v7H42Z" fill="#4f6ef7"/><g fill="#fff"><circle cx="49" cy="34" r="2"/><circle cx="56" cy="34" r="2"/><circle cx="63" cy="34" r="2"/></g><rect x="49" y="47" width="29" height="24" rx="5" fill="#dbe6ff"/><circle cx="63.5" cy="55" r="4" fill="#4f6ef7"/><path d="M56 67a7.5 7 0 0 1 15 0Z" fill="#4f6ef7"/><rect x="86" y="47" width="29" height="24" rx="5" fill="#fff1cc"/><circle cx="100.5" cy="59" r="8" fill="#f59f1b"/><circle cx="100.5" cy="59" r="6.4" fill="#fff"/><path d="M100.5 55V59L103.38 60.76" fill="none" stroke="#26324d" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/><rect x="123" y="47" width="29" height="24" rx="5" fill="#d9f6e5"/><text x="137.5" y="65" text-anchor="middle" font-size="17" font-weight="700" font-family="Arial,sans-serif" fill="#2fbf71">$</text><rect x="52" y="92" width="8" height="10" rx="2" fill="#4f6ef7"/><rect x="64" y="85" width="8" height="17" rx="2" fill="#8b6cf6"/><rect x="76" y="89" width="8" height="13" rx="2" fill="#17a9bd"/><rect x="88" y="80" width="8" height="22" rx="2" fill="#f59f1b"/><rect x="100" y="76" width="8" height="26" rx="2" fill="#2fbf71"/><rect x="118" y="80" width="32" height="5" rx="2.5" fill="#dfe5f2"/><rect x="118" y="89" width="26" height="5" rx="2.5" fill="#dfe5f2"/><rect x="118" y="98" width="30" height="5" rx="2.5" fill="#dfe5f2"/><path d="M22 114h156l-6 16a8 8 0 0 1-7 5H35a8 8 0 0 1-7-5Z" fill="#c5cede"/><rect x="82" y="114" width="36" height="6" rx="3" fill="#98a4ba"/><path transform="translate(176 30) scale(0.7)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#ffc83d"/><path transform="translate(22 52) scale(0.5)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#fff"/></svg></div>
+        <div class="txt">
         <h3>網頁版：從報到到發薪，資料只輸入一次</h3>
         <p>人事、出勤、薪酬三大功能怎麼串接，以及人資與主管每天會用到的畫面。</p>
         <div class="meta">
@@ -65,10 +86,13 @@
           <span class="tag ok">約 3 分鐘</span>
           <span class="go">看介紹 →</span>
         </div>
+        </div><!-- txt -->
       </a>
     </li>
     <li>
       <a class="item" href="產品介紹-APP.html">
+        <div class="art" style="--a:#ffe6f0;--b:#ffb6d0" aria-hidden="true"><svg viewBox="0 0 200 160" focusable="false"><ellipse cx="100" cy="150" rx="56" ry="5" fill="#26324d" opacity=".12"/><g transform="rotate(-9 46 84)"><rect x="18" y="50" width="54" height="68" rx="8" fill="#fff"/><rect x="26" y="60" width="22" height="5" rx="2.5" fill="#2fbf71"/><rect x="26" y="72" width="36" height="5" rx="2.5" fill="#dfe5f2"/><rect x="26" y="82" width="30" height="5" rx="2.5" fill="#dfe5f2"/><rect x="26" y="92" width="36" height="5" rx="2.5" fill="#dfe5f2"/><rect x="26" y="104" width="18" height="6" rx="3" fill="#f59f1b"/></g><rect x="68" y="10" width="66" height="138" rx="13" fill="#26324d"/><rect x="73" y="16" width="56" height="126" rx="8" fill="#fff"/><rect x="93" y="19" width="16" height="3.5" rx="1.7" fill="#26324d"/><rect x="73" y="28" width="56" height="30" fill="#ffe1ec"/><text x="101" y="49" text-anchor="middle" font-size="17" font-weight="700" font-family="Arial,sans-serif" fill="#26324d">09:00</text><rect x="81" y="66" width="18" height="18" rx="5" fill="#4f6ef7"/><rect x="86" y="72" width="8" height="2.5" rx="1" fill="#fff"/><rect x="86" y="76.5" width="5" height="2.5" rx="1" fill="#fff"/><rect x="104" y="66" width="18" height="18" rx="5" fill="#f59f1b"/><rect x="109" y="72" width="8" height="2.5" rx="1" fill="#fff"/><rect x="109" y="76.5" width="5" height="2.5" rx="1" fill="#fff"/><rect x="81" y="89" width="18" height="18" rx="5" fill="#2fbf71"/><rect x="86" y="95" width="8" height="2.5" rx="1" fill="#fff"/><rect x="86" y="99.5" width="5" height="2.5" rx="1" fill="#fff"/><rect x="104" y="89" width="18" height="18" rx="5" fill="#8b6cf6"/><rect x="109" y="95" width="8" height="2.5" rx="1" fill="#fff"/><rect x="109" y="99.5" width="5" height="2.5" rx="1" fill="#fff"/><rect x="79" y="116" width="44" height="17" rx="8.5" fill="#ff6b5e"/><circle cx="101" cy="124.5" r="4" fill="#fff"/><g transform="translate(158 54) scale(1.2)"><path d="M0 22C-5 12-15 6-15-5A15 15 0 0 1 15-5C15 6 5 12 0 22Z" fill="#4f6ef7"/><circle cy="-5" r="6" fill="#fff"/></g><circle cx="160" cy="112" r="18" fill="#2fbf71"/><path d="M152.44 112.72l5.76 6.12l10.08 -11.88" fill="none" stroke="#fff" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(38 30) scale(0.7)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#ffc83d"/><path transform="translate(184 88) scale(0.45)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#fff"/></svg></div>
+        <div class="txt">
         <h3>手機 APP：打卡、請假、看薪資單，一支手機就夠</h3>
         <p>同仁與主管在手機上能做的事：打卡、表單申請與簽核、薪資單、主管專區。</p>
         <div class="meta">
@@ -76,10 +100,13 @@
           <span class="tag ok">約 3 分鐘</span>
           <span class="go">看介紹 →</span>
         </div>
+        </div><!-- txt -->
       </a>
     </li>
     <li>
       <a class="item" href="開始導入.html">
+        <div class="art" style="--a:#e6eaff;--b:#b9c4ff" aria-hidden="true"><svg viewBox="0 0 200 160" focusable="false"><g transform="rotate(-5 56 90)"><rect x="22" y="40" width="68" height="92" rx="9" fill="#fff"/><rect x="42" y="33" width="28" height="14" rx="5" fill="#f59f1b"/><circle cx="37" cy="62" r="7" fill="#2fbf71"/><path d="M34.06 62.28l2.24 2.38l3.92 -4.62" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="59" width="30" height="5" rx="2.5" fill="#dfe5f2"/><circle cx="37" cy="82" r="7" fill="#2fbf71"/><path d="M34.06 82.28l2.24 2.38l3.92 -4.62" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="79" width="24" height="5" rx="2.5" fill="#dfe5f2"/><circle cx="37" cy="102" r="7" fill="#c8d2e4"/><path d="M34.06 102.28l2.24 2.38l3.92 -4.62" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="99" width="30" height="5" rx="2.5" fill="#dfe5f2"/></g><path transform="translate(112 134) scale(0.8)" d="M-26 12a12 12 0 0 1 0-24a17 17 0 0 1 32-6a13 13 0 0 1 20 10a10.5 10.5 0 0 1 0 20Z" fill="#fff"/><path transform="translate(164 138) scale(1)" d="M-26 12a12 12 0 0 1 0-24a17 17 0 0 1 32-6a13 13 0 0 1 20 10a10.5 10.5 0 0 1 0 20Z" fill="#fff"/><g transform="translate(138 74) rotate(24)"><path d="M-10 36Q0 66 10 36Z" fill="#ffc83d"/><path d="M-6 36Q0 54 6 36Z" fill="#ff6b5e"/><path d="M-17 12q-14 8-13 28l15-8ZM17 12q14 8 13 28l-15-8Z" fill="#ff6b5e"/><path d="M0-52C18-36 20-8 14 34H-14C-20-8-18-36 0-52Z" fill="#fff"/><path d="M0-52C8-45 13-35 15-24H-15C-13-35-8-45 0-52Z" fill="#4f6ef7"/><circle cy="-6" r="9" fill="#26324d"/><circle cy="-6" r="6" fill="#a9d8ff"/><rect x="-14" y="28" width="28" height="8" rx="3" fill="#26324d"/></g><path transform="translate(106 26) scale(0.6)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#ffc83d"/><path transform="translate(184 92) scale(0.5)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#fff"/><path transform="translate(18 24) scale(0.5)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#fff"/></svg></div>
+        <div class="txt">
         <h3>開始導入：新公司上線前要準備什麼</h3>
         <p>導入流程六個步驟、要蒐集的四類資料（公司資料、規則設定、組織與人員、薪資保險與假別）、前置動作，以及 APP 下載連結。</p>
         <div class="meta">
@@ -87,6 +114,7 @@
           <span class="tag ok">含 APP 下載</span>
           <span class="go">看說明 →</span>
         </div>
+        </div><!-- txt -->
       </a>
     </li>
   </ul>
@@ -95,6 +123,8 @@
   <ul class="list">
     <li>
       <a class="item" href="運動記錄設定主管操作說明.html">
+        <div class="art" style="--a:#dcf8e7;--b:#a9e8c6" aria-hidden="true"><svg viewBox="0 0 200 160" focusable="false"><ellipse cx="100" cy="146" rx="66" ry="5" fill="#26324d" opacity=".12"/><g transform="rotate(-4 78 80)"><rect x="30" y="34" width="96" height="92" rx="12" fill="#fff"/><path d="M30 46a12 12 0 0 1 12-12h72a12 12 0 0 1 12 12v12H30Z" fill="#2fbf71"/><rect x="50" y="28" width="6" height="14" rx="7" fill="#26324d"/><rect x="100" y="28" width="6" height="14" rx="7" fill="#26324d"/><circle cx="45" cy="72" r="7.5" fill="#2fbf71"/><path d="M41.85 72.3l2.4 2.55l4.2 -4.95" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="45" cy="91" r="7" fill="#e8eef6"/><circle cx="45" cy="110" r="7.5" fill="#2fbf71"/><path d="M41.85 110.3l2.4 2.55l4.2 -4.95" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="66" cy="72" r="7" fill="#e8eef6"/><circle cx="66" cy="91" r="7.5" fill="#f59f1b"/><path d="M62.85 91.3l2.4 2.55l4.2 -4.95" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="66" cy="110" r="7" fill="#e8eef6"/><circle cx="87" cy="72" r="7.5" fill="#2fbf71"/><path d="M83.85 72.3l2.4 2.55l4.2 -4.95" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="87" cy="91" r="7" fill="#e8eef6"/><circle cx="87" cy="110" r="7" fill="#e8eef6"/><circle cx="108" cy="72" r="7.5" fill="#2fbf71"/><path d="M104.85 72.3l2.4 2.55l4.2 -4.95" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="91" r="7.5" fill="#2fbf71"/><path d="M104.85 91.3l2.4 2.55l4.2 -4.95" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="110" r="7" fill="#e8eef6"/></g><g transform="translate(142 114) rotate(-28)"><rect x="-32" y="-4" width="64" height="8" rx="4" fill="#7c879e"/><rect x="-30" y="-21" width="11" height="42" rx="5" fill="#26324d"/><rect x="19" y="-21" width="11" height="42" rx="5" fill="#26324d"/><rect x="-41" y="-14" width="10" height="28" rx="5" fill="#4f6ef7"/><rect x="31" y="-14" width="10" height="28" rx="5" fill="#4f6ef7"/></g><g transform="translate(156 42) scale(1.15)"><path d="M0 22C-5 12-15 6-15-5A15 15 0 0 1 15-5C15 6 5 12 0 22Z" fill="#ff6b5e"/><circle cy="-5" r="6" fill="#fff"/></g><path transform="translate(136 22) scale(0.7)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#ffc83d"/><path transform="translate(22 24) scale(0.6)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#fff"/><path transform="translate(182 78) scale(0.5)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#fff"/></svg></div>
+        <div class="txt">
         <div class="date">2026/12/17</div>
         <h3>運動記錄設定：主管可以查看單位同仁，也可以設定種類、地點和建議次數</h3>
         <p>說明單位主管怎麼查詢自己和單位同仁的運動情形，以及怎麼新增單位專用的運動種類、運動地點，調整每月建議次數。</p>
@@ -104,10 +134,13 @@
           <span class="tag ok">含操作畫面</span>
           <span class="go">閱讀說明 →</span>
         </div>
+        </div><!-- txt -->
       </a>
     </li>
     <li>
       <a class="item" href="颱風天出勤與計薪說明.html">
+        <div class="art" style="--a:#cfe0fb;--b:#8fb2ee" aria-hidden="true"><svg viewBox="0 0 200 160" focusable="false"><path transform="translate(66 44) scale(1.35)" d="M-26 12a12 12 0 0 1 0-24a17 17 0 0 1 32-6a13 13 0 0 1 20 10a10.5 10.5 0 0 1 0 20Z" fill="#fff"/><path transform="translate(148 34) scale(0.8)" d="M-26 12a12 12 0 0 1 0-24a17 17 0 0 1 32-6a13 13 0 0 1 20 10a10.5 10.5 0 0 1 0 20Z" fill="#eaf1ff"/><g transform="translate(66 40)"><path d="M-12 1C-14-16 2-26 20-21C10-19 5-14 4-11ZM12-1C14 16-2 26-20 21C-10 19-5 14-4 11Z" fill="#4f6ef7"/><circle r="12.5" fill="#4f6ef7"/><circle r="5" fill="#fff"/></g><g stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".9"><path d="M30 72l-5 13"/><path d="M24 98l-5 13"/><path d="M40 122l-5 13"/><path d="M132 60l-5 13"/><path d="M154 66l-5 13"/><path d="M176 60l-5 13"/><path d="M170 92l-5 13"/></g><ellipse cx="104" cy="148" rx="48" ry="5" fill="#26324d" opacity=".12"/><g transform="translate(100 102) rotate(10)"><path d="M0-40V34a8 8 0 0 0 16 0" fill="none" stroke="#26324d" stroke-width="5" stroke-linecap="round"/><path d="M-46 2A46 44 0 0 1 46 2Q36-8 23 2Q12-8 0 2Q-12-8-23 2Q-36-8-46 2Z" fill="#ff6b5e"/><path d="M-23 2Q-20-28 0-42Q20-28 23 2Q12-8 0 2Q-12-8-23 2Z" fill="#ff9488"/></g><circle cx="156" cy="126" r="16" fill="#f59f1b"/><circle cx="156" cy="126" r="12.48" fill="#ffc83d"/><text x="156" y="132.08" text-anchor="middle" font-size="17.6" font-weight="700" font-family="Arial,sans-serif" fill="#a85f00">$</text><circle cx="178" cy="136" r="11" fill="#f59f1b"/><circle cx="178" cy="136" r="8.58" fill="#ffc83d"/><text x="178" y="140.18" text-anchor="middle" font-size="12.1" font-weight="700" font-family="Arial,sans-serif" fill="#a85f00">$</text></svg></div>
+        <div class="txt">
         <div class="date">2026/12/16</div>
         <h3>颱風天怎麼設定：沒來怎麼扣薪、有來加班費怎麼算</h3>
         <p>說明「特殊情形日」的設定步驟、沒出勤的扣薪算法、有出勤的三種加給做法，以及月底結算要核對的地方，並附上跟勞動部要點的對照。</p>
@@ -117,10 +150,13 @@
           <span class="tag ok">含畫面示意與計算範例</span>
           <span class="go">閱讀說明 →</span>
         </div>
+        </div><!-- txt -->
       </a>
     </li>
     <li>
       <a class="item" href="APP1.1.4新功能操作說明.html">
+        <div class="art" style="--a:#ebe5ff;--b:#c6b8ff" aria-hidden="true"><svg viewBox="0 0 200 160" focusable="false"><ellipse cx="100" cy="150" rx="50" ry="5" fill="#26324d" opacity=".12"/><g transform="rotate(-10 40 56)"><rect x="18" y="28" width="46" height="56" rx="7" fill="#fff"/><rect x="26" y="48" width="28" height="5" rx="2.5" fill="#dfe5f2"/><rect x="26" y="58" width="30" height="5" rx="2.5" fill="#dfe5f2"/><rect x="26" y="68" width="18" height="5" rx="2.5" fill="#dfe5f2"/><path d="M50 22v20a6 6 0 0 1-12 0V24a4 4 0 0 1 8 0v16" fill="none" stroke="#8b6cf6" stroke-width="3.5" stroke-linecap="round"/></g><rect x="69" y="12" width="64" height="134" rx="13" fill="#26324d"/><rect x="74" y="18" width="54" height="122" rx="8" fill="#fff"/><rect x="93" y="21" width="16" height="3.5" rx="1.7" fill="#26324d"/><rect x="79" y="34" width="44" height="56" rx="7" fill="#f0ecff"/><path d="M90 60l17-9v22l-17-8Zm-5 0h6v6h-6Z" fill="#8b6cf6"/><path d="M112 55q5 6 0 13" fill="none" stroke="#8b6cf6" stroke-width="3" stroke-linecap="round"/><rect x="86" y="79" width="30" height="5" rx="2.5" fill="#cfc5fa"/><rect x="79" y="98" width="44" height="5" rx="2.5" fill="#dfe5f2"/><rect x="79" y="108" width="30" height="5" rx="2.5" fill="#dfe5f2"/><rect x="79" y="119" width="44" height="13" rx="6.5" fill="#4f6ef7"/><path d="M96 125l4 4 7-7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="133" cy="18" r="13" fill="#ff6b5e" stroke="#fff" stroke-width="3"/><text x="133" y="23.5" text-anchor="middle" font-size="15" font-weight="700" font-family="Arial,sans-serif" fill="#fff">2</text><rect x="20" y="104" width="42" height="31" rx="7" fill="#26324d"/><rect x="32" y="98" width="17" height="9" rx="3" fill="#26324d"/><circle cx="41" cy="120" r="10" fill="#fff"/><circle cx="41" cy="120" r="6" fill="#17a9bd"/><circle cx="55" cy="110" r="2" fill="#ffc83d"/><g transform="translate(163 108)"><path d="M14-2h6a9 9 0 0 1 0 18h-7" fill="none" stroke="#fff" stroke-width="5"/><path d="M-17-8h34v20a12 12 0 0 1-12 12h-10a12 12 0 0 1-12-12Z" fill="#fff"/><path d="M-17-8h34v6h-34Z" fill="#b9763f"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M-7-16q-5-5 0-10t0-9"/><path d="M6-16q-5-5 0-10t0-9"/></g></g><path transform="translate(160 48) scale(0.8)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#ffc83d"/><path transform="translate(16 94) scale(0.45)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#fff"/></svg></div>
+        <div class="txt">
         <div class="date">2026/12/16</div>
         <h3>五項新功能怎麼用：請假附件、加班扣休息、待簽件數、公告彈出、個人資料補填</h3>
         <p>請假可以拍照、選照片或選檔案當附件；加班跨到休息時間會自動扣除；首頁直接看到待簽件數；重要公告打開 APP 就會跳出來，也查得到誰已讀；個人資料缺什麼，自己在手機上補填。</p>
@@ -130,10 +166,13 @@
           <span class="tag ok">含操作畫面與申請實例</span>
           <span class="go">閱讀說明 →</span>
         </div>
+        </div><!-- txt -->
       </a>
     </li>
     <li>
       <a class="item" href="加班費與日加班說明.html">
+        <div class="art" style="--a:#4a57b8;--b:#7c63d6;--g:.14" aria-hidden="true"><svg viewBox="0 0 200 160" focusable="false"><path d="M164 20a20 20 0 1 0 17 30a17 17 0 0 1-17-30Z" fill="#ffc83d"/><path transform="translate(20 24) scale(0.6)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#ffc83d"/><path transform="translate(132 22) scale(0.45)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#fff"/><path transform="translate(186 84) scale(0.4)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#fff"/><path transform="translate(14 96) scale(0.35)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#fff"/><ellipse cx="100" cy="146" rx="78" ry="5" fill="#1c2350" opacity=".35"/><path d="M42 118l-9 22M106 118l9 22" stroke="#ff6b5e" stroke-width="8" stroke-linecap="round"/><g fill="#f59f1b"><circle cx="40" cy="36" r="14"/><circle cx="108" cy="36" r="14"/></g><circle cx="74" cy="78" r="48" fill="#ff6b5e"/><circle cx="74" cy="78" r="38.4" fill="#fff"/><path d="M74 54V78L91.28 88.56" fill="none" stroke="#26324d" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="78" r="5" fill="#ff6b5e"/><g transform="rotate(-8 144 112)"><rect x="112" y="92" width="66" height="38" rx="6" fill="#1f9a58"/><rect x="117" y="97" width="56" height="28" rx="4" fill="#2fbf71"/><circle cx="145" cy="111" r="10" fill="#eafff3"/><text x="145" y="116" text-anchor="middle" font-size="14" font-weight="700" font-family="Arial,sans-serif" fill="#1f9a58">$</text></g><circle cx="172" cy="136" r="12" fill="#f59f1b"/><circle cx="172" cy="136" r="9.36" fill="#ffc83d"/><text x="172" y="140.56" text-anchor="middle" font-size="13.2" font-weight="700" font-family="Arial,sans-serif" fill="#a85f00">$</text><circle cx="130" cy="138" r="10" fill="#f59f1b"/><circle cx="130" cy="138" r="7.8" fill="#ffc83d"/><text x="130" y="141.8" text-anchor="middle" font-size="11" font-weight="700" font-family="Arial,sans-serif" fill="#a85f00">$</text></svg></div>
+        <div class="txt">
         <div class="date">2026/12/10</div>
         <h3>加班費與日加班：薪資單怎麼分列、主管怎麼指定、金額怎麼算</h3>
         <p>薪資單的假日加班可以選合併一列或依休息日、例假日、國定假日分列；說明主管在「主管確認時數」指定日加班的做法，以及加班費、日加班各自的計算方式與範例。</p>
@@ -143,10 +182,13 @@
           <span class="tag ok">含畫面示意與計算範例</span>
           <span class="go">閱讀說明 →</span>
         </div>
+        </div><!-- txt -->
       </a>
     </li>
     <li>
       <a class="item" href="全勤獎金設定操作說明.html">
+        <div class="art" style="--a:#ffe6da;--b:#ffb79c" aria-hidden="true"><svg viewBox="0 0 200 160" focusable="false"><g><rect x="28" y="34" width="9" height="5" rx="2" fill="#4f6ef7" transform="rotate(30 32 36)"/><rect x="168" y="30" width="9" height="5" rx="2" fill="#2fbf71" transform="rotate(-35 172 32)"/><rect x="46" y="16" width="9" height="5" rx="2" fill="#8b6cf6" transform="rotate(-20 50 18)"/><rect x="146" y="12" width="9" height="5" rx="2" fill="#17a9bd" transform="rotate(40 150 14)"/><circle cx="20" cy="66" r="3.5" fill="#ff6b5e"/><circle cx="184" cy="62" r="3.5" fill="#8b6cf6"/><circle cx="118" cy="12" r="3" fill="#ff6b5e"/></g><ellipse cx="100" cy="148" rx="60" ry="5" fill="#26324d" opacity=".12"/><g fill="none" stroke="#f59f1b" stroke-width="8"><path d="M70 42H52q-2 34 26 38"/><path d="M130 42h18q2 34-26 38"/></g><path d="M66 28h68v22c0 28-14 44-34 44S66 78 66 50Z" fill="#ffc83d"/><path d="M66 28h14v22c0 22 6 36 16 43C76 91 66 74 66 50Z" fill="#ffdf85"/><rect x="61" y="23" width="78" height="10" rx="5" fill="#f59f1b"/><path d="M93 92h14v20h-14Z" fill="#f59f1b"/><path d="M78 112h44v14H78Z" fill="#e58a10"/><rect x="68" y="124" width="64" height="20" rx="5" fill="#26324d"/><rect x="84" y="131" width="32" height="6" rx="3" fill="#6f7b96"/><path d="M100 42l5.5 11.5 12.5 1.7-9.1 8.8 2.2 12.5L100 70.5 88.9 76.5l2.2-12.5L82 55.2l12.5-1.7Z" fill="#fff"/><circle cx="156" cy="118" r="17" fill="#2fbf71"/><path d="M148.86 118.68l5.44 5.78l9.52 -11.22" fill="none" stroke="#fff" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="124" r="16" fill="#f59f1b"/><circle cx="40" cy="124" r="12.48" fill="#ffc83d"/><text x="40" y="130.08" text-anchor="middle" font-size="17.6" font-weight="700" font-family="Arial,sans-serif" fill="#a85f00">$</text><circle cx="24" cy="138" r="10" fill="#f59f1b"/><circle cx="24" cy="138" r="7.8" fill="#ffc83d"/><text x="24" y="141.8" text-anchor="middle" font-size="11" font-weight="700" font-family="Arial,sans-serif" fill="#a85f00">$</text></svg></div>
+        <div class="txt">
         <div class="date">2026/12/10</div>
         <h3>全勤獎金：自己設定全勤定義，系統每月算好、結算後直接進薪資</h3>
         <p>依班別設定全勤獎金金額，決定遲到早退的容許次數與分鐘、哪些假不影響全勤、未滿月怎麼發；設定頁可以先看每位同仁的預估結果，月底結算時系統無法判定的同仁由人工決定。</p>
@@ -156,10 +198,13 @@
           <span class="tag ok">含畫面示意與計算範例</span>
           <span class="go">閱讀說明 →</span>
         </div>
+        </div><!-- txt -->
       </a>
     </li>
     <li>
       <a class="item" href="APP1.1.1與網頁版更新說明-20261204.html">
+        <div class="art" style="--a:#dceeff;--b:#9fcfff" aria-hidden="true"><svg viewBox="0 0 200 160" focusable="false"><ellipse cx="98" cy="148" rx="62" ry="5" fill="#26324d" opacity=".12"/><rect x="62" y="20" width="84" height="108" rx="10" fill="#bcd2ff" transform="rotate(9 104 74)"/><rect x="50" y="22" width="84" height="112" rx="10" fill="#fff"/><rect x="50" y="22" width="84" height="20" rx="10" fill="#4f6ef7"/><rect x="50" y="32" width="84" height="10" fill="#4f6ef7"/><rect x="60" y="29.5" width="34" height="5" rx="2.5" fill="#fff"/><circle cx="65" cy="57" r="7" fill="#2fbf71"/><path d="M62.06 57.28l2.24 2.38l3.92 -4.62" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="79" y="52" width="44" height="5" rx="2.5" fill="#dfe5f2"/><rect x="79" y="60" width="24" height="5" rx="2.5" fill="#edf1f8"/><circle cx="65" cy="79" r="7" fill="#2fbf71"/><path d="M62.06 79.28l2.24 2.38l3.92 -4.62" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="79" y="74" width="34" height="5" rx="2.5" fill="#dfe5f2"/><rect x="79" y="82" width="24" height="5" rx="2.5" fill="#edf1f8"/><circle cx="65" cy="101" r="7" fill="#c8d2e4"/><path d="M62.06 101.28l2.24 2.38l3.92 -4.62" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="79" y="96" width="34" height="5" rx="2.5" fill="#dfe5f2"/><rect x="79" y="104" width="24" height="5" rx="2.5" fill="#edf1f8"/><g transform="rotate(-12 106 118)"><rect x="84" y="109" width="42" height="18" rx="4" fill="none" stroke="#ff6b5e" stroke-width="3"/><path d="M97 118l5 5 10-10" fill="none" stroke="#ff6b5e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="34" cy="108" r="23" fill="#f59f1b"/><circle cx="34" cy="108" r="18.4" fill="#fff"/><path d="M34 96.5V108L42.28 113.06" fill="none" stroke="#26324d" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(152 82)"><path d="M14 14l22 24" stroke="#26324d" stroke-width="10" stroke-linecap="round"/><circle r="21" fill="#26324d"/><circle r="15" fill="#d9f1ff"/><path d="M-8-3a9 9 0 0 1 8-7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><path transform="translate(166 34) scale(0.7)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#ffc83d"/><path transform="translate(26 40) scale(0.5)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#fff"/></svg></div>
+        <div class="txt">
         <div class="date">2026/12/04</div>
         <h3>APP 1.1.1 與網頁版：表單簽核更好查、加班單對照打卡時間、公告可以排定時間</h3>
         <p>主管簽過的單會確實移到「已處理」，清單照關卡順序出現；加班單直接看得到當天的應打卡與實際打卡時間；已處理、已完成依申請日期篩選；規章與公告可以指定發布範圍、發布時間與下架時間。</p>
@@ -169,10 +214,13 @@
           <span class="tag ok">含畫面示意</span>
           <span class="go">閱讀說明 →</span>
         </div>
+        </div><!-- txt -->
       </a>
     </li>
     <li>
       <a class="item" href="APP1.1.0更新說明-20261128.html">
+        <div class="art" style="--a:#d8f7f4;--b:#93dfd8" aria-hidden="true"><svg viewBox="0 0 200 160" focusable="false"><ellipse cx="104" cy="150" rx="64" ry="5" fill="#26324d" opacity=".12"/><path d="M8 138v-10a22 22 0 0 1 44 0v10Z" fill="#8b6cf6"/><circle cx="30" cy="84" r="15" fill="#ffd7b8"/><path d="M15 83a15 15 0 0 1 30 0q-10-2-15-8q-5 7-15 8Z" fill="#26324d"/><path d="M148 146v-10a22 22 0 0 1 44 0v10Z" fill="#4f6ef7"/><circle cx="170" cy="92" r="15" fill="#f3c19c"/><path d="M155 91a15 15 0 0 1 30 0q-10-2-15-8q-5 7-15 8Z" fill="#26324d"/><rect x="66" y="10" width="68" height="138" rx="13" fill="#26324d"/><rect x="71" y="16" width="58" height="126" rx="8" fill="#fff"/><rect x="92" y="19" width="16" height="3.5" rx="1.7" fill="#26324d"/><path d="M71 30h58v46H71Z" fill="#d4efe2"/><path d="M71 64l22-14 14 9 22-17M92 30v46M112 76V30" fill="none" stroke="#fff" stroke-width="4"/><g transform="translate(100 50) scale(0.9)"><path d="M0 22C-5 12-15 6-15-5A15 15 0 0 1 15-5C15 6 5 12 0 22Z" fill="#ff6b5e"/><circle cy="-5" r="6" fill="#fff"/></g><text x="100" y="97" text-anchor="middle" font-size="17" font-weight="700" font-family="Arial,sans-serif" fill="#26324d">08:30</text><rect x="78" y="106" width="44" height="26" rx="13" fill="#17a9bd"/><path d="M92 119l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(150 34) scale(0.95) rotate(12)"><path d="M0-20a4 4 0 0 1 4 4C13-13 15-5 15 3C15 9 18 11 20 14H-20C-18 11-15 9-15 3C-15-5-13-13-4-16A4 4 0 0 1 0-20Z" fill="#ffc83d"/><path d="M-6 17a6 6 0 0 0 12 0Z" fill="#f59f1b"/></g><circle cx="163" cy="18" r="7" fill="#ff6b5e" stroke="#fff" stroke-width="2.5"/><path transform="translate(38 36) scale(0.7)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#ffc83d"/><path transform="translate(184 58) scale(0.4)" d="M0-10C1.5-3 3-1.5 10 0C3 1.5 1.5 3 0 10C-1.5 3-3 1.5-10 0C-3-1.5-1.5-3 0-10Z" fill="#fff"/></svg></div>
+        <div class="txt">
         <div class="date">2026/11/28</div>
         <h3>APP 1.1.0：主管專區、打卡提醒，報到資料集中補齊</h3>
         <p>主管可以在手機上看同仁的出勤與假別、幫新同仁辦報到；打卡時會提醒可打卡時間並詢問提前或延後的原因；報到後要補的資料集中到網頁版「補充報到資料」。</p>
@@ -182,6 +230,7 @@
           <span class="tag ok">含操作教學</span>
           <span class="go">閱讀說明 →</span>
         </div>
+        </div><!-- txt -->
       </a>
     </li>
   </ul>
