@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>薪資明細計算明細操作說明</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #ffffff; --ink: #1c2434; --muted: #5b6577; --line: #dde3ee;
+    --brand: #2f4fd0; --brand-soft: #e8edff; --ok: #166534; --ok-soft: #dcfce7;
+    --warn: #92400e; --warn-soft: #fef3c7; --hr: #1d4ed8; --hr-soft: #dbeafe; --mgr: #7c3aed; --mgr-soft: #ede9fe;
+    --red: #b91c1c; --red-soft: #fee2e2; --field: #ffffff; --gray-soft: #eef1f6;
+    --shadow: 0 1px 2px rgba(20, 30, 60, .06), 0 8px 24px rgba(20, 30, 60, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #10141d; --card: #181e2a; --ink: #e8ecf5; --muted: #a2acc0; --line: #2a3344;
+      --brand: #8ea2ff; --brand-soft: #222c52; --ok: #86efac; --ok-soft: #12351f; --warn: #fcd34d; --warn-soft: #3d2f0c;
+      --hr: #93c5fd; --hr-soft: #172b4d; --mgr: #c4b5fd; --mgr-soft: #2c2350;
+      --red: #fca5a5; --red-soft: #47191c; --field: #121824; --gray-soft: #222a3a;
+      --shadow: none; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.75; font-size: 16px;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  header.top { padding: 28px 28px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+  header.top .kicker { color: var(--brand); font-weight: 700; font-size: 14px; letter-spacing: .08em; }
+  header.top .kicker a { color: inherit; text-decoration: none; }
+  header.top .kicker a:hover { text-decoration: underline; }
+  h1 { font-size: 30px; line-height: 1.3; margin: 6px 0 10px; text-wrap: balance; }
+  header.top p { margin: 0; color: var(--muted); max-width: 44em; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--brand-soft); color: var(--brand); white-space: nowrap; }
+  .tag.hr { background: var(--hr-soft); color: var(--hr); }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  nav.toc { margin: 20px 0 0; padding: 16px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  nav.toc b { font-size: 14px; color: var(--muted); }
+  nav.toc ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--brand); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { margin-top: 28px; padding: 26px 28px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+  h2 { font-size: 23px; margin: 0 0 6px; line-height: 1.35; }
+  h2 .no { color: var(--brand); margin-right: 8px; }
+  h3 { font-size: 18px; margin: 26px 0 6px; }
+  p { margin: 8px 0; }
+  .lead { color: var(--muted); margin-top: 0; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin: 3px 0; }
+  .note { margin: 14px 0; padding: 12px 16px; border-radius: 12px; background: var(--brand-soft); border-left: 4px solid var(--brand); font-size: 15px; }
+  .note.warn { background: var(--warn-soft); border-left-color: var(--warn); }
+  .note.ok { background: var(--ok-soft); border-left-color: var(--ok); }
+  .note b:first-child { margin-right: 4px; }
+  .tablewrap { overflow-x: auto; margin: 12px 0; }
+  table.t { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 520px; }
+  table.t th, table.t td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.t th { font-size: 13px; color: var(--muted); font-weight: 700; background: var(--bg); }
+  table.t td.c, table.t th.c { text-align: center; white-space: nowrap; }
+  table.t td.n, table.t th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  kbd { display: inline-block; padding: 0 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); font-family: inherit; font-size: .92em; font-weight: 700; white-space: nowrap; }
+  dl.faq dt { font-weight: 700; margin-top: 16px; }
+  dl.faq dd { margin: 4px 0 0; color: var(--ink); }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; text-align: center; }
+  .nw { white-space: nowrap; }
+
+  /* 流程步驟 */
+  .steps { list-style: none; padding: 0; margin: 14px 0 4px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; counter-reset: st; }
+  .steps li { counter-increment: st; margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14px; line-height: 1.6; }
+  .steps li::before { content: counter(st); display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center;
+    background: var(--brand); color: #fff; font-weight: 700; font-size: 13px; margin-right: 8px; }
+  .steps li b { font-size: 15px; }
+  .steps li span { display: block; color: var(--muted); margin-top: 4px; }
+
+  /* 示意圖：用網頁元件畫出畫面的樣子（資料是虛構的） */
+  figure.shot { margin: 16px 0 6px; padding: 18px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+  figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 12px; text-align: center; }
+  .ui { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.6; min-width: 0; }
+  .ui + .ui { margin-top: 10px; }
+  .ui .ttl { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .ui .s { color: var(--muted); font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .inp { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--field);
+    font-variant-numeric: tabular-nums; white-space: nowrap; min-height: 32px; }
+  .inp.ph { color: var(--muted); }
+  .inp i { font-style: normal; color: var(--muted); font-size: 12px; }
+  .btn { display: inline-block; padding: 5px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .btn.pri { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .crumbs span { padding: 3px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13px; font-weight: 700; color: var(--muted); }
+  .crumbs span.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .ck { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; white-space: nowrap; }
+  .ck::before { content: ""; width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid var(--muted); background: var(--field); }
+  .ck.on::before { background: var(--brand); border-color: var(--brand); box-shadow: inset 0 0 0 2.5px var(--field); }
+  .rd { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--field); vertical-align: -3px; }
+  .rd.on { border-color: var(--brand); box-shadow: inset 0 0 0 3.5px var(--field); background: var(--brand); }
+  .opt { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; white-space: nowrap; }
+  table.m { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 560px; }
+  table.m th, table.m td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.m th { font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  table.m td.c, table.m th.c { text-align: center; }
+  table.m td.n, table.m th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.m tr.hl td { background: var(--warn-soft); }
+  table.m tr:last-child td { border-bottom: 0; }
+  .law { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--hr-soft); color: var(--hr); vertical-align: 1px; }
+  .pill { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: var(--gray-soft); color: var(--muted); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.part { background: var(--warn-soft); color: var(--warn); }
+  .pill.no { background: var(--red-soft); color: var(--red); }
+  .pill.pend { background: var(--mgr-soft); color: var(--mgr); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .alert { padding: 10px 14px; border-radius: 10px; background: var(--warn-soft); border: 1px solid var(--warn); color: var(--ink); font-size: 14px; }
+  .alert b { color: var(--warn); }
+  .formula { margin: 12px 0; padding: 14px 18px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 15px; line-height: 2; overflow-x: auto; }
+  .formula b { white-space: nowrap; }
+  .eg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; margin: 12px 0; }
+  .eg > div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14.5px; line-height: 1.7; min-width: 0; }
+  .eg h4 { margin: 0 0 4px; font-size: 15px; }
+  .eg .calc { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .eg .res { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 640px) {
+    header.top, section { padding: 20px 18px; }
+    h1 { font-size: 25px; }
+    h2 { font-size: 20px; }
+    nav.toc ol { columns: 1; }
+    figure.shot { padding: 12px; }
+  }
+  a { color: var(--brand); }
+  /* 這一頁專用：可以左右拉的示範表格（工號、姓名固定在左邊） */
+  .demo { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .demo table { border-collapse: separate; border-spacing: 0; font-size: 13.5px; white-space: nowrap; min-width: 1180px; }
+  .demo th, .demo td { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: left; background: var(--card); }
+  .demo th { font-size: 12px; color: var(--muted); background: var(--bg); }
+  .demo td.n, .demo th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .demo tr:last-child td { border-bottom: 0; }
+  .demo .f1, .demo .f2 { position: sticky; z-index: 1; }
+  .demo .f1 { left: 0; width: 76px; min-width: 76px; }
+  .demo .f2 { left: 76px; box-shadow: 3px 0 4px -2px rgba(20, 30, 60, .28); }
+  .demo td.f1 { color: var(--brand); font-weight: 700; }
+  .demo td.amt { color: var(--brand); text-decoration: underline; text-decoration-style: dotted; }
+  .win { max-width: 760px; margin: 0 auto; }
+  .win .hd { display: flex; justify-content: space-between; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .win .lb { margin: 14px 0 6px; font-size: 12.5px; font-weight: 700; color: var(--brand); }
+  .win .why { padding: 10px 12px; border-radius: 8px; background: var(--ok-soft); font-size: 14px; }
+  .win .box { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); font-size: 14px; }
+  .win .edit { margin-top: 14px; padding: 10px 14px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+  .win table.m tr.sum td { font-weight: 700; background: var(--ok-soft); }
+  .kvs { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; }
+  .kvs span:nth-child(odd) { color: var(--muted); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker"><a href="index.html">人人 人資管理系統</a>　操作說明</div>
+    <h1>薪資明細：每個金額都能點開看是怎麼算的</h1>
+    <p>薪資明細發放管理新增兩個功能：表格往右拉時工號和姓名會固定在左邊；點任何一個科目金額，可以看到計算原因和逐筆的計算明細。</p>
+    <div class="meta"><span class="tag">網頁版</span><span class="tag">薪資管理人員</span><span class="tag">2026/12/23</span></div>
+  </header>
+
+  <nav class="toc">
+    <b>這一頁的內容</b>
+    <ol>
+      <li><a href="#s1">這次改了什麼</a></li>
+      <li><a href="#s2">工號、姓名固定在左邊</a></li>
+      <li><a href="#s3">點金額看計算明細</a></li>
+      <li><a href="#s4">各類科目會看到什麼</a></li>
+      <li><a href="#s5">什麼時候可以修改金額</a></li>
+      <li><a href="#s6">要留意的地方</a></li>
+      <li><a href="#s7">常見問題</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="no">1</span>這次改了什麼</h2>
+    <p class="lead">位置：薪酬管理 › 薪資/獎金作業 › 選年度月份與薪資範圍 › 薪資明細發放管理。</p>
+    <ul>
+      <li><b>工號、姓名固定在左邊</b>：薪資明細的欄位很多，往右拉看後面的科目時，不會再對不到是哪一位同仁。</li>
+      <li><b>點金額看計算明細</b>：以前點金額只能修改金額。現在會先看到這個金額的計算原因和計算明細，修改金額的欄位放在視窗下方。</li>
+      <li><b>已關帳的月份也能看</b>：關帳後金額不能修改，但可以點開查看當時是怎麼算的。</li>
+    </ul>
+    <div class="note ok"><b>不用另外設定。</b>改版後打開薪資明細就是新的畫面，計算薪資的規則沒有改，金額不會因為這次改版而變動。</div>
+  </section>
+
+  <section id="s2">
+    <h2><span class="no">2</span>工號、姓名固定在左邊</h2>
+    <p class="lead">下面是示意表格，可以實際往右拉看看；資料是虛構的。</p>
+    <figure class="shot">
+      <div class="demo">
+        <table>
+          <thead><tr><th class="f1">工號</th><th class="f2">姓名</th><th>單位</th><th>薪資類別</th><th class="n">計薪天數</th><th class="n">時薪</th><th class="n">基本薪資</th><th class="n">伙食津貼</th><th class="n">免稅加班費</th><th class="n">應發合計</th><th class="n">勞保費-個人</th><th class="n">健保費-個人</th><th class="n">應扣合計</th><th class="n">實發金額</th></tr></thead>
+          <tbody>
+            <tr><td class="f1">A0123</td><td class="f2">王小明</td><td>營運部</td><td>月薪制</td><td class="n">30</td><td class="n">188</td><td class="n amt">42,000</td><td class="n amt">3,000</td><td class="n amt">1,322</td><td class="n">46,322</td><td class="n amt">1,145</td><td class="n amt">710</td><td class="n">1,855</td><td class="n">44,467</td></tr>
+            <tr><td class="f1">A0456</td><td class="f2">陳小華</td><td>營運部</td><td>月薪制</td><td class="n">15</td><td class="n">200</td><td class="n amt">22,500</td><td class="n amt">1,500</td><td class="n amt">-</td><td class="n">24,000</td><td class="n amt">573</td><td class="n amt">710</td><td class="n">1,283</td><td class="n">22,717</td></tr>
+            <tr><td class="f1">A0789</td><td class="f2">林小美</td><td>管理部</td><td>月薪制</td><td class="n">30</td><td class="n">163</td><td class="n amt">36,000</td><td class="n amt">3,000</td><td class="n amt">-</td><td class="n">39,000</td><td class="n amt">955</td><td class="n amt">592</td><td class="n">1,547</td><td class="n">37,453</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>往右拉時，工號和姓名兩欄留在原位，姓名欄右邊有一道陰影分隔。勾選框和子範圍會跟著捲走。</figcaption>
+    </figure>
+    <p>「止付薪資明細」是同一張表，也一樣固定工號和姓名。</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="no">3</span>點金額看計算明細</h2>
+    <p class="lead">在薪資明細點任何一個科目的金額（滑鼠移上去會變色），就會開啟「科目金額明細」視窗。沒有金額的格子也可以點。</p>
+    <ol class="steps">
+      <li><b>展開明細欄</b><span>點「應發合計」或「應扣合計」的表頭，展開各科目的欄位。</span></li>
+      <li><b>點金額</b><span>點想看的那一格金額。</span></li>
+      <li><b>看計算明細</b><span>由上到下是計算原因、計算基準、逐筆明細。</span></li>
+      <li><b>需要時修改</b><span>已計算、還沒關帳時，視窗下方可以修改金額。</span></li>
+    </ol>
+    <figure class="shot">
+      <div class="ui win">
+        <div class="hd"><span>科目金額明細　A0123 王小明</span><span class="s">✕</span></div>
+        <div>科目：<b>2000 免稅加班費</b>（應發）　目前金額：<b>1,322</b></div>
+        <div class="lb">計算原因</div>
+        <div class="why">出勤結算（加班費）拋轉過來的已核准加班單。每一段＝加班時數 × 倍率 × 時薪；這個月加班共 5 小時，每月 46 小時以內免稅，全部列免稅加班費。</div>
+        <div class="lb">時薪基準</div>
+        <div class="box">188 元/小時 ＝（基本薪資 42,000 ＋ 伙食津貼 3,000）÷ 240 小時 ＝ 187.5，無條件進位</div>
+        <div class="lb">計算明細</div>
+        <div class="tablewrap" style="margin:0">
+          <table class="m">
+            <thead><tr><th>加班日期</th><th>加班類型</th><th>時段</th><th class="n">加班時數</th><th class="n">倍率</th><th class="n">給付時數</th><th class="n">時薪</th><th class="n">該段費用</th></tr></thead>
+            <tbody>
+              <tr><td>2026/11/05(四)</td><td>平日加班</td><td>18:00～20:00</td><td class="n">2</td><td class="n">134%</td><td class="n">2.68</td><td class="n">188</td><td class="n">503.84</td></tr>
+              <tr><td>2026/11/12(四)</td><td>平日加班</td><td>18:00～21:00</td><td class="n">2</td><td class="n">134%</td><td class="n">2.68</td><td class="n">188</td><td class="n">503.84</td></tr>
+              <tr><td></td><td></td><td></td><td class="n">1</td><td class="n">167%</td><td class="n">1.67</td><td class="n">188</td><td class="n">313.96</td></tr>
+              <tr class="sum"><td>合計</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="n">1,321.64 → 1,322</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="edit">
+          <div class="lb" style="margin-top:0">修改金額</div>
+          <div class="row"><span class="s">修改後金額</span><span class="inp">1322</span><span class="s">修改原因</span><span class="inp ph">必填</span><span class="btn pri">儲存並重算</span><span class="btn">取消</span></div>
+        </div>
+      </div>
+      <figcaption>加班費的視窗示意（資料是虛構的）。同一張加班單跨兩種倍率時會分成兩列，時段只顯示在第一列。</figcaption>
+    </figure>
+  </section>
+
+  <section id="s4">
+    <h2><span class="no">4</span>各類科目會看到什麼</h2>
+    <p class="lead">視窗的內容依科目不同。常用的幾類如下。</p>
+    <div class="tablewrap">
+      <table class="t">
+        <thead><tr><th>科目</th><th>計算基準</th><th>計算明細會列出</th></tr></thead>
+        <tbody>
+          <tr><td><b>加班費</b>（免稅、應稅）</td><td>時薪基準：哪些科目 ÷ 240 小時</td><td>每張加班單的日期、加班類型、時段、時數、倍率、給付時數、該段費用；超過每月免稅時數時，說明哪些時數列應稅</td></tr>
+          <tr><td><b>請假扣款、銷假補發</b></td><td>時薪基準</td><td>每筆請假的日期、假別、時段、時數、扣薪比例、該筆扣款</td></tr>
+          <tr><td><b>不休假代金-月休</b></td><td>時薪基準</td><td>這個月可排休、已休、未休的天數（分休息日、例假日、國定假日）；認定來源是系統依班表計算、結算人員人工調整，或主管確認時數；各倍率的時數與金額</td></tr>
+          <tr><td><b>不休假代金-特休、補休</b></td><td>計薪基準日當時的時薪</td><td>每筆的假別、時數、倍率、金額</td></tr>
+          <tr><td><b>遲到、早退、曠職等扣款</b></td><td>時薪基準</td><td>每筆的日期、異常類型、分鐘數、扣薪比例或固定金額</td></tr>
+          <tr><td><b>基本薪資、固定津貼</b></td><td>計薪期間與計薪天數</td><td>月中到職、離職或調薪時，每一段的每月金額、天數與比例公式</td></tr>
+          <tr><td><b>勞保費、勞退提繳</b></td><td>投保金額、加保日、退保日、當月投保天數</td><td>投保金額 × 費率 × 負擔比例 × 投保天數 ÷ 30，普通事故與就業保險分開列</td></tr>
+          <tr><td><b>健保費</b></td><td>投保金額、加退保日</td><td>每人保費、本人、各眷屬的金額（含補助）；健保以整月計收，不依天數比例</td></tr>
+          <tr><td><b>全勤獎金、出勤津貼</b></td><td>－</td><td>出勤結算算好的實發金額與規則名稱；每天的判定要到出勤的結算作業看</td></tr>
+          <tr><td><b>所得稅</b></td><td>應稅金額是由哪些科目組成</td><td>扣繳方式（查稅額表、固定比例、固定金額等）與稅額；稅額是 0 時也會說明原因</td></tr>
+          <tr><td><b>職工福利金、補充保費、法院強制扣款</b></td><td>計算基數的組成</td><td>基數 × 比例或費率；法院扣款列出每個案件的扣款方式與本次扣款</td></tr>
+          <tr><td><b>加扣項、手動加減項</b></td><td>－</td><td>來源、設定金額、全額或依天數比例、備註</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>未足月的勞保費範例</h3>
+    <p>同仁 11/16 加保、投保金額 45,800 元，當月投保天數是 15 天：</p>
+    <div class="formula">
+      普通事故保險：45,800 × 11.5% × 個人負擔 20% × <b>15/30</b> ＝ 526.7 → <b>527</b><br>
+      就業保險：45,800 × 1% × 個人負擔 20% × <b>15/30</b> ＝ 45.8 → <b>46</b><br>
+      勞保費-個人 ＝ 527 ＋ 46 ＝ <b>573</b>
+    </div>
+    <p>勞保和勞退一個月以 30 天計算，加保當天起算；健保是月底在保就收整個月。</p>
+  </section>
+
+  <section id="s5">
+    <h2><span class="no">5</span>什麼時候可以修改金額</h2>
+    <div class="tablewrap">
+      <table class="t">
+        <thead><tr><th>薪資作業的狀態</th><th class="c">看計算明細</th><th class="c">修改金額</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td>已計算、還沒關帳</td><td class="c"><span class="pill ok">可以</span></td><td class="c"><span class="pill ok">可以</span></td><td>視窗下方輸入修改後金額與原因，按「儲存並重算」。改過的金額會以橘色標示。</td></tr>
+          <tr><td>資料有變動、還沒重新計算</td><td class="c"><span class="pill ok">可以</span></td><td class="c"><span class="pill no">不行</span></td><td>先按「計算薪資」再修改。</td></tr>
+          <tr><td>已關帳</td><td class="c"><span class="pill ok">可以</span></td><td class="c"><span class="pill no">不行</span></td><td>只能查看；要修改需先取消關帳。</td></tr>
+          <tr><td>止付薪資明細</td><td class="c"><span class="pill ok">可以</span></td><td class="c"><span class="pill no">不行</span></td><td>要修改請到薪資明細發放管理。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>修改過的科目，視窗最上面會寫出系統原本算的金額、修改後的金額、原因、修改人與時間；下面仍然列出系統原本的計算明細。要回到系統金額，按「回復系統金額」。</p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="no">6</span>要留意的地方</h2>
+    <ul>
+      <li><b>時段顯示「—」</b>：時段是用單號回頭查加班單、請假單的起訖時間。沒有對應單據的項目（例如主管確認時數月結承認的加班、特殊情形日未出勤的扣假）沒有時段可以顯示。</li>
+      <li><b>每一段的金額有小數</b>：系統是把整個科目加總之後才四捨五入，所以每一段會顯示到小數 2 位，合計列才是整數。</li>
+      <li><b>勞健保的天數比例公式</b>：改版（2026/12/23）以前已經取得保險資料的月份，系統當時沒有保留加退保日與投保天數，視窗只會顯示保費和投保金額。還沒關帳的月份，重新「取得資料（保險）」再「計算薪資」就會出現公式；已關帳的月份維持只顯示金額。</li>
+      <li><b>出現「明細合計與薪資明細金額不同」的提醒</b>：通常是計算之後資料或設定又有變動。還沒關帳的月份重新「計算薪資」就會一致；已關帳的月份以薪資明細上的金額為準。</li>
+    </ul>
+  </section>
+
+  <section id="s7">
+    <h2><span class="no">7</span>常見問題</h2>
+    <dl class="faq">
+      <dt>點了金額，會不會不小心改到？</dt>
+      <dd>不會。只有在視窗下方輸入金額與原因、按下「儲存並重算」才會修改；直接關閉視窗不會有任何變動。</dd>
+      <dt>時薪為什麼不是月薪除以 240 的整數？</dt>
+      <dd>時薪是把計入的固定科目加總後除以 240 小時，再無條件進位到整數。視窗的「時薪基準」會列出是哪些科目。</dd>
+      <dt>同一個月的加班單，時薪為什麼不一樣？</dt>
+      <dd>加班或請假的日期在之前月份時，會用那一天當時的薪資計算時薪。視窗會分別列出每一種時薪的算法。</dd>
+      <dt>月休代金的未休天數跟我算的不同，要怎麼查？</dt>
+      <dd>視窗的「不休假天數」和「認定來源」會寫出可排休、已休、未休的天數，以及是系統依班表計算、人工調整，還是主管確認時數指定的。天數本身要調整的話，請到出勤的結算作業處理。</dd>
+      <dt>同仁可以看到這個視窗嗎？</dt>
+      <dd>不行。這是薪資作業的畫面，只有具備薪資作業權限的人員可以使用。</dd>
+    </dl>
+  </section>
+
+  <footer>人人 人資管理系統　薪資明細計算明細操作說明　2026/12/23　<a href="index.html" style="color:var(--brand)">回更新說明首頁</a></footer>
+</div>
+</body>
+</html>
